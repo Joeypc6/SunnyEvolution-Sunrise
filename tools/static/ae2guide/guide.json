@@ -1,0 +1,20 @@
+{
+ "title": "sunnyevolution.guide.title",
+ "start": "index.md",
+ "recipe_types": [
+  "sunnyevolution:fusion_crafting"
+ ],
+ "recipe_layouts": {
+  "sunnyevolution:fusion_crafting": {
+   "machine": "sunnyevolution:fusion_core",
+   "label": "Fusion crafting",
+   "inputs": [
+    "catalyst",
+    "ingredients"
+   ],
+   "outputs": [
+    "result"
+   ]
+  }
+ }
+}

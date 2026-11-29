@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ccc"
+  ],
+  "key": {
+    "a": "#c:gems/diamond",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:stones",
+    "d": "#c:storage_blocks/iron"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_fusion_injector",
+    "count": 1
+  }
+}

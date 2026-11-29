@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "#c:gems/lapis",
+    "b": "minecraft:ender_eye",
+    "c": "#c:dusts/redstone",
+    "d": "#c:ingots/solarium",
+    "e": "#c:ingots/iron",
+    "f": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:entity_sensor",
+    "count": 1
+  }
+}

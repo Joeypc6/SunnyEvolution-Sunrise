@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/radiant_solarium",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:ingots/netherite",
+    "d": "sunnyevolution:corona_tree_harvest_module",
+    "e": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_tree_harvest_module",
+    "count": 1
+  }
+}

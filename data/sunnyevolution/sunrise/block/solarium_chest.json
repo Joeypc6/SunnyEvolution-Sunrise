@@ -1,0 +1,40 @@
+{
+  "template": "minecraft:iron_block",
+  "properties": {
+    "hardness": 20.0,
+    "explosion_resistance": 600.0,
+    "requires_tool": true,
+    "occludes": false,
+    "render_shape": "INVISIBLE"
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    },
+    "sleep": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "sleep": "false"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.0625,
+        0.0,
+        0.0625,
+        0.9375,
+        0.875,
+        0.9375
+      ]
+    ]
+  }
+}

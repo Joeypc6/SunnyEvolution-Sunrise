@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "rotation=0,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=0,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=1,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=1,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=2,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=2,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=3,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=3,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=4,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=4,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=5,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=5,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=6,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=6,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=7,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=7,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=8,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=8,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=9,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=9,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=10,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=10,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=11,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=11,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=12,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=12,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=13,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=13,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=14,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=14,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=15,sleep=false": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    },
+    "rotation=15,sleep=true": {
+      "model": "sunnyevolution:block/displacer_pedestal"
+    }
+  }
+}

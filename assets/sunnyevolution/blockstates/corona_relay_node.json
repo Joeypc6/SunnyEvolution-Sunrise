@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/corona_relay_node"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/corona_relay_node"
+    }
+  }
+}

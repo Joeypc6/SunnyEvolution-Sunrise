@@ -1,0 +1,45 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:eclipse_staff",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:eclipse_core",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:medium_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_pickaxe"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_sword"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_shovel"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_energy_cell"
+    }
+  ],
+  "tier": "eclipse",
+  "energy": 1024000000
+}

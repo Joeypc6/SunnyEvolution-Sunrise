@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:nether_stars",
+    "b": "#c:ingots/netherite",
+    "c": "sunnyevolution:eclipse_core",
+    "d": "sunnyevolution:radiant_shield_control_module"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_shield_control_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:nuggets/radiant_solarium",
+    "b": "minecraft:dragon_breath",
+    "c": "sunnyevolution:corona_damage_module",
+    "d": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_damage_module",
+    "count": 1
+  }
+}

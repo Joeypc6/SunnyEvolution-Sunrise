@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "minecraft:iron_bars",
+    "c": "sunnyevolution:item_magnet"
+  },
+  "result": {
+    "id": "sunnyevolution:displacement_inhibitor",
+    "count": 1
+  }
+}

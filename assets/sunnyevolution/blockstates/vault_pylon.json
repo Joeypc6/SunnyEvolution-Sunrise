@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=none,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=none,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=down,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=down,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=up,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=up,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=north,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=north,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=south,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=south,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=west,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=west,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    },
+    "facing=east,mode=input": {
+      "model": "sunnyevolution:block/vault_pylon_input"
+    },
+    "facing=east,mode=output": {
+      "model": "sunnyevolution:block/vault_pylon_output"
+    }
+  }
+}

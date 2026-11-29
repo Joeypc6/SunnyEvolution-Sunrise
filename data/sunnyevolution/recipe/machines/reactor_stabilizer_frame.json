@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bc ",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "sunnyevolution:corona_core",
+    "c": "#c:ingots/radiant_solarium"
+  },
+  "result": {
+    "id": "sunnyevolution:reactor_stabilizer_frame",
+    "count": 1
+  }
+}

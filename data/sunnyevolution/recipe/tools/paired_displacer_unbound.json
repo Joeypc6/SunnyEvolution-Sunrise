@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:displacer",
+    "sunnyevolution:solarium_core",
+    "sunnyevolution:displacer",
+    "minecraft:ghast_tear"
+  ],
+  "result": {
+    "id": "sunnyevolution:paired_displacer_unbound",
+    "count": 1
+  }
+}

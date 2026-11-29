@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "sunnyevolution:block/generated/corona_node",
+    "n": "sunnyevolution:block/generated/corona_node"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#n"
+        },
+        "up": {
+          "texture": "#n"
+        },
+        "north": {
+          "texture": "#n"
+        },
+        "south": {
+          "texture": "#n"
+        },
+        "west": {
+          "texture": "#n"
+        },
+        "east": {
+          "texture": "#n"
+        }
+      }
+    }
+  ]
+}

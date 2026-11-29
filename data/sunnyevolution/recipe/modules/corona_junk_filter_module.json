@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:lava_bucket",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_junk_filter_module",
+    "count": 1
+  }
+}

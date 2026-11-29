@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:night_vision"
+        }
+      }
+    },
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_night_vision_module",
+    "count": 1
+  }
+}

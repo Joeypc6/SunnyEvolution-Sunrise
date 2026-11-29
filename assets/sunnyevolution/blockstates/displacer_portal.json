@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "normal=x": {
+      "model": "sunnyevolution:block/displacer_portal_x"
+    },
+    "normal=y": {
+      "model": "sunnyevolution:block/displacer_portal_y"
+    },
+    "normal=z": {
+      "model": "sunnyevolution:block/displacer_portal_z"
+    }
+  }
+}

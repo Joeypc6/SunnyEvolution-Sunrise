@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "sunnyevolution:medium_eclipse_fragment",
+    "b": "sunnyevolution:radiant_energy_cell",
+    "c": "sunnyevolution:radiant_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_energy_cell",
+    "count": 1
+  }
+}

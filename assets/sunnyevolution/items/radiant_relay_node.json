@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "sunnyevolution:block/radiant_relay_node"
+  }
+}

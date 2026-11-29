@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "sunnyevolution:corona_sword",
+    "sunnyevolution:radiant_sword",
+    "sunnyevolution:eclipse_sword",
+    "sunnyevolution:radiant_staff",
+    "sunnyevolution:eclipse_staff"
+  ]
+}

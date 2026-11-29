@@ -1,0 +1,92 @@
+{
+  "template": "minecraft:iron_block",
+  "properties": {
+    "hardness": 20.0,
+    "explosion_resistance": 600.0,
+    "requires_tool": true,
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "down",
+        "up",
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "up"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "up": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.375,
+          1.0
+        ]
+      ],
+      "down": [
+        [
+          0.0,
+          0.625,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "north": [
+        [
+          0.0,
+          0.0,
+          0.625,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "south": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.375
+        ]
+      ],
+      "west": [
+        [
+          0.625,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "east": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.375,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  }
+}

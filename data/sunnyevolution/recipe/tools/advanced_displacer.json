@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:advanced_displacer",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:displacer",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ender_pearls"
+    },
+    {
+      "ingredient": "#c:ender_pearls"
+    },
+    {
+      "ingredient": "#c:ender_pearls"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    }
+  ],
+  "tier": "corona",
+  "energy": 1000000
+}

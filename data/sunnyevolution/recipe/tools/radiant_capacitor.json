@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_capacitor",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:corona_capacitor",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_core"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 32000000
+}

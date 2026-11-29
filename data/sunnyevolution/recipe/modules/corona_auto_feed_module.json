@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:cookie",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:solarium_auto_feed_module"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_auto_feed_module",
+    "count": 1
+  }
+}

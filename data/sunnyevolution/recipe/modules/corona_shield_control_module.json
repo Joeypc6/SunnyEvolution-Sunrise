@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:gems/diamond",
+    "b": "sunnyevolution:drake_heart",
+    "c": "sunnyevolution:corona_core",
+    "d": "sunnyevolution:module_base",
+    "e": "sunnyevolution:particle_emitter"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_shield_control_module",
+    "count": 1
+  }
+}

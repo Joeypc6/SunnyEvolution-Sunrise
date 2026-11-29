@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:heart_of_the_sea",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "minecraft:iron_pickaxe"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_aqua_adept_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/netherite",
+    "b": "minecraft:end_crystal",
+    "c": "sunnyevolution:radiant_wireless_node",
+    "d": "sunnyevolution:radiant_energy_link_module",
+    "e": "sunnyevolution:eclipse_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_energy_link_module",
+    "count": 1
+  }
+}

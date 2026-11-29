@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:corona_io_node",
+    "sunnyevolution:corona_io_node"
+  ],
+  "result": {
+    "id": "sunnyevolution:corona_relay_node",
+    "count": 1
+  }
+}

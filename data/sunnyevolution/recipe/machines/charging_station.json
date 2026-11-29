@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aca"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "sunnyevolution:vault_stabilizer",
+    "c": "sunnyevolution:solarium_core",
+    "d": "minecraft:enchanting_table"
+  },
+  "result": {
+    "id": "sunnyevolution:charging_station",
+    "count": 1
+  }
+}

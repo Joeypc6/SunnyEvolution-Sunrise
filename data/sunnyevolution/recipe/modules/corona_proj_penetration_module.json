@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:shield",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "#minecraft:arrows"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_proj_penetration_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "sunnyevolution:medium_eclipse_fragment",
+    "b": "minecraft:enchanted_golden_apple",
+    "c": "sunnyevolution:radiant_core",
+    "d": "sunnyevolution:radiant_undying_module",
+    "e": "sunnyevolution:eclipse_shield_capacity_module"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_undying_module",
+    "count": 1
+  }
+}

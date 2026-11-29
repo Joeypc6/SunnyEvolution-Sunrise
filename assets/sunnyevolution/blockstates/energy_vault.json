@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "sunnyevolution:block/energy_vault"
+    },
+    "active=true": {
+      "model": "sunnyevolution:block/energy_vault_active"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "template": "minecraft:iron_block",
+  "properties": {
+    "hardness": 20.0,
+    "explosion_resistance": 600.0,
+    "requires_tool": true,
+    "occludes": false
+  },
+  "state_properties": {
+    "sleep": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "sleep": "false"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.0625,
+        0.0,
+        0.0625,
+        0.9375,
+        0.53125,
+        0.9375
+      ]
+    ]
+  }
+}

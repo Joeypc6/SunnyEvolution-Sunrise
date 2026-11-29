@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:nuggets/radiant_solarium",
+    "b": "sunnyevolution:corona_proj_grav_comp_module",
+    "c": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_proj_grav_comp_module",
+    "count": 1
+  }
+}

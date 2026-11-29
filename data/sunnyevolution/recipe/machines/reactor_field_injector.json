@@ -1,0 +1,45 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:reactor_field_injector",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:corona_core",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_inner_rotor"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_inner_rotor"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_inner_rotor"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_inner_rotor"
+    },
+    {
+      "ingredient": "#c:ingots/iron"
+    },
+    {
+      "ingredient": "#c:ingots/iron"
+    }
+  ],
+  "tier": "eclipse",
+  "energy": 16000000
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:nether_stars"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_core",
+    "count": 1
+  }
+}

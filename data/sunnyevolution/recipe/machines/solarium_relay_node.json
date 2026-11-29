@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " a "
+  ],
+  "key": {
+    "a": "#c:gems/diamond",
+    "b": "sunnyevolution:corona_energy_cell"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_relay_node",
+    "count": 4
+  }
+}

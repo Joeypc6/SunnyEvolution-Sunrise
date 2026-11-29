@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:storage_blocks/lapis",
+    "b": "#c:gems/diamond",
+    "c": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:fusion_core",
+    "count": 1
+  }
+}

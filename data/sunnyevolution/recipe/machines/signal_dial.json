@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": "#minecraft:planks",
+    "b": "#c:dusts/redstone",
+    "c": "#c:dusts/solarium",
+    "d": "minecraft:stone_slab"
+  },
+  "result": {
+    "id": "sunnyevolution:signal_dial",
+    "count": 1
+  }
+}

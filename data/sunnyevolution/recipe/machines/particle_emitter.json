@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:storage_blocks/redstone",
+    "b": "minecraft:blaze_rod",
+    "c": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:particle_emitter",
+    "count": 1
+  }
+}

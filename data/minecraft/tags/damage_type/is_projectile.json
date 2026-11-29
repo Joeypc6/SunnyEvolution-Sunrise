@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sunnyevolution:solarium_arrow",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:corona_arrow",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:radiant_arrow",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:eclipse_arrow",
+      "required": false
+    }
+  ]
+}

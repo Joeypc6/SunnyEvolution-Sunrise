@@ -1,0 +1,231 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sunnyevolution:block/solarium_chest",
+    "t": "sunnyevolution:block/solarium_chest"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t",
+          "uv": [
+            7.0,
+            4.75,
+            10.5,
+            8.25
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            3.5,
+            4.75,
+            7.0,
+            8.25
+          ],
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#t",
+          "uv": [
+            3.5,
+            8.25,
+            7.0,
+            10.75
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            10.5,
+            8.25,
+            14.0,
+            10.75
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0.0,
+            8.25,
+            3.5,
+            10.75
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            7.0,
+            8.25,
+            10.5,
+            10.75
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t",
+          "uv": [
+            7.0,
+            0.0,
+            10.5,
+            3.5
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            3.5,
+            0.0,
+            7.0,
+            3.5
+          ],
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#t",
+          "uv": [
+            3.5,
+            3.5,
+            7.0,
+            4.75
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            10.5,
+            3.5,
+            14.0,
+            4.75
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0.0,
+            3.5,
+            3.5,
+            4.75
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            7.0,
+            3.5,
+            10.5,
+            4.75
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7,
+        0
+      ],
+      "to": [
+        9,
+        11,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0.75,
+            0.0,
+            1.25,
+            0.25
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0.25,
+            0.0,
+            0.75,
+            0.25
+          ],
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0.25,
+            0.25,
+            0.75,
+            1.25
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            1.0,
+            0.25,
+            1.5,
+            1.25
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0.0,
+            0.25,
+            0.25,
+            1.25
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0.75,
+            0.25,
+            1.0,
+            1.25
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

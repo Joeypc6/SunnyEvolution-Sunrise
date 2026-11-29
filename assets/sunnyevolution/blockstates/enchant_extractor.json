@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/enchant_extractor"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/enchant_extractor"
+    }
+  }
+}

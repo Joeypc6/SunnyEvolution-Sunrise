@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=down,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 180,
+      "y": 0
+    },
+    "facing=north,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 0
+    },
+    "facing=west,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=input,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=input,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=output,sleep=false": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=output,sleep=true": {
+      "model": "sunnyevolution:block/solarium_io_node",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

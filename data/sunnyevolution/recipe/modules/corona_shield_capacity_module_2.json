@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:corona_large_shield_capacity_module"
+  ],
+  "result": {
+    "id": "sunnyevolution:corona_shield_capacity_module",
+    "count": 5
+  }
+}

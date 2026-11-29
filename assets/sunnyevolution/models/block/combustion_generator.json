@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sunnyevolution:block/generator/combustion_generator",
+    "side": "sunnyevolution:block/parts/machine_side",
+    "top": "sunnyevolution:block/parts/machine_top"
+  }
+}

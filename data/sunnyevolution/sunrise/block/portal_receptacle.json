@@ -1,0 +1,24 @@
+{
+  "template": "minecraft:iron_block",
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 8.0,
+    "requires_tool": true
+  },
+  "state_properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "camo": {
+      "type": "boolean"
+    },
+    "sleep": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "active": "false",
+    "camo": "false",
+    "sleep": "false"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:obsidian",
+  "properties": {
+    "hardness": 100.0,
+    "explosion_resistance": 2400.0,
+    "requires_tool": true
+  }
+}

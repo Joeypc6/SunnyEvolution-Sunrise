@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "sunnyevolution:large_eclipse_fragment"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_shard",
+    "count": 1
+  }
+}

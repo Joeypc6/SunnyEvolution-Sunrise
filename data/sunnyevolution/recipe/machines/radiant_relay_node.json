@@ -1,0 +1,42 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_relay_node",
+    "count": 4
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:corona_relay_node",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:corona_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_energy_cell"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 128000
+}

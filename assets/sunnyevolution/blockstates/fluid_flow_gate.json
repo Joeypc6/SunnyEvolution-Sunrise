@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=down,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,sleep=false": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,sleep=true": {
+      "model": "sunnyevolution:block/fluid_flow_gate",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "sunnyevolution:corona_energy_cell",
+    "c": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:energy_vault",
+    "count": 1
+  }
+}

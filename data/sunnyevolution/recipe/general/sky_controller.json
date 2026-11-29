@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "#c:storage_blocks/redstone",
+    "b": "minecraft:clock",
+    "c": "#c:ingots/solarium",
+    "d": "minecraft:dragon_egg",
+    "e": "#c:ingots/iron",
+    "f": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:sky_controller",
+    "count": 1
+  }
+}

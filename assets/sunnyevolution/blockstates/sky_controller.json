@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/sky_controller"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/sky_controller"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": "minecraft:bucket",
+    "b": "#c:dusts/redstone",
+    "c": "minecraft:stone_pressure_plate",
+    "d": "minecraft:stone_slab"
+  },
+  "result": {
+    "id": "sunnyevolution:rain_sensor",
+    "count": 1
+  }
+}

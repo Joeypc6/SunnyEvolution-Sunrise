@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "sunnyevolution:block/solarium_chest",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -10223466
+      }
+    ]
+  }
+}

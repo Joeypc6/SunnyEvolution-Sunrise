@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    " b ",
+    "cdc"
+  ],
+  "key": {
+    "a": "minecraft:stone_pressure_plate",
+    "b": "#c:stones",
+    "c": "minecraft:stone_slab",
+    "d": "minecraft:blaze_powder"
+  },
+  "result": {
+    "id": "sunnyevolution:displacer_pedestal",
+    "count": 1
+  }
+}

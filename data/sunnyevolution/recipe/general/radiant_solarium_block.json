@@ -1,0 +1,36 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_solarium_block",
+    "count": 4
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:solarium_block",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:drake_heart"
+    }
+  ],
+  "tier": "corona",
+  "energy": 50000000
+}

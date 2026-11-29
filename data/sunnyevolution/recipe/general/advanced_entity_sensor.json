@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "#c:storage_blocks/redstone",
+    "b": "minecraft:skeleton_skull",
+    "c": "#c:storage_blocks/lapis",
+    "d": "#c:gems/diamond",
+    "e": "#c:ingots/solarium",
+    "f": "sunnyevolution:entity_sensor"
+  },
+  "result": {
+    "id": "sunnyevolution:advanced_entity_sensor",
+    "count": 1
+  }
+}

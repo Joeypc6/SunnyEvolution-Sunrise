@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "#c:storage_blocks/redstone",
+    "c": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_energy_cell",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:netherite_scrap",
+    "c": "sunnyevolution:solarium_area_module",
+    "d": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_area_module",
+    "count": 1
+  }
+}

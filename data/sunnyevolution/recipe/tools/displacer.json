@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:blaze_powder",
+    "b": "#c:dusts/solarium",
+    "c": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "sunnyevolution:displacer",
+    "count": 1
+  }
+}

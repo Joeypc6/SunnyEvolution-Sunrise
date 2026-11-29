@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sunnyevolution:block/generated/energy_flow_gate_side",
+    "front": "sunnyevolution:block/generated/energy_flow_gate_front",
+    "back": "sunnyevolution:block/generated/energy_flow_gate_back",
+    "side": "sunnyevolution:block/generated/energy_flow_gate_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#back"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/netherite",
+    "b": "sunnyevolution:solarium_core",
+    "c": "sunnyevolution:large_eclipse_fragment",
+    "d": "sunnyevolution:radiant_tree_harvest_module",
+    "e": "sunnyevolution:radiant_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_tree_harvest_module",
+    "count": 1
+  }
+}

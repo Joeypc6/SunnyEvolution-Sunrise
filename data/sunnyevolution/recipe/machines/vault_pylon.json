@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:ender_eye",
+    "c": "#c:gems/emerald",
+    "d": "sunnyevolution:solarium_core",
+    "e": "#c:gems/diamond"
+  },
+  "result": {
+    "id": "sunnyevolution:vault_pylon",
+    "count": 2
+  }
+}

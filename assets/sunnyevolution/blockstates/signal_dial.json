@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=down,power=0": {
+      "model": "sunnyevolution:block/signal_dial_down_0",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=1": {
+      "model": "sunnyevolution:block/signal_dial_down_1",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=2": {
+      "model": "sunnyevolution:block/signal_dial_down_2",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=3": {
+      "model": "sunnyevolution:block/signal_dial_down_3",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=4": {
+      "model": "sunnyevolution:block/signal_dial_down_4",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=5": {
+      "model": "sunnyevolution:block/signal_dial_down_5",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=6": {
+      "model": "sunnyevolution:block/signal_dial_down_6",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=7": {
+      "model": "sunnyevolution:block/signal_dial_down_7",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=8": {
+      "model": "sunnyevolution:block/signal_dial_down_8",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=9": {
+      "model": "sunnyevolution:block/signal_dial_down_9",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=10": {
+      "model": "sunnyevolution:block/signal_dial_down_10",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=11": {
+      "model": "sunnyevolution:block/signal_dial_down_11",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=12": {
+      "model": "sunnyevolution:block/signal_dial_down_12",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=13": {
+      "model": "sunnyevolution:block/signal_dial_down_13",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=14": {
+      "model": "sunnyevolution:block/signal_dial_down_14",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,power=15": {
+      "model": "sunnyevolution:block/signal_dial_down_15",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,power=0": {
+      "model": "sunnyevolution:block/signal_dial_up_0",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=1": {
+      "model": "sunnyevolution:block/signal_dial_up_1",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=2": {
+      "model": "sunnyevolution:block/signal_dial_up_2",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=3": {
+      "model": "sunnyevolution:block/signal_dial_up_3",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=4": {
+      "model": "sunnyevolution:block/signal_dial_up_4",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=5": {
+      "model": "sunnyevolution:block/signal_dial_up_5",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=6": {
+      "model": "sunnyevolution:block/signal_dial_up_6",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=7": {
+      "model": "sunnyevolution:block/signal_dial_up_7",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=8": {
+      "model": "sunnyevolution:block/signal_dial_up_8",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=9": {
+      "model": "sunnyevolution:block/signal_dial_up_9",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=10": {
+      "model": "sunnyevolution:block/signal_dial_up_10",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=11": {
+      "model": "sunnyevolution:block/signal_dial_up_11",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=12": {
+      "model": "sunnyevolution:block/signal_dial_up_12",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=13": {
+      "model": "sunnyevolution:block/signal_dial_up_13",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=14": {
+      "model": "sunnyevolution:block/signal_dial_up_14",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,power=15": {
+      "model": "sunnyevolution:block/signal_dial_up_15",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,power=0": {
+      "model": "sunnyevolution:block/signal_dial_north_0",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=1": {
+      "model": "sunnyevolution:block/signal_dial_north_1",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=2": {
+      "model": "sunnyevolution:block/signal_dial_north_2",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=3": {
+      "model": "sunnyevolution:block/signal_dial_north_3",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=4": {
+      "model": "sunnyevolution:block/signal_dial_north_4",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=5": {
+      "model": "sunnyevolution:block/signal_dial_north_5",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=6": {
+      "model": "sunnyevolution:block/signal_dial_north_6",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=7": {
+      "model": "sunnyevolution:block/signal_dial_north_7",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=8": {
+      "model": "sunnyevolution:block/signal_dial_north_8",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=9": {
+      "model": "sunnyevolution:block/signal_dial_north_9",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=10": {
+      "model": "sunnyevolution:block/signal_dial_north_10",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=11": {
+      "model": "sunnyevolution:block/signal_dial_north_11",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=12": {
+      "model": "sunnyevolution:block/signal_dial_north_12",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=13": {
+      "model": "sunnyevolution:block/signal_dial_north_13",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=14": {
+      "model": "sunnyevolution:block/signal_dial_north_14",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,power=15": {
+      "model": "sunnyevolution:block/signal_dial_north_15",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,power=0": {
+      "model": "sunnyevolution:block/signal_dial_south_0",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=1": {
+      "model": "sunnyevolution:block/signal_dial_south_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=2": {
+      "model": "sunnyevolution:block/signal_dial_south_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=3": {
+      "model": "sunnyevolution:block/signal_dial_south_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=4": {
+      "model": "sunnyevolution:block/signal_dial_south_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=5": {
+      "model": "sunnyevolution:block/signal_dial_south_5",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=6": {
+      "model": "sunnyevolution:block/signal_dial_south_6",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=7": {
+      "model": "sunnyevolution:block/signal_dial_south_7",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=8": {
+      "model": "sunnyevolution:block/signal_dial_south_8",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=9": {
+      "model": "sunnyevolution:block/signal_dial_south_9",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=10": {
+      "model": "sunnyevolution:block/signal_dial_south_10",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=11": {
+      "model": "sunnyevolution:block/signal_dial_south_11",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=12": {
+      "model": "sunnyevolution:block/signal_dial_south_12",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=13": {
+      "model": "sunnyevolution:block/signal_dial_south_13",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=14": {
+      "model": "sunnyevolution:block/signal_dial_south_14",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,power=15": {
+      "model": "sunnyevolution:block/signal_dial_south_15",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,power=0": {
+      "model": "sunnyevolution:block/signal_dial_west_0",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=1": {
+      "model": "sunnyevolution:block/signal_dial_west_1",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=2": {
+      "model": "sunnyevolution:block/signal_dial_west_2",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=3": {
+      "model": "sunnyevolution:block/signal_dial_west_3",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=4": {
+      "model": "sunnyevolution:block/signal_dial_west_4",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=5": {
+      "model": "sunnyevolution:block/signal_dial_west_5",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=6": {
+      "model": "sunnyevolution:block/signal_dial_west_6",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=7": {
+      "model": "sunnyevolution:block/signal_dial_west_7",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=8": {
+      "model": "sunnyevolution:block/signal_dial_west_8",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=9": {
+      "model": "sunnyevolution:block/signal_dial_west_9",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=10": {
+      "model": "sunnyevolution:block/signal_dial_west_10",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=11": {
+      "model": "sunnyevolution:block/signal_dial_west_11",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=12": {
+      "model": "sunnyevolution:block/signal_dial_west_12",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=13": {
+      "model": "sunnyevolution:block/signal_dial_west_13",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=14": {
+      "model": "sunnyevolution:block/signal_dial_west_14",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,power=15": {
+      "model": "sunnyevolution:block/signal_dial_west_15",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,power=0": {
+      "model": "sunnyevolution:block/signal_dial_east_0",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=1": {
+      "model": "sunnyevolution:block/signal_dial_east_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=2": {
+      "model": "sunnyevolution:block/signal_dial_east_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=3": {
+      "model": "sunnyevolution:block/signal_dial_east_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=4": {
+      "model": "sunnyevolution:block/signal_dial_east_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=5": {
+      "model": "sunnyevolution:block/signal_dial_east_5",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=6": {
+      "model": "sunnyevolution:block/signal_dial_east_6",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=7": {
+      "model": "sunnyevolution:block/signal_dial_east_7",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=8": {
+      "model": "sunnyevolution:block/signal_dial_east_8",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=9": {
+      "model": "sunnyevolution:block/signal_dial_east_9",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=10": {
+      "model": "sunnyevolution:block/signal_dial_east_10",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=11": {
+      "model": "sunnyevolution:block/signal_dial_east_11",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=12": {
+      "model": "sunnyevolution:block/signal_dial_east_12",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=13": {
+      "model": "sunnyevolution:block/signal_dial_east_13",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=14": {
+      "model": "sunnyevolution:block/signal_dial_east_14",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,power=15": {
+      "model": "sunnyevolution:block/signal_dial_east_15",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

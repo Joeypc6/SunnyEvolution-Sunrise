@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "active=false,camo=false,sleep=false": {
+      "model": "sunnyevolution:block/portal_receptacle"
+    },
+    "active=false,camo=false,sleep=true": {
+      "model": "sunnyevolution:block/portal_receptacle"
+    },
+    "active=true,camo=false,sleep=false": {
+      "model": "sunnyevolution:block/portal_receptacle_active"
+    },
+    "active=true,camo=false,sleep=true": {
+      "model": "sunnyevolution:block/portal_receptacle_active"
+    },
+    "active=false,camo=true,sleep=false": {
+      "model": "sunnyevolution:block/charged_obsidian"
+    },
+    "active=false,camo=true,sleep=true": {
+      "model": "sunnyevolution:block/charged_obsidian"
+    },
+    "active=true,camo=true,sleep=false": {
+      "model": "sunnyevolution:block/charged_obsidian"
+    },
+    "active=true,camo=true,sleep=true": {
+      "model": "sunnyevolution:block/charged_obsidian"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "sunnyevolution:signal_dial",
+    "c": "minecraft:bucket",
+    "d": "sunnyevolution:solarium_core",
+    "e": "minecraft:comparator"
+  },
+  "result": {
+    "id": "sunnyevolution:fluid_flow_gate",
+    "count": 1
+  }
+}

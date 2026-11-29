@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_core",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "#c:nether_stars",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    }
+  ],
+  "tier": "corona",
+  "energy": 1000000
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/steady_spawner"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/steady_spawner"
+    }
+  }
+}

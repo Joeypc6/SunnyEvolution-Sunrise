@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "support=down": {
+      "model": "sunnyevolution:block/placed_item"
+    },
+    "support=up": {
+      "model": "sunnyevolution:block/placed_item"
+    },
+    "support=north": {
+      "model": "sunnyevolution:block/placed_item"
+    },
+    "support=south": {
+      "model": "sunnyevolution:block/placed_item"
+    },
+    "support=west": {
+      "model": "sunnyevolution:block/placed_item"
+    },
+    "support=east": {
+      "model": "sunnyevolution:block/placed_item"
+    }
+  }
+}

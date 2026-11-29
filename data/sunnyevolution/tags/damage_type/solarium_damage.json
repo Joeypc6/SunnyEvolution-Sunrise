@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sunnyevolution:solarium_arrow",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:solarium_arrow_unblockable",
+      "required": false
+    }
+  ]
+}

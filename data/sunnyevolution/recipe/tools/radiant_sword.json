@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_sword",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:corona_sword",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/netherite"
+    },
+    {
+      "ingredient": "#c:ingots/netherite"
+    },
+    {
+      "ingredient": "#c:ingots/netherite"
+    },
+    {
+      "ingredient": "#c:ingots/netherite"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 32000000
+}

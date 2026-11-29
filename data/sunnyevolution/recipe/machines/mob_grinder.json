@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "#c:ingots/solarium",
+    "c": "minecraft:diamond_sword",
+    "d": "sunnyevolution:corona_energy_cell",
+    "e": "#minecraft:skulls"
+  },
+  "result": {
+    "id": "sunnyevolution:mob_grinder",
+    "count": 1
+  }
+}

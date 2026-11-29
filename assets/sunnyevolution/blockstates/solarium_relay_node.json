@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/solarium_relay_node"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/solarium_relay_node"
+    }
+  }
+}

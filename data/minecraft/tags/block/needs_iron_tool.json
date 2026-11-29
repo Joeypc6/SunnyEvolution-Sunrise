@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "sunnyevolution:solarium_ore",
+    "sunnyevolution:deepslate_solarium_ore",
+    "sunnyevolution:nether_solarium_ore",
+    "sunnyevolution:end_solarium_ore"
+  ]
+}

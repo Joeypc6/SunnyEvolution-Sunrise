@@ -1,0 +1,42 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:stellar_reactor_core",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:eclipse_shard",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    }
+  ],
+  "tier": "eclipse",
+  "energy": 64000000
+}

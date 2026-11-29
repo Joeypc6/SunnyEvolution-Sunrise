@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/solarium"
+  ],
+  "result": {
+    "id": "sunnyevolution:solarium_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "sunnyevolution:corona_pickaxe",
+    "sunnyevolution:corona_shovel",
+    "sunnyevolution:corona_axe",
+    "sunnyevolution:corona_hoe",
+    "sunnyevolution:corona_sword",
+    "sunnyevolution:corona_bow",
+    "sunnyevolution:corona_capacitor",
+    "sunnyevolution:corona_chestpiece",
+    "sunnyevolution:radiant_pickaxe",
+    "sunnyevolution:radiant_shovel",
+    "sunnyevolution:radiant_axe",
+    "sunnyevolution:radiant_hoe",
+    "sunnyevolution:radiant_sword",
+    "sunnyevolution:radiant_bow",
+    "sunnyevolution:radiant_capacitor",
+    "sunnyevolution:radiant_chestpiece",
+    "sunnyevolution:eclipse_pickaxe",
+    "sunnyevolution:eclipse_shovel",
+    "sunnyevolution:eclipse_axe",
+    "sunnyevolution:eclipse_hoe",
+    "sunnyevolution:eclipse_sword",
+    "sunnyevolution:eclipse_bow",
+    "sunnyevolution:eclipse_capacitor",
+    "sunnyevolution:eclipse_chestpiece",
+    "sunnyevolution:radiant_staff",
+    "sunnyevolution:eclipse_staff"
+  ]
+}

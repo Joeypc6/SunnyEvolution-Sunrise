@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/radiant_solarium",
+    "b": "sunnyevolution:corona_core",
+    "c": "sunnyevolution:large_eclipse_fragment",
+    "d": "sunnyevolution:radiant_shield_recovery_module",
+    "e": "sunnyevolution:radiant_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_shield_recovery_module",
+    "count": 1
+  }
+}

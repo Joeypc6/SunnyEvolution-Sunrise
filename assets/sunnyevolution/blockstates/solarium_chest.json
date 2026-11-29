@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,sleep=false": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 0
+    },
+    "facing=north,sleep=true": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 0
+    },
+    "facing=east,sleep=false": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 90
+    },
+    "facing=east,sleep=true": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 90
+    },
+    "facing=south,sleep=false": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 180
+    },
+    "facing=south,sleep=true": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 180
+    },
+    "facing=west,sleep=false": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 270
+    },
+    "facing=west,sleep=true": {
+      "model": "sunnyevolution:block/solarium_chest",
+      "y": 270
+    }
+  }
+}

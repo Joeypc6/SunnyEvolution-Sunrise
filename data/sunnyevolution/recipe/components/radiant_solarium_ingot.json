@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "#c:dusts/radiant_solarium",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "result": {
+    "id": "sunnyevolution:radiant_solarium_ingot",
+    "count": 1
+  }
+}

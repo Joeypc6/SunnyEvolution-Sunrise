@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,large=false": {
+      "model": "sunnyevolution:block/vault_stabilizer"
+    },
+    "axis=x,large=true": {
+      "model": "sunnyevolution:block/vault_stabilizer_large"
+    },
+    "axis=y,large=false": {
+      "model": "sunnyevolution:block/vault_stabilizer"
+    },
+    "axis=y,large=true": {
+      "model": "sunnyevolution:block/vault_stabilizer_large"
+    },
+    "axis=z,large=false": {
+      "model": "sunnyevolution:block/vault_stabilizer"
+    },
+    "axis=z,large=true": {
+      "model": "sunnyevolution:block/vault_stabilizer_large"
+    }
+  }
+}

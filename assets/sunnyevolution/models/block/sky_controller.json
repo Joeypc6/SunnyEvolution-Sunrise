@@ -1,0 +1,136 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sunnyevolution:block/sky_controller",
+    "t": "sunnyevolution:block/sky_controller"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            14,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            14,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            14,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            14,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            14,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7,
+        4
+      ],
+      "to": [
+        12,
+        8.5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#t",
+          "uv": [
+            8,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            8,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            8,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            8,
+            0,
+            16,
+            1.5
+          ]
+        }
+      }
+    }
+  ]
+}

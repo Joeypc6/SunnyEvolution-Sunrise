@@ -1,0 +1,56 @@
+summary = "Early Access: dragon-age tech with an energy vault, a stellar reactor, fusion crafting, modular energy gear, displacers and the Eclipse Warden."
+description = """
+**Early Access.** Late-game technology for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3), in the spirit of
+Draconic Evolution. Sunny Evolution is a clean-room mod: its code was written from a description of how things behave,
+and none of the original's code was read or used. The art and sounds are Draconic Evolution's, by brandon3055 and
+contributors, under CC BY-NC-SA 4.0. See `NOTICE` and `CREDITS-ART.md`.
+
+What it adds:
+
+- **Solarium**: ore in all three dimensions and a four-tier material ladder (solarium, corona, radiant, eclipse) with cores and energy cells.
+- **Energy vault**: a multiblock battery from size 1 to 8, with stabilizers, pylons and a build guide that shows the missing blocks.
+- **Energy nodes**: relay, input/output and wireless nodes in three tiers, linked with the node linker. No cables needed.
+- **Fusion crafting**: a fusion core with injectors in four tiers. The ingredients fly into the core.
+- **Stellar reactor**: turns radiant solarium into eclipse matter and huge amounts of energy. If the containment field fails while it's hot, it explodes.
+- **Modular tools and armour**: each has a module grid (speed, damage, area, shields, flight, auto-feed, magnets and more), configured in its own screen.
+- **Displacers**: personal teleporters with a named location list, a pedestal, and portals.
+- **Eclipse Isle**: a floating isle in the End, guarded by the Eclipse Warden and its fourteen crystals.
+- **Machines and devices**: a combustion generator, mob grinder, steady spawner, solarium chest, enchant extractor, entity sensors, flow gates, rain sensor, signal dial, sky controller, charging station, item magnets and bottled souls.
+- **Field guide**: GuideME pages in English, Spanish and German. The multiblocks are shown formed and the fusion craft is animated. Press W over an item, or use the Field Guide item.
+
+The server checks every click, and everything is saved with the world.
+
+Known gaps in this Early Access release:
+
+- **The Eclipse Warden's summoning** is still being checked: in our test, the fight stopped after its first stage.
+  The isle, its crystal and its chamber generate as they should.
+- **The chestpiece slot for modular armour** (a Curios-style extra slot) waits for Sunrise's built-in equivalent
+  (sunrise#1033). The chestpiece works in the normal armour slot.
+
+Performance, measured with one of each of its 46 block types placed and idle (budget: 0.1 ms per tick and per frame):
+
+- **Server:** about 0.1 ms per tick. Idle machines sleep and stop ticking until something changes.
+- **Client:** about 0.11 ms per frame. Most of that is the engine's own cost for any mod block entity in view
+  (sunrise#7336); idle blocks reuse their last drawing.
+- The mod with none of its blocks placed costs about 0.03 ms per tick.
+"""
+
+[[screenshots]]
+path = "page/1-energy-vault-guide.jpg"
+caption = "The field guide: a formed energy vault with its stabilizers and pylon."
+
+[[screenshots]]
+path = "page/2-reactor-running.jpg"
+caption = "A running stellar reactor: the core in its containment shell, fed by the stabilizer and injector beams."
+
+[[screenshots]]
+path = "page/3-fusion-crafting-guide.jpg"
+caption = "Fusion crafting in the field guide: the injectors charge and the ingredients fly into the core."
+
+[[screenshots]]
+path = "page/4-displacer-portal.jpg"
+caption = "A displacer portal in its charged obsidian frame."
+
+[[screenshots]]
+path = "page/5-steady-spawner.jpg"
+caption = "The steady spawner with a radiant core at work."

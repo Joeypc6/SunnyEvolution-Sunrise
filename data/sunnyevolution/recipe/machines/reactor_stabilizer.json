@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:reactor_stabilizer",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:reactor_stabilizer_frame",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_rotor_assembly"
+    },
+    {
+      "ingredient": "sunnyevolution:reactor_focus_ring"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_core"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    }
+  ],
+  "tier": "eclipse",
+  "energy": 16000000
+}

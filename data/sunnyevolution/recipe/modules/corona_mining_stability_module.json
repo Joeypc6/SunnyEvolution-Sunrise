@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:phantom_membrane",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "minecraft:golden_pickaxe"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_mining_stability_module",
+    "count": 1
+  }
+}

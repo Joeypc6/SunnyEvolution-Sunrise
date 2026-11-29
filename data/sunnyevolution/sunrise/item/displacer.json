@@ -1,0 +1,15 @@
+{
+  "template": "minecraft:paper",
+  "max_stack_size": 1,
+  "rarity": "uncommon",
+  "components": {
+    "minecraft:damage_resistant": {
+      "types": "#minecraft:is_fire"
+    },
+    "minecraft:max_damage": 31,
+    "minecraft:damage": 0,
+    "minecraft:repairable": {
+      "items": "sunnyevolution:solarium_ingot"
+    }
+  }
+}

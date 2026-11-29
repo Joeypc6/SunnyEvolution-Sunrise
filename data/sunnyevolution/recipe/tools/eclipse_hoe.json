@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:eclipse_hoe",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:radiant_hoe",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_core"
+    },
+    {
+      "ingredient": "sunnyevolution:eclipse_energy_cell"
+    }
+  ],
+  "tier": "eclipse",
+  "energy": 128000000
+}

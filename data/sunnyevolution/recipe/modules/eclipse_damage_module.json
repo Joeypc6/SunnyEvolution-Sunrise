@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "aaa"
+  ],
+  "key": {
+    "a": "sunnyevolution:medium_eclipse_fragment",
+    "b": "sunnyevolution:radiant_damage_module",
+    "c": "sunnyevolution:radiant_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_damage_module",
+    "count": 1
+  }
+}

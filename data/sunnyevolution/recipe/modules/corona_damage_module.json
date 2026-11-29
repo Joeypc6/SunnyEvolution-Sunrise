@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_strength"
+        }
+      }
+    },
+    "c": "sunnyevolution:solarium_damage_module",
+    "d": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_damage_module",
+    "count": 1
+  }
+}

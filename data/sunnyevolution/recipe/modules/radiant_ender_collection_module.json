@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:nuggets/radiant_solarium",
+    "b": "sunnyevolution:solarium_core",
+    "c": "minecraft:comparator",
+    "d": "sunnyevolution:corona_ender_collection_module",
+    "e": "#c:chests"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_ender_collection_module",
+    "count": 1
+  }
+}

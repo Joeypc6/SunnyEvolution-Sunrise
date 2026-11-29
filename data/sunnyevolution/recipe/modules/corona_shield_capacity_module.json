@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:netherite_scrap",
+    "c": "#c:dusts/glowstone",
+    "d": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_shield_capacity_module",
+    "count": 1
+  }
+}

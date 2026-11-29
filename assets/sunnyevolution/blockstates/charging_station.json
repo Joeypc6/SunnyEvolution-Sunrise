@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/charging_station"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/charging_station"
+    }
+  }
+}

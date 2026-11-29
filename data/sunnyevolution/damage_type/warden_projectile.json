@@ -1,0 +1,6 @@
+{
+  "message_id": "sunnyevolution.warden_projectile",
+  "exhaustion": 0.1,
+  "scaling": "always",
+  "effects": "burning"
+}

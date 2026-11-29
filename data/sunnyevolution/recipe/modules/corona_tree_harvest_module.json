@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:diamond_axe",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_tree_harvest_module",
+    "count": 1
+  }
+}

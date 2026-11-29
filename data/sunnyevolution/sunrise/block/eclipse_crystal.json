@@ -1,0 +1,23 @@
+{
+  "template": "minecraft:obsidian",
+  "properties": {
+    "hardness": 100.0,
+    "explosion_resistance": 4000.0,
+    "requires_tool": true,
+    "sounds": "minecraft:glass",
+    "occludes": false,
+    "render_shape": "INVISIBLE"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.1875,
+        0.0,
+        0.1875,
+        0.8125,
+        1.0,
+        0.8125
+      ]
+    ]
+  }
+}

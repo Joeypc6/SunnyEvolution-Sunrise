@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ab",
+    "cdd",
+    " ab"
+  ],
+  "key": {
+    "a": "sunnyevolution:reactor_inner_rotor",
+    "b": "sunnyevolution:reactor_outer_rotor",
+    "c": "sunnyevolution:corona_core",
+    "d": "#c:ingots/solarium"
+  },
+  "result": {
+    "id": "sunnyevolution:reactor_rotor_assembly",
+    "count": 1
+  }
+}

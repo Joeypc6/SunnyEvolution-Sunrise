@@ -1,0 +1,45 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:radiant_staff",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:radiant_core",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_pickaxe"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_sword"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_shovel"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_energy_cell"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 256000000
+}

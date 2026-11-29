@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:piston",
+    "b": "#c:ingots/solarium",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_area_module",
+    "count": 1
+  }
+}

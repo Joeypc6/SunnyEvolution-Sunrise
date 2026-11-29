@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sunnyevolution:block/radiant_solarium_block",
+    "side": "sunnyevolution:block/radiant_solarium_block_side"
+  }
+}

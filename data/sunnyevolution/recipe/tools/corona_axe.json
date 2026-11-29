@@ -1,0 +1,33 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:corona_axe",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "minecraft:diamond_axe",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "#c:ingots/solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_relay_node"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_relay_node"
+    },
+    {
+      "ingredient": "sunnyevolution:corona_energy_cell"
+    }
+  ],
+  "tier": "corona",
+  "energy": 8000000
+}

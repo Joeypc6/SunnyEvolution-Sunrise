@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:totem_of_undying",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "sunnyevolution:corona_shield_capacity_module"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_undying_module",
+    "count": 1
+  }
+}

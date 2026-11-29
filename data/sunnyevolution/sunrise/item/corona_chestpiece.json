@@ -1,0 +1,15 @@
+{
+  "template": "minecraft:diamond_chestplate",
+  "max_stack_size": 1,
+  "rarity": "uncommon",
+  "components": {
+    "minecraft:damage_resistant": {
+      "types": "#minecraft:is_fire"
+    },
+    "minecraft:enchantable": {
+      "value": 15
+    },
+    "!minecraft:max_damage": {},
+    "!minecraft:damage": {}
+  }
+}

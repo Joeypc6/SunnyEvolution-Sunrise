@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sunnyevolution:block/reactor/stellar_reactor_core"
+  }
+}

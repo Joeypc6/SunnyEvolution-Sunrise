@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:large_eclipse_fragment"
+  ],
+  "result": {
+    "id": "sunnyevolution:medium_eclipse_fragment",
+    "count": 9
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "sunnyevolution:signal_dial",
+    "c": "#c:storage_blocks/redstone",
+    "d": "sunnyevolution:solarium_core",
+    "e": "minecraft:comparator"
+  },
+  "result": {
+    "id": "sunnyevolution:energy_flow_gate",
+    "count": 1
+  }
+}

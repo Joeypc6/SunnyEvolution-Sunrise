@@ -1,0 +1,51 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:eclipse_core",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:large_eclipse_fragment",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "#c:ingots/radiant_solarium"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_core"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_core"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_core"
+    },
+    {
+      "ingredient": "sunnyevolution:radiant_core"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 100000000
+}

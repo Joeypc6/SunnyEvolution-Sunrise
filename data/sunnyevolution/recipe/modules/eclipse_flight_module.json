@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_swiftness"
+        }
+      }
+    },
+    "b": "sunnyevolution:large_eclipse_fragment",
+    "c": "sunnyevolution:radiant_core",
+    "d": "sunnyevolution:radiant_flight_module"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_flight_module",
+    "count": 1
+  }
+}

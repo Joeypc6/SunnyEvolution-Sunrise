@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sunnyevolution:item/tools/radiant_axe"
+  }
+}

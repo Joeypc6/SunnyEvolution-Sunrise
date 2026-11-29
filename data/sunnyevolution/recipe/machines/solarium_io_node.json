@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:solarium_relay_node"
+  ],
+  "result": {
+    "id": "sunnyevolution:solarium_io_node",
+    "count": 2
+  }
+}

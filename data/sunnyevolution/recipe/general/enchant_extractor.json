@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eee"
+  ],
+  "key": {
+    "a": "#c:gems/emerald",
+    "b": "sunnyevolution:solarium_core",
+    "c": "minecraft:enchanted_book",
+    "d": "minecraft:enchanting_table",
+    "e": "minecraft:bookshelf"
+  },
+  "result": {
+    "id": "sunnyevolution:enchant_extractor",
+    "count": 1
+  }
+}

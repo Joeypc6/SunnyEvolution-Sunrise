@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sunnyevolution:block/mob_grinder",
+    "side": "sunnyevolution:block/parts/machine_side",
+    "top": "sunnyevolution:block/parts/machine_top"
+  }
+}

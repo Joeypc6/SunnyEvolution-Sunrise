@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sunnyevolution:module/corona_night_vision"
+  }
+}

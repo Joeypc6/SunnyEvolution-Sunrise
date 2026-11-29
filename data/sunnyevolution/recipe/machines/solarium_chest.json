@@ -1,0 +1,45 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:solarium_chest",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "minecraft:chest",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "minecraft:furnace"
+    },
+    {
+      "ingredient": "minecraft:furnace"
+    },
+    {
+      "ingredient": "minecraft:furnace"
+    },
+    {
+      "ingredient": "minecraft:furnace"
+    },
+    {
+      "ingredient": "minecraft:furnace"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "minecraft:crafting_table"
+    },
+    {
+      "ingredient": "minecraft:crafting_table"
+    },
+    {
+      "ingredient": "#c:storage_blocks/solarium"
+    }
+  ],
+  "tier": "solarium",
+  "energy": 2000000
+}

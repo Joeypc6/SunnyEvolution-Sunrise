@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sunnyevolution:corona_arrow",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:corona_arrow_unblockable",
+      "required": false
+    }
+  ]
+}

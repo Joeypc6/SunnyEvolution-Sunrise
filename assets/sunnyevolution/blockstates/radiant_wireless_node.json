@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "mode=input,sleep=false": {
+      "model": "sunnyevolution:block/radiant_wireless_node"
+    },
+    "mode=input,sleep=true": {
+      "model": "sunnyevolution:block/radiant_wireless_node"
+    },
+    "mode=output,sleep=false": {
+      "model": "sunnyevolution:block/radiant_wireless_node"
+    },
+    "mode=output,sleep=true": {
+      "model": "sunnyevolution:block/radiant_wireless_node"
+    }
+  }
+}

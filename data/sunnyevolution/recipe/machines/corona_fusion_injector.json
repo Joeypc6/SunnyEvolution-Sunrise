@@ -1,0 +1,39 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:corona_fusion_injector",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:solarium_fusion_injector",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "sunnyevolution:corona_core"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "sunnyevolution:solarium_core"
+    },
+    {
+      "ingredient": "#c:storage_blocks/solarium"
+    }
+  ],
+  "tier": "solarium",
+  "energy": 32000
+}

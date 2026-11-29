@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:swiftness"
+        }
+      }
+    },
+    "c": "minecraft:clock",
+    "d": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_speed_module",
+    "count": 1
+  }
+}

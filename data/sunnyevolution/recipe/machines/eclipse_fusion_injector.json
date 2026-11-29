@@ -1,0 +1,42 @@
+{
+  "type": "sunnyevolution:fusion_crafting",
+  "result": {
+    "id": "sunnyevolution:eclipse_fusion_injector",
+    "count": 1
+  },
+  "catalyst": {
+    "ingredient": "sunnyevolution:radiant_fusion_injector",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "sunnyevolution:large_eclipse_fragment"
+    },
+    {
+      "ingredient": "minecraft:dragon_egg"
+    }
+  ],
+  "tier": "radiant",
+  "energy": 8000000
+}

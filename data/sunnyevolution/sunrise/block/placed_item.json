@@ -1,0 +1,44 @@
+{
+  "template": "minecraft:glass",
+  "properties": {
+    "hardness": 5.0,
+    "explosion_resistance": 12.0,
+    "requires_tool": false,
+    "sounds": "minecraft:stone",
+    "occludes": false,
+    "render_shape": "INVISIBLE"
+  },
+  "state_properties": {
+    "support": {
+      "type": "enum",
+      "values": [
+        "down",
+        "up",
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    }
+  },
+  "default_state": {
+    "support": "down"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.4,
+        0.0,
+        0.4,
+        0.6,
+        0.00625,
+        0.6
+      ]
+    ]
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "item": false,
+  "shapes_from_block_entity": true
+}

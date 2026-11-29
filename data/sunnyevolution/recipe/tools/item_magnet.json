@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "b b",
+    "cdc"
+  ],
+  "key": {
+    "a": "#c:dusts/redstone",
+    "b": "#c:ingots/solarium",
+    "c": "#c:ingots/iron",
+    "d": "sunnyevolution:displacer"
+  },
+  "result": {
+    "id": "sunnyevolution:item_magnet",
+    "count": 1
+  }
+}

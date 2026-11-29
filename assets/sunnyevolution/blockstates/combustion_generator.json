@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "active=false,facing=north,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 0
+    },
+    "active=false,facing=north,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 0
+    },
+    "active=false,facing=east,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 90
+    },
+    "active=false,facing=east,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 90
+    },
+    "active=false,facing=south,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 180
+    },
+    "active=false,facing=south,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 180
+    },
+    "active=false,facing=west,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 270
+    },
+    "active=false,facing=west,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator",
+      "y": 270
+    },
+    "active=true,facing=north,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 0
+    },
+    "active=true,facing=north,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 0
+    },
+    "active=true,facing=east,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 90
+    },
+    "active=true,facing=east,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 90
+    },
+    "active=true,facing=south,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 180
+    },
+    "active=true,facing=south,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 180
+    },
+    "active=true,facing=west,sleep=false": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 270
+    },
+    "active=true,facing=west,sleep=true": {
+      "model": "sunnyevolution:block/combustion_generator_on",
+      "y": 270
+    }
+  }
+}

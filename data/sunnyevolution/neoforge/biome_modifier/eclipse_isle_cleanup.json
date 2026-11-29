@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "sunnyevolution:eclipse_isle_cleanup",
+  "step": "top_layer_modification"
+}

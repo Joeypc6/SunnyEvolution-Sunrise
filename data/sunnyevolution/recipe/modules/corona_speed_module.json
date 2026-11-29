@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "sunnyevolution:solarium_speed_module",
+    "c": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_speed_module",
+    "count": 1
+  }
+}

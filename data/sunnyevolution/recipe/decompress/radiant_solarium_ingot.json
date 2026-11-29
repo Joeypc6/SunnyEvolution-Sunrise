@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:storage_blocks/radiant_solarium"
+  ],
+  "result": {
+    "id": "sunnyevolution:radiant_solarium_ingot",
+    "count": 9
+  }
+}

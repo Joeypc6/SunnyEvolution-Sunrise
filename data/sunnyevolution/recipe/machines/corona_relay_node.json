@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "sunnyevolution:corona_energy_cell",
+    "b": "sunnyevolution:solarium_relay_node",
+    "c": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_relay_node",
+    "count": 4
+  }
+}

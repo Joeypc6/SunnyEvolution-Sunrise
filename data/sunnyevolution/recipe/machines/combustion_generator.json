@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "#c:bricks/nether",
+    "b": "#c:ingots/iron",
+    "c": "minecraft:furnace",
+    "d": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:combustion_generator",
+    "count": 1
+  }
+}

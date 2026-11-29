@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/solarium",
+    "#c:storage_blocks/redstone",
+    "#c:storage_blocks/radiant_solarium"
+  ]
+}

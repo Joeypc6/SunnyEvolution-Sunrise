@@ -1,0 +1,38 @@
+{
+  "template": "minecraft:glass",
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 8.0,
+    "requires_tool": false,
+    "sounds": "minecraft:glass",
+    "occludes": false
+  },
+  "state_properties": {
+    "mode": {
+      "type": "enum",
+      "values": [
+        "output",
+        "input"
+      ]
+    },
+    "sleep": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "mode": "output",
+    "sleep": "false"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.25,
+        0.25,
+        0.25,
+        0.75,
+        0.75,
+        0.75
+      ]
+    ]
+  }
+}

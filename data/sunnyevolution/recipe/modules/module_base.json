@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "#c:dusts/redstone",
+    "c": "#c:ingots/gold",
+    "d": "#c:ingots/solarium"
+  },
+  "result": {
+    "id": "sunnyevolution:module_base",
+    "count": 1
+  }
+}

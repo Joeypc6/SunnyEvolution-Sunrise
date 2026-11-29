@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bab",
+    "aba"
+  ],
+  "key": {
+    "a": "sunnyevolution:eclipse_shield_capacity_module",
+    "b": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:eclipse_large_shield_capacity_module",
+    "count": 1
+  }
+}

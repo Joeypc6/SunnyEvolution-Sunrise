@@ -1,0 +1,105 @@
+{
+  "template": "minecraft:glass",
+  "properties": {
+    "hardness": 8.0,
+    "explosion_resistance": 32.0,
+    "requires_tool": false,
+    "sounds": "minecraft:glass",
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "down",
+        "up",
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    },
+    "mode": {
+      "type": "enum",
+      "values": [
+        "input",
+        "output"
+      ]
+    },
+    "sleep": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "mode": "input",
+    "sleep": "false"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "down": [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          0.375,
+          0.6875
+        ]
+      ],
+      "up": [
+        [
+          0.3125,
+          0.625,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      "north": [
+        [
+          0.3125,
+          0.3125,
+          0.0,
+          0.6875,
+          0.6875,
+          0.375
+        ]
+      ],
+      "south": [
+        [
+          0.3125,
+          0.3125,
+          0.625,
+          0.6875,
+          0.6875,
+          1.0
+        ]
+      ],
+      "west": [
+        [
+          0.0,
+          0.3125,
+          0.3125,
+          0.375,
+          0.6875,
+          0.6875
+        ]
+      ],
+      "east": [
+        [
+          0.625,
+          0.3125,
+          0.3125,
+          1.0,
+          0.6875,
+          0.6875
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "sunnyevolution:end_solarium_ore",
+  "step": "underground_ores"
+}

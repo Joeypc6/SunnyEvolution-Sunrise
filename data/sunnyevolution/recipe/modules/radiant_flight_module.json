@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/radiant_solarium",
+    "b": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:slow_falling"
+        }
+      }
+    },
+    "c": "sunnyevolution:corona_core",
+    "d": "sunnyevolution:corona_flight_module",
+    "e": "minecraft:firework_rocket"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_flight_module",
+    "count": 1
+  }
+}

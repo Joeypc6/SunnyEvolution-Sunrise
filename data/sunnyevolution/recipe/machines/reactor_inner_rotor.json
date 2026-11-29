@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcc"
+  ],
+  "key": {
+    "a": "#c:ingots/radiant_solarium",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:ingots/solarium"
+  },
+  "result": {
+    "id": "sunnyevolution:reactor_inner_rotor",
+    "count": 1
+  }
+}

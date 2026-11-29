@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sunnyevolution:block/creative_energy_source"
+  }
+}

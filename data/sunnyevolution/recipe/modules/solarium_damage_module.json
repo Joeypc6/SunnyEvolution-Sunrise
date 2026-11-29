@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "cba"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strength"
+        }
+      }
+    },
+    "c": "#c:ingots/gold",
+    "d": "#c:dusts/glowstone",
+    "e": "sunnyevolution:module_base"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_damage_module",
+    "count": 1
+  }
+}

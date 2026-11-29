@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "#c:ingots/gold",
+    "c": "#c:gems/diamond"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_core",
+    "count": 1
+  }
+}

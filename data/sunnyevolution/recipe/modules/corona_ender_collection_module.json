@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "minecraft:ender_eye",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:ingots/solarium",
+    "d": "sunnyevolution:module_base",
+    "e": "#c:chests/ender"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_ender_collection_module",
+    "count": 1
+  }
+}

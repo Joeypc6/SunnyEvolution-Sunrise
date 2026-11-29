@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cbc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:ingots/gold",
+    "b": "#c:gems/diamond",
+    "c": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:reactor_focus_ring",
+    "count": 1
+  }
+}

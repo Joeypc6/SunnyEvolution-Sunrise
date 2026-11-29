@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eae"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:golden_boots",
+    "c": "sunnyevolution:solarium_core",
+    "d": "sunnyevolution:module_base",
+    "e": "minecraft:piston"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_hill_step_module",
+    "count": 1
+  }
+}

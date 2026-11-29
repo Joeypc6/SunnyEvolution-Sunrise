@@ -1,0 +1,8 @@
+{
+  "feature": "sunnyevolution:eclipse_isle_cleanup",
+  "placement": [
+    {
+      "type": "sunnyevolution:isle_cell"
+    }
+  ]
+}

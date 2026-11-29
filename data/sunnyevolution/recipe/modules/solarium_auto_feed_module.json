@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "minecraft:golden_apple",
+    "c": "minecraft:cookie",
+    "d": "sunnyevolution:module_base",
+    "e": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:solarium_auto_feed_module",
+    "count": 1
+  }
+}

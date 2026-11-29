@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "minecraft:end_crystal",
+    "c": "sunnyevolution:solarium_wireless_node",
+    "d": "sunnyevolution:module_base",
+    "e": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:corona_energy_link_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "#c:ingots/netherite",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:ingots/radiant_solarium",
+    "d": "sunnyevolution:corona_shield_capacity_module",
+    "e": "sunnyevolution:corona_core"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_shield_capacity_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "b b",
+    "cdc"
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "#c:dusts/redstone",
+    "c": "#c:ingots/radiant_solarium",
+    "d": "sunnyevolution:item_magnet"
+  },
+  "result": {
+    "id": "sunnyevolution:advanced_item_magnet",
+    "count": 1
+  }
+}

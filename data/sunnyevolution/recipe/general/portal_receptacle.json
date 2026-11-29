@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " c ",
+    "a a"
+  ],
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "sunnyevolution:solarium_core",
+    "c": "sunnyevolution:charged_obsidian"
+  },
+  "result": {
+    "id": "sunnyevolution:portal_receptacle",
+    "count": 1
+  }
+}

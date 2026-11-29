@@ -1,0 +1,218 @@
+{
+  "charge": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:charge",
+        "stream": false
+      }
+    ]
+  },
+  "discharge": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:discharge",
+        "stream": false
+      }
+    ]
+  },
+  "boom": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:boom",
+        "stream": false
+      }
+    ]
+  },
+  "beam": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:beam",
+        "stream": false
+      }
+    ]
+  },
+  "portal": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:displacer_portal",
+        "stream": false
+      }
+    ]
+  },
+  "fusion_explosion": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:fusion_explosion",
+        "stream": false
+      }
+    ]
+  },
+  "chaos_chamber_ambient": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:chaos_chamber_ambient",
+        "stream": true
+      }
+    ]
+  },
+  "core_sound": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:core_sound",
+        "stream": false
+      }
+    ]
+  },
+  "shield_strike": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:shield_strike",
+        "stream": false
+      }
+    ]
+  },
+  "energy_bolt": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:energy_bolt",
+        "stream": false
+      }
+    ]
+  },
+  "fusion_complete": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:fusion_complete",
+        "stream": false
+      }
+    ]
+  },
+  "fusion_rotation": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:fusion_rotation",
+        "stream": false
+      }
+    ]
+  },
+  "electric_buzz": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:electric_buzz",
+        "stream": false
+      }
+    ]
+  },
+  "sun_dial_effect": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:sun_dial_effect",
+        "stream": false
+      }
+    ]
+  },
+  "generator1": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:generator1",
+        "stream": false
+      }
+    ]
+  },
+  "generator2": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:generator2",
+        "stream": false
+      }
+    ]
+  },
+  "generator3": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:generator3",
+        "stream": false
+      }
+    ]
+  },
+  "blink": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:blink",
+        "stream": false
+      }
+    ]
+  },
+  "staff_charge_electric": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:staff_charge_electric",
+        "stream": false
+      }
+    ]
+  },
+  "staff_charge_fire": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:staff_charge_fire",
+        "stream": false
+      }
+    ]
+  },
+  "staff_hit_default": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:staff_hit_default",
+        "stream": false
+      }
+    ]
+  },
+  "staff_hit_electric": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:staff_hit_electric",
+        "stream": false
+      }
+    ]
+  },
+  "crystal_unstable": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:crystal_unstable",
+        "stream": false
+      }
+    ]
+  },
+  "crystal_beam": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:crystal_beam",
+        "stream": false
+      }
+    ]
+  },
+  "crystal_destabilize": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:crystal_destabilize",
+        "stream": false
+      }
+    ]
+  },
+  "crystal_restore": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:crystal_restore",
+        "stream": false
+      }
+    ]
+  },
+  "guardian_thonk": {
+    "sounds": [
+      {
+        "name": "sunnyevolution:guardian_thonk",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "sunnyevolution:solarium_block",
+    "sunnyevolution:radiant_solarium_block",
+    "sunnyevolution:charged_obsidian",
+    "sunnyevolution:eclipse_crystal",
+    "sunnyevolution:eclipse_crystal_part",
+    "sunnyevolution:steady_spawner"
+  ]
+}

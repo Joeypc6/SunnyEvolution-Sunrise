@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ab",
+    " ca",
+    "d  "
+  ],
+  "key": {
+    "a": "#c:ingots/solarium",
+    "b": "#c:gems/diamond",
+    "c": "minecraft:blaze_rod",
+    "d": "sunnyevolution:solarium_core"
+  },
+  "result": {
+    "id": "sunnyevolution:node_linker",
+    "count": 1
+  }
+}

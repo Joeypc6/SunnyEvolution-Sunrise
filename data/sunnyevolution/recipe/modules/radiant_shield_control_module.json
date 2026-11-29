@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "#c:gems/emerald",
+    "b": "#c:ingots/netherite",
+    "c": "sunnyevolution:radiant_core",
+    "d": "sunnyevolution:corona_shield_control_module"
+  },
+  "result": {
+    "id": "sunnyevolution:radiant_shield_control_module",
+    "count": 1
+  }
+}

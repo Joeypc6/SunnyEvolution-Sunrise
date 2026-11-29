@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcc"
+  ],
+  "key": {
+    "a": "#c:gems/diamond",
+    "b": "sunnyevolution:solarium_core",
+    "c": "#c:ingots/solarium"
+  },
+  "result": {
+    "id": "sunnyevolution:reactor_outer_rotor",
+    "count": 1
+  }
+}

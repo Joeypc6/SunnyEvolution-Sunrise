@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sleep=false": {
+      "model": "sunnyevolution:block/creative_energy_source"
+    },
+    "sleep=true": {
+      "model": "sunnyevolution:block/creative_energy_source"
+    }
+  }
+}

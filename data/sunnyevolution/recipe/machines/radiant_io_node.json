@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sunnyevolution:radiant_relay_node"
+  ],
+  "result": {
+    "id": "sunnyevolution:radiant_io_node",
+    "count": 2
+  }
+}
