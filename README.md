@@ -2,7 +2,7 @@
 
 # Sunny Evolution
 
-**Early Access.**
+**Early Access.** Home page: https://joeypc6.github.io/SunnyEvolution-Sunrise/
 
 <p align="center">
   <img src="docs/images/1-energy-vault-guide.jpg" alt="The energy vault in the field guide" width="49%">
