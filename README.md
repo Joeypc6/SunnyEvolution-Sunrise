@@ -5,13 +5,14 @@
 **Early Access.** Home page: https://joeypc6.github.io/SunnyEvolution-Sunrise/
 
 <p align="center">
-  <img src="docs/images/1-energy-vault-guide.jpg" alt="The energy vault in the field guide" width="49%">
-  <img src="docs/images/2-reactor-running.jpg" alt="A running stellar reactor" width="49%">
-  <img src="docs/images/3-fusion-crafting-guide.jpg" alt="Fusion crafting in the field guide" width="49%">
-  <img src="docs/images/4-displacer-portal.jpg" alt="A displacer portal" width="49%">
-  <img src="docs/images/5-steady-spawner.jpg" alt="The steady spawner at work" width="49%">
+  <img src="docs/images/stellar-reactor-dev-preview.png" alt="Blue stabilizer beams converge on the running stellar reactor beneath a red injector beam" width="49%">
+  <img src="docs/images/1-energy-vault-guide.jpg" alt="Field guide diagram of a formed energy vault with stabilizers and a pylon" width="49%">
+  <img src="docs/images/3-fusion-crafting-guide.jpg" alt="Field guide diagram of fusion injectors arranged around a crafting core" width="49%">
+  <img src="docs/images/eclipse-isle-crystal-dev-preview.png" alt="A red Eclipse Isle crystal floats in a dark chamber of charged obsidian" width="49%">
+  <img src="docs/images/warden-crystal-cage-dev-preview.png" alt="A red Warden crystal glows inside an iron-bar cage below the Eclipse Warden boss bar" width="49%">
 </p>
 
+The reactor and Eclipse Isle screenshots are previews from an unreleased Sunny Evolution build tested on Sunrise Dev `814d486`.
 
 A Sunrise (Minecraft Java 26.3 in Rust) native mod: solarium ores and a four-tier material ladder, a giant multiblock
 energy vault, wireless energy nodes, fusion crafting on pedestals, a combustion generator and mob grinder, modular
