@@ -368,6 +368,14 @@ fn read_str(b: &[u8], i: &mut usize) -> Option<String> {
     Some(s)
 }
 
+fn read_preset_entry(b: &[u8], i: &mut usize) -> Option<(bool, u8, i32, f64, String)> {
+    let [global, item_kind, slot, value @ ..] = *b.get(*i..)?.first_chunk::<11>()?;
+    let mut next = *i + 11;
+    let key = read_str(b, &mut next)?;
+    *i = next;
+    Some((global != 0, item_kind, i32::from(i8::from_le_bytes([slot])), f64::from_le_bytes(value), key))
+}
+
 impl IPayloadHandler for PresetIn {
     fn handle(&self, payload: PayloadBytes, cx: &mut dyn IPayloadContext) -> Result<(), PayloadHandleError> {
         let Ok(player) = cx.player() else { return Ok(()) };
@@ -378,13 +386,7 @@ impl IPayloadHandler for PresetIn {
         let Some(name) = read_str(b, &mut i) else { return Ok(()) };
         let mut applied: Vec<String> = Vec::new();
         let now = host.player(uuid).and_then(|p| p.level(&*host)).and_then(|l| l.game_time(&*host)).unwrap_or(0);
-        while i + 10 <= b.len() {
-            let global = b[i] != 0;
-            let item_kind = b[i + 1];
-            let slot = i8::from_le_bytes([b[i + 2]]) as i32;
-            let value = f64::from_le_bytes(b[i + 3..i + 11].try_into().unwrap_or([0; 8]));
-            i += 11;
-            let Some(key) = read_str(b, &mut i) else { break };
+        while let Some((global, item_kind, slot, value, key)) = read_preset_entry(b, &mut i) {
             if !admit(uuid, now) {
                 break;
             }
@@ -3119,6 +3121,25 @@ fn parse_ui(text: &str, a: &mut Adv) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn truncated_preset_entry_is_rejected() {
+        let mut payload = vec![1, b'P', 1, 2, (-8_i8).to_le_bytes()[0]];
+        payload.extend_from_slice(&2.5_f64.to_le_bytes());
+        payload.extend_from_slice(&[3, b'k', b'e', b'y']);
+
+        for end in 2..payload.len() {
+            let mut cursor = 0;
+            let truncated = &payload[..end];
+            assert_eq!(read_str(truncated, &mut cursor).as_deref(), Some("P"));
+            assert_eq!(read_preset_entry(truncated, &mut cursor), None);
+            assert_eq!(cursor, 2);
+        }
+
+        let mut cursor = 2;
+        assert_eq!(read_preset_entry(&payload, &mut cursor), Some((true, 2, -8, 2.5, "key".into())));
+        assert_eq!(cursor, payload.len());
+    }
 
     fn ent(key: &str) -> Entry {
         Entry { kind: 3, slot: 0, key: key.into(), label: key.into(), global: false, module: false, integer: false, toggle: false, fmt: 0,
