@@ -614,7 +614,7 @@ pub(crate) fn chestpiece_tick(host: &mut dyn ServerHost, player: PlayerRef, plac
             e -= cost;
         }
         let ent = player.entity();
-        if let Some(v) = ent.velocity(&*host) {
+        if let Some(v) = ent.delta_movement(&*host) {
             let mut nv = v;
             if slow && !creative {
                 nv = [v[0] * 0.95, if v[1] > 0.0 { v[1] * 0.95 } else { v[1] }, v[2] * 0.95];
@@ -629,7 +629,7 @@ pub(crate) fn chestpiece_tick(host: &mut dyn ServerHost, player: PlayerRef, plac
                 }
             }
             if nv != v {
-                let _ = ent.set_velocity(host, nv);
+                let _ = ent.set_delta_movement(host, nv);
             }
         }
     }

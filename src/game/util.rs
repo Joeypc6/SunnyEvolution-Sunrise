@@ -10,7 +10,10 @@ use std::sync::OnceLock;
 /// A level ray's block hit, or None for a miss, a ray into unloaded columns or a refused ray (`LevelRef::clip` with
 /// no entity's collision context).
 pub(crate) fn clip_hit(level: LevelRef, host: &dyn Host, from: [f64; 3], to: [f64; 3], blocks: ClipBlock, fluids: ClipFluid) -> Option<ClipHit> {
-    level.clip(host, from, to, blocks, fluids).filter(|h| !h.miss)
+    match level.clip(host, from, to, blocks, fluids, CollisionContext::Empty) {
+        Ok(ClipOutcome::Hit(hit)) => Some(hit),
+        _ => None,
+    }
 }
 
 pub(crate) fn j(s: &str) -> JavaString {

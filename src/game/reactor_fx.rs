@@ -981,7 +981,7 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
     // Players inside the sphere radius + 0.5 are pushed outwards, harder the deeper they are.
     if let Some(pl) = host.local_player() {
         let e = pl.entity();
-        if let (Some(at), Some(vel)) = (e.position(&*host), e.velocity(&*host)) {
+        if let (Some(at), Some(vel)) = (e.position(&*host), e.delta_movement(&*host)) {
             let body = [at[0], at[1] + 0.9, at[2]];
             let mut push = [0.0; 3];
             for (p, n) in &cores {
@@ -995,7 +995,7 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
                 }
             }
             if len(push) > 0.0 {
-                let _ = host.set_local_player_velocity(add(vel, push));
+                let _ = e.set_delta_movement(host, add(vel, push));
             }
         }
     }
