@@ -1,6 +1,6 @@
-summary = "Early Access: dragon-age tech with an energy vault, a stellar reactor, fusion crafting, modular energy gear, displacers and the Eclipse Warden."
+summary = "Alpha for Dev 814d486 with energy vaults, stellar reactors, fusion crafting, modular gear, displacers and the Eclipse Warden."
 description = """
-**Early Access.** Late-game technology for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3), in the spirit of
+**Alpha for Sunrise Dev 814d486.** Late-game technology for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3), in the spirit of
 Draconic Evolution. Sunny Evolution is a clean-room mod: its code was written from a description of how things behave,
 and none of the original's code was read or used. The art and sounds are Draconic Evolution's, by brandon3055 and
 contributors, under CC BY-NC-SA 4.0. See `NOTICE` and `CREDITS-ART.md`.
@@ -20,37 +20,40 @@ What it adds:
 
 The server checks every click, and everything is saved with the world.
 
-Known gaps in this Early Access release:
+Known limitations in this alpha:
 
-- **The Eclipse Warden's summoning** is still being checked: in our test, the fight stopped after its first stage.
-  The isle, its crystal and its chamber generate as they should.
+- **The Eclipse Warden** completed summoning and defeat on Dev 814d486. An administrator using `/setblock` to remove
+  the centre crystal during an active fight can disrupt the encounter.
 - **The chestpiece slot for modular armour** (a Curios-style extra slot) waits for Sunrise's built-in equivalent
   (sunrise#1033). The chestpiece works in the normal armour slot.
+- **Windows native builds** on the tested public launcher omitted `sunrise_controllers`, `sunrise_video_plus` and
+  `geckolib`. The verified workaround restores those three folders from the matching public Dev's
+  `sunrise-native-mods/` into an isolated copy of the generated native build. A normal launcher install still needs verification.
 
-Performance, measured with one of each of its 46 block types placed and idle (budget: 0.1 ms per tick and per frame):
+On Dev 814d486, the Windows test fixture with 46 idle Sunny Evolution blocks averaged 1.50 ms per client frame and
+3.56 ms per server tick. The same fixture without the mod averaged 0.60 ms per frame and 2.67 ms per tick.
+The observed increases of 0.91 ms per frame and 0.90 ms per tick exceed the 0.10 ms targets. The traces include engine
+rendering and block-entity work. The fly-through captures did not isolate the mod's contribution to individual hitches.
 
-- **Server:** about 0.1 ms per tick. Idle machines sleep and stop ticking until something changes.
-- **Client:** about 0.11 ms per frame. Most of that is the engine's own cost for any mod block entity in view
-  (sunrise#7336); idle blocks reuse their last drawing.
-- The mod with none of its blocks placed costs about 0.03 ms per tick.
+Idle machines sleep until something changes.
 """
 
 [[screenshots]]
-path = "page/1-energy-vault-guide.jpg"
-caption = "The field guide: a formed energy vault with its stabilizers and pylon."
+path = "page/stellar-reactor-dev-preview.png"
+caption = "A running stellar reactor on the Dev 814d486 test build."
 
 [[screenshots]]
-path = "page/2-reactor-running.jpg"
-caption = "A running stellar reactor: the core in its containment shell, fed by the stabilizer and injector beams."
+path = "page/1-energy-vault-guide.jpg"
+caption = "A formed energy vault with its stabilizers and pylon in the field guide."
 
 [[screenshots]]
 path = "page/3-fusion-crafting-guide.jpg"
-caption = "Fusion crafting in the field guide: the injectors charge and the ingredients fly into the core."
+caption = "Fusion crafting in the field guide."
 
 [[screenshots]]
-path = "page/4-displacer-portal.jpg"
-caption = "A displacer portal in its charged obsidian frame."
+path = "page/eclipse-isle-crystal-dev-preview.png"
+caption = "The Eclipse Isle’s central crystal on the Dev 814d486 test build."
 
 [[screenshots]]
-path = "page/5-steady-spawner.jpg"
-caption = "The steady spawner with a radiant core at work."
+path = "page/warden-crystal-cage-dev-preview.png"
+caption = "A shielded Warden crystal during the Eclipse Warden fight on the Dev 814d486 test build."

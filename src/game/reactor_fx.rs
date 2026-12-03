@@ -707,12 +707,11 @@ pub(crate) fn draw(event: &mut RenderLevelStageEvent<'_>) {
     let stage = event.stage;
     {
         // Diagnostics: every stage the engine calls us with, once each (the first 16 kinds).
-        static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
-        let name = format!("{stage:?}");
+        static SEEN: Mutex<Vec<RenderLevelStage>> = Mutex::new(Vec::new());
         let mut seen = lock(&SEEN);
-        if seen.len() < 16 && !seen.contains(&name) {
-            diag(&format!("Sunny Evolution: render stage {name} (batched {})", BATCHED.load(std::sync::atomic::Ordering::Relaxed)));
-            seen.push(name);
+        if seen.len() < 16 && !seen.contains(&stage) {
+            diag(&format!("Sunny Evolution: render stage {stage:?} (batched {})", BATCHED.load(std::sync::atomic::Ordering::Relaxed)));
+            seen.push(stage);
         }
     }
     if !BATCHED.load(std::sync::atomic::Ordering::Relaxed) {
@@ -977,11 +976,10 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
         let now = Instant::now();
         s.cores.iter().filter(|(_, (at, _))| now.duration_since(*at) <= Duration::from_secs(1)).map(|(p, (_, n))| (*p, n.clone())).collect()
     };
-    let level_t = host.level(host.dimension()).and_then(|l| l.game_time(&*host)).unwrap_or(0);
     // Players inside the sphere radius + 0.5 are pushed outwards, harder the deeper they are.
-    if let Some(pl) = host.local_player() {
+    if !cores.is_empty() && let Some(pl) = host.local_player() {
         let e = pl.entity();
-        if let (Some(at), Some(vel)) = (e.position(&*host), e.velocity(&*host)) {
+        if let (Some(at), Some(vel)) = (e.position(&*host), e.delta_movement(&*host)) {
             let body = [at[0], at[1] + 0.9, at[2]];
             let mut push = [0.0; 3];
             for (p, n) in &cores {
@@ -995,7 +993,7 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
                 }
             }
             if len(push) > 0.0 {
-                let _ = host.set_local_player_velocity(add(vel, push));
+                let _ = e.set_delta_movement(host, add(vel, push));
             }
         }
     }
@@ -1011,6 +1009,10 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
         }
         keep
     });
+    if cores.is_empty() {
+        return;
+    }
+    let level_t = host.level(host.dimension()).and_then(|l| l.game_time(&*host)).unwrap_or(0);
     for (p, n) in &cores {
         if matches!(n.state, State::Invalid | State::Cold) {
             continue;

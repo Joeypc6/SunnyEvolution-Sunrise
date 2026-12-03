@@ -213,7 +213,7 @@ fn pull(host: &mut dyn ServerHost, uuid: u128, advanced: bool) {
             }
             let to = rules::landing(feet, eye[1], random(), random());
             if e.teleport_to(host, to, None) {
-                let _ = e.set_velocity(host, [0.0; 3]);
+                let _ = e.set_delta_movement(host, [0.0; 3]);
                 let _ = e.reset_fall_distance(host);
                 let _ = ie.set_no_pickup_delay(host);
                 moved.push((0..3).map(|i| (at[i] - feet[i]) * (at[i] - feet[i])).sum::<f64>().sqrt());

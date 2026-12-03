@@ -3172,7 +3172,11 @@ mod tests {
         assert_eq!(overlapping(&wins, 9, r), vec![1, 2]);
         assert_eq!(snap_targets(&wins, 9, r, &[1]).len(), 1);
         assert!(snap_targets(&wins, 9, r, &[1, 2]).is_empty());
-        assert!(snap_targets(&wins, 1, rect_of(&wins[0]), &[]).is_empty(), "a window never snaps against itself");
+        assert_eq!(
+            snap_targets(&wins, 1, rect_of(&wins[0]), &[]),
+            vec![rect_of(&wins[1])],
+            "a window never snaps against itself",
+        );
     }
 
     #[test]

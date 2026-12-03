@@ -277,7 +277,7 @@ pub(crate) fn arrows_tick(host: &mut dyn ServerHost) {
         if g <= 0.0 {
             continue;
         }
-        let Some(v) = e.velocity(&*host) else { continue };
+        let Some(v) = e.delta_movement(&*host) else { continue };
         let speed = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
         if speed < 0.05 || e.on_ground(&*host).unwrap_or(false) {
             continue; // stuck in a block or stopped
@@ -285,7 +285,7 @@ pub(crate) fn arrows_tick(host: &mut dyn ServerHost) {
         // Vanilla takes 0.05 a tick; give back what our rule keeps off.
         let back = 0.05 - rules::arrow_gravity(speed, v0, g);
         if back > 0.0 {
-            let _ = e.set_velocity(host, [v[0], v[1] + back, v[2]]);
+            let _ = e.set_delta_movement(host, [v[0], v[1] + back, v[2]]);
         }
     }
     if !gone.is_empty() {
@@ -328,7 +328,7 @@ pub(crate) fn arrow_impact(host: &mut dyn ServerHost, e: &ProjectileImpactEvent<
         return false;
     };
     let owner = if e.owner != 0 { host.entity(e.owner) } else { None };
-    let v = arrow_ent.velocity(&*host).unwrap_or([0.0; 3]);
+    let v = arrow_ent.delta_movement(&*host).unwrap_or([0.0; 3]);
     let speed = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
     let base = proj.base_damage(&*host).unwrap_or(2.0);
     let crit = proj.critical(&*host).unwrap_or(false);
@@ -380,8 +380,8 @@ pub(crate) fn arrow_impact(host: &mut dyn ServerHost, e: &ProjectileImpactEvent<
             let h = (v[0] * v[0] + v[2] * v[2]).sqrt();
             let resist = l.attribute_value(&*host, "minecraft:knockback_resistance").unwrap_or(0.0).clamp(0.0, 1.0);
             let k = punch as f64 * 0.6 * (1.0 - resist);
-            if h > 1e-6 && k > 0.0 && let Some(cur) = target.velocity(&*host) {
-                let _ = target.set_velocity(host, [cur[0] + v[0] / h * k, cur[1] + 0.1, cur[2] + v[2] / h * k]);
+            if h > 1e-6 && k > 0.0 && let Some(cur) = target.delta_movement(&*host) {
+                let _ = target.set_delta_movement(host, [cur[0] + v[0] / h * k, cur[1] + 0.1, cur[2] + v[2] / h * k]);
             }
         }
         let done = with_arrow(e.projectile, |a| {

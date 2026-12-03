@@ -66,7 +66,7 @@ impl Hooks for Mod {
         game::armour::dragon_watch(host);
     }
 
-    fn screen_char_typed_pre(&self, _host: &dyn ClientHost, event: &mut ScreenCharTypedPreEvent<'_>) -> Flow {
+    fn screen_char_typed_pre(&self, _host: &mut dyn ClientHost, event: &mut ScreenCharTypedPreEvent<'_>) -> Flow {
         if game::displacer_ui::char_typed(event.c) || game::grinder_ui::char_typed(event.c) || game::devices_ui::char_typed(event.c) {
             return Flow::Cancel;
         }
@@ -77,7 +77,7 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    fn screen_key_pressed_pre(&self, _host: &dyn ClientHost, event: &mut ScreenKeyPressedPreEvent<'_>) -> Flow {
+    fn screen_key_pressed_pre(&self, _host: &mut dyn ClientHost, event: &mut ScreenKeyPressedPreEvent<'_>) -> Flow {
         if game::displacer_ui::key_pressed(event.key) || game::grinder_ui::key_pressed(event.key) || game::devices_ui::key_pressed(event.key) {
             return Flow::Cancel;
         }
@@ -88,27 +88,27 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    fn screen_mouse_button_pressed_pre(&self, host: &dyn ClientHost, event: &mut ScreenMouseButtonPressedPreEvent<'_>) -> Flow {
+    fn screen_mouse_button_pressed_pre(&self, host: &mut dyn ClientHost, event: &mut ScreenMouseButtonPressedPreEvent<'_>) -> Flow {
         if game::ui::hud_editor_pressed(event.screen, event.button)
             || game::colour_ui::mouse_pressed(host, event.screen, event.button, event.modifiers)
             || game::config_ui::mouse_pressed(host, event.screen, event.button, event.modifiers) { Flow::Cancel } else { Flow::Continue }
     }
 
-    fn screen_mouse_button_released_pre(&self, host: &dyn ClientHost, event: &mut ScreenMouseButtonReleasedPreEvent<'_>) -> Flow {
+    fn screen_mouse_button_released_pre(&self, host: &mut dyn ClientHost, event: &mut ScreenMouseButtonReleasedPreEvent<'_>) -> Flow {
         if game::ui::hud_editor_released(event.screen)
             || game::displacer_ui::mouse_released(event.screen, event.button)
             || game::colour_ui::mouse_released(host, event.screen, event.button, event.modifiers)
             || game::config_ui::mouse_released(host, event.screen, event.button, event.modifiers) { Flow::Cancel } else { Flow::Continue }
     }
 
-    fn screen_mouse_dragged_pre(&self, host: &dyn ClientHost, event: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
+    fn screen_mouse_dragged_pre(&self, host: &mut dyn ClientHost, event: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
         if game::ui::hud_editor_dragged(event.screen)
             || game::displacer_ui::mouse_dragged(event.screen, event.button)
             || game::colour_ui::mouse_dragged(host, event.screen, event.button, event.delta)
             || game::config_ui::mouse_dragged(host, event.screen, event.button, event.delta) { Flow::Cancel } else { Flow::Continue }
     }
 
-    fn screen_mouse_scrolled_pre(&self, host: &dyn ClientHost, event: &mut ScreenMouseScrolledPreEvent<'_>) -> Flow {
+    fn screen_mouse_scrolled_pre(&self, host: &mut dyn ClientHost, event: &mut ScreenMouseScrolledPreEvent<'_>) -> Flow {
         if game::displacer_ui::mouse_scrolled(event.screen, event.scroll[1])
             || game::extractor::mouse_scrolled(event.screen, event.scroll[1])
             || game::grinder_ui::mouse_scrolled(host, event.screen, event.scroll[1])

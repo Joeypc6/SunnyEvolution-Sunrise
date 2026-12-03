@@ -89,26 +89,26 @@ pub(crate) mod lc {
     pub const LEN: usize = 12;
 }
 
-fn encode_look(l: &Look) -> Result<Compound, AttachmentError> {
+fn encode_look(l: &Look, _context: &CodecContext, _initial: bool) -> Result<Option<Compound>, AttachmentError> {
     let mut c = Compound::new();
     c.insert(j("v"), Tag::IntArray(l.0.iter().map(|f| f.to_bits() as i32).collect()));
-    Ok(c)
+    Ok(Some(c))
 }
 
-fn decode_look(c: &Compound) -> Result<Look, AttachmentError> {
+fn decode_look(c: &Compound, _context: &CodecContext) -> Result<Look, AttachmentError> {
     match c.get(&j("v")) {
         Some(Tag::IntArray(v)) => Ok(Look(v.iter().map(|b| f32::from_bits(*b as u32)).collect())),
         _ => Ok(Look::default()),
     }
 }
 
-fn encode_mark(v: &bool) -> Result<Compound, AttachmentError> {
+fn encode_mark(v: &bool, _context: &CodecContext) -> Result<Option<Compound>, AttachmentError> {
     let mut c = Compound::new();
     c.insert(j("w"), Tag::Byte(*v as i8));
-    Ok(c)
+    Ok(Some(c))
 }
 
-fn decode_mark(c: &Compound) -> Result<bool, AttachmentError> {
+fn decode_mark(c: &Compound, _context: &CodecContext) -> Result<bool, AttachmentError> {
     Ok(matches!(c.get(&j("w")), Some(Tag::Byte(1))))
 }
 
@@ -136,7 +136,7 @@ pub(crate) struct Puppet;
 pub(crate) fn register(r: &mut dyn Registrar) {
     let look = r
         .register_attachment_type(AttachmentDescriptor::new("sunnyevolution:warden_look", Look::default)
-            .sync(AttachmentCodec { encode: encode_look, decode: decode_look }))
+            .sync(AttachmentSyncCodec { encode: encode_look, decode: decode_look }))
         .expect("warden_look attachment");
     let wither = r
         .register_attachment_type(AttachmentDescriptor::new("sunnyevolution:warden_wither", || false)
@@ -157,7 +157,7 @@ pub(crate) fn register(r: &mut dyn Registrar) {
     for (path, w, h, pickable, chunks) in [("eclipse_warden", 16.0, 8.0, true, 16), ("warden_crystal", 2.0, 3.0, true, 16),
                                            ("warden_projectile", 2.0, 2.0, false, 12)] {
         let _ = r.declare_general_entity(path, GeneralEntityCategory::Misc, w, h, None, GeneralSavePolicy::NoSave, false,
-                                         pickable, Some(PushReaction::IgnoreEntity), chunks, 1, 1, &[]);
+                                         pickable, true, Some(PushReaction::IgnoreEntity), chunks, 1, 1, &[]);
     }
     for e in [WARDEN, CRYSTAL, PROJECTILE] {
         r.entity_part(e, Puppet);
@@ -1071,7 +1071,7 @@ fn player_target(host: &mut dyn ServerHost, pl: PlayerRef, uuid: u128, arena: V3
     let feet = V3::of(e.position(&*host)?);
     let bb = e.bounding_box(&*host);
     let centre = bb.map(|b| V3::new((b[0][0] + b[1][0]) / 2.0, (b[0][1] + b[1][1]) / 2.0, (b[0][2] + b[1][2]) / 2.0)).unwrap_or(feet.add(V3::new(0.0, 0.9, 0.0)));
-    let vel = V3::of(e.velocity(&*host).unwrap_or([0.0; 3]));
+    let vel = V3::of(e.delta_movement(&*host).unwrap_or([0.0; 3]));
     let creative = pl.is_creative(&*host).unwrap_or(false);
     let spectator = pl.is_spectator(&*host).unwrap_or(false);
     let attackable = !creative && !spectator && !peaceful && feet.dist(warden) <= 300.0;
@@ -1411,9 +1411,9 @@ fn charged_effects(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mu
             }
             if let Some(l) = host.living(e)
                 && l.is_gliding(&*host).unwrap_or(false)
-                && let Some(v) = e.velocity(&*host)
+                && let Some(v) = e.delta_movement(&*host)
             {
-                let _ = e.set_velocity(host, [v[0] * 0.75, if v[1] > 0.0 { v[1] * 0.75 } else { v[1] }, v[2] * 0.75]);
+                let _ = e.set_delta_movement(host, [v[0] * 0.75, if v[1] > 0.0 { v[1] * 0.75 } else { v[1] }, v[2] * 0.75]);
             }
             let ground = e.on_ground(&*host).unwrap_or(false);
             let t = live.air_ticks.entry(u).or_insert(0);
@@ -1690,7 +1690,7 @@ pub(crate) fn projectile_hit(host: &mut dyn ServerHost, e: &ProjectileImpactEven
     if role_of(e.projectile).is_some() {
         return true; // our own projectile: handled by its flight
     }
-    let v = proj_ent.velocity(&*host).unwrap_or([0.0; 3]);
+    let v = proj_ent.delta_movement(&*host).unwrap_or([0.0; 3]);
     let speed = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
     let base = host.projectile(proj_ent).and_then(|p| p.base_damage(&*host)).unwrap_or(2.0);
     let amount = (speed * base).ceil();

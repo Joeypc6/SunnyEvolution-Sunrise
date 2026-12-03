@@ -2,7 +2,7 @@
 
 # Sunny Evolution
 
-**Early Access.** Home page: https://joeypc6.github.io/SunnyEvolution-Sunrise/
+**Alpha preview `0.1.0-alpha.1` for Sunrise Dev `814d486`.** See the [project site](https://joeypc6.github.io/SunnyEvolution-Sunrise/) and [release notes](RELEASE-NOTES.md). The first release is pending.
 
 <p align="center">
   <img src="docs/images/stellar-reactor-dev-preview.png" alt="Blue stabilizer beams converge on the running stellar reactor beneath a red injector beam" width="49%">
@@ -20,6 +20,12 @@ energy tools and armour with a module grid, the stellar reactor, displacers with
 bottled souls, the steady spawner, the solarium chest, the enchant extractor, redstone devices (sensors, flow gates, rain
 sensor, signal dial, sky controller, particle emitter, charging station), and the Eclipse Isle with its warden boss.
 The field guide item (and the W key with GuideME installed) opens the in-game guide in English, Spanish and German.
+
+## Alpha limitations
+
+- The tested Windows launcher omitted three bundled Dev folders. The alpha ran after the matching folders were restored to an isolated native-build copy. The release notes describe the workaround.
+- The measured 46-block idle fixture added **0.91 ms per client frame** and **0.90 ms per server tick** on the test PC. The traces could not establish which individual hitches were caused by the mod.
+- The Eclipse Warden fight passed through defeat and reload. Removing its centre crystal with `/setblock` during combat can disrupt the encounter. The modular chestpiece uses the standard armour slot while the extra slot is unavailable.
 
 Written by Joeypc6's team from a behaviour-only spec (`../spec`); no code of any other mod was read or used.
 

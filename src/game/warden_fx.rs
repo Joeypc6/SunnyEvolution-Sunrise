@@ -1591,17 +1591,23 @@ pub(crate) fn boss_bar(bar: &ClientBossBar, x: i32, y: i32, increment: &mut i32)
 /// `render_gui_post`: the shield strip under each warden bar (cyan while immune, red otherwise, with moving ripple
 /// lines, hidden right of the shield fraction) and a small spinning crystal with "xN" for the crystals left.
 pub(crate) fn hud(host: &dyn ClientHost, draw: &mut dyn DrawContext) {
-    let (bars, warden) = client(|c| {
+    let hud = client(|c| {
+        if c.bars.is_empty() {
+            return None;
+        }
         let bars = std::mem::take(&mut c.bars);
-        let w = c.seen.iter().find(|s| s.kind == 1).map(|s| s.look.clone());
-        (bars, w)
+        let look = &c.seen.iter().find(|s| s.kind == 1)?.look;
+        Some((
+            bars,
+            look_of(look, lw::SHIELD).clamp(0.0, 1.0),
+            look_of(look, lw::IMMUNE) > 0.5,
+            look_of(look, lw::CRYSTALS) as i32,
+        ))
     });
-    let Some(l) = warden else { return };
+    let Some((bars, shield, immune, crystals)) = hud else { return };
     let t = host.level(host.dimension()).and_then(|lv| lv.game_time(host)).unwrap_or(0) as f64;
     for [x, y] in bars {
         let (x, y) = (x as f32, y as f32 + 6.0);
-        let shield = look_of(&l, lw::SHIELD).clamp(0.0, 1.0);
-        let immune = look_of(&l, lw::IMMUNE) > 0.5;
         let (r, g, b) = if immune { (0.0, 1.0, 1.0) } else { (1.0, 0.0, 0.0) };
         draw.fill([x, y, 182.0, 3.0], 0x8010_0010);
         let wpx = 182.0 * shield;
@@ -1616,14 +1622,13 @@ pub(crate) fn hud(host: &dyn ClientHost, draw: &mut dyn DrawContext) {
                 }
             }
         }
-        let n = look_of(&l, lw::CRYSTALS) as i32;
-        if n > 0 {
+        if crystals > 0 {
             let cx = x + 182.0 + 6.0;
             let cy = y - 6.0;
             let spin = (t * 0.15).sin().abs() as f32;
             let half = 3.0 * spin.max(0.2);
             draw.quad([[cx - half, cy + 4.0], [cx, cy], [cx + half, cy + 4.0], [cx, cy + 8.0]], 0xFFD0_2030);
-            draw.text(&format!("x{n}"), [cx + 5.0, cy], 0xFFE0_E0E0, true);
+            draw.text(&format!("x{crystals}"), [cx + 5.0, cy], 0xFFE0_E0E0, true);
         }
     }
 }

@@ -59,11 +59,11 @@ struct SavedRecord(Compound);
 
 static RECORD_KEY: OnceLock<AttachmentKey<SavedRecord>> = OnceLock::new();
 
-fn encode_record(r: &SavedRecord) -> Result<Compound, AttachmentError> {
-    Ok(r.0.clone())
+fn encode_record(r: &SavedRecord, _context: &CodecContext) -> Result<Option<Compound>, AttachmentError> {
+    Ok(Some(r.0.clone()))
 }
 
-fn decode_record(c: &Compound) -> Result<SavedRecord, AttachmentError> {
+fn decode_record(c: &Compound, _context: &CodecContext) -> Result<SavedRecord, AttachmentError> {
     Ok(SavedRecord(c.clone()))
 }
 
@@ -347,7 +347,7 @@ fn blink(host: &mut dyn ServerHost, pl: PlayerRef) {
     let _ = level.play_sound(host, "sunnyevolution:blink", eye, SoundSource::Players, 1.0, 1.0, None);
     let gliding = host.living(e).and_then(|l| l.is_gliding(&*host)).unwrap_or(false);
     let moved = if gliding && hit.is_none() {
-        e.move_by(host, [to[0] - feet[0], to[1] - feet[1], to[2] - feet[2]], MoveCause::SelfMovement).is_some()
+        e.move_by(host, [to[0] - feet[0], to[1] - feet[1], to[2] - feet[2]], MoveCause::SelfMovement).is_ok()
     } else {
         e.teleport_to(host, to, None)
     };

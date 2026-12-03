@@ -383,7 +383,7 @@ fn run(host: &mut dyn ServerHost, level: LevelRef, p: Pos, tier: Tier, soul: &st
             let _ = e.broadcast_event(host, 20);
         }
         if t.flings && living {
-            let _ = e.set_velocity(host, rules::fling(r));
+            let _ = e.set_delta_movement(host, rules::fling(r));
         }
         spawned += 1;
     }
