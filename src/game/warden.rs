@@ -259,6 +259,9 @@ pub(crate) struct Live {
     /// The fight's arena is not at its isle's centre (a hand-placed crystal): inert, breakable, no blast.
     moved: bool,
     dirty: bool,
+    /// Ticks since the warden last reported in (Q32); with no warden state (`brain` None) in an active fight the
+    /// warden is lost and the manager waits for the rescue.
+    reporting: wr::Reporting,
 }
 
 type Map = HashMap<(LevelRef, Pos), Live>;
@@ -326,11 +329,10 @@ fn load(nbt: &Compound, origin: Pos, moved: bool) -> Live {
             b.enter_dying();
         }
         brain = Some(b);
-    } else if fight.stage == FightStage::Active {
-        // An active fight with no saved warden: summon one (the lost-warden rescue).
-        fight.warden = Some(wr::Warden::new(&c));
-        brain = Some(Brain::new(origin, V3::centre(origin + Pos::new(0, wr::WARDEN_SPAWN_HEIGHT, 0)), 0.0, c.charge_attack, 7));
     }
+    // An active fight with no saved warden has lost it: the manager waits for it to report in and after 1200 ticks
+    // summons a fresh one (the lost-warden rescue, Q32; `watch_warden`).
+    let reporting = wr::Reporting { unreported: get_i(nbt, "w_unreported", 0).max(0) as u32 };
     // Room for every crystal the raising will add: sized to the saved count only, the first raised crystal
     // indexed past the end (a panic each tick that stopped every summoning at stage 2).
     let n = fight.crystals.len().max(wr::CRYSTAL_COUNT);
@@ -359,6 +361,7 @@ fn load(nbt: &Compound, origin: Pos, moved: bool) -> Live {
         wing_hits: HashMap::new(),
         moved,
         dirty: false,
+        reporting,
     }
 }
 
@@ -393,6 +396,7 @@ fn save(nbt: &mut Compound, live: &Live) {
             }
         }
     }
+    set_i(nbt, "w_unreported", live.reporting.unreported as i32);
 }
 
 // ---- The crystal block ---------------------------------------------------------------------------------------------
@@ -441,15 +445,17 @@ impl BlockEntityPart for CrystalBlockPart {
             return;
         }
         match wr::crystal_block_broken(defeated, moved, &cfg()) {
-            wr::CrystalBlockBreak::Restore => lock(&PENDING).push(Pending::Restore(p, nbt.clone())),
+            // Before the defeat it puts itself back next tick (09), whatever replaced it (a creative break or a
+            // /setblock): the fight stays in memory with its warden and crystals, so nothing is orphaned and the
+            // put-back block entity carries on with it.
+            wr::CrystalBlockBreak::Restore => {
+                lock(&PENDING).push(Pending::Restore(p, nbt.clone()));
+                return;
+            }
             wr::CrystalBlockBreak::Shatter { shards, explode } => {
-                if shards > 0
-                    && let Some(k) = cached_item_key("sunnyevolution:eclipse_shard")
-                    && let Some(stack) = ItemStack::new(k, shards)
-                {
-                    let _ = event.effects.drop_slot(Some(stack));
-                }
-                lock(&PENDING).push(Pending::Shatter(p, explode));
+                // The shards are spawned on the next server tick, after the blast (a removal-effects drop made no item
+                // for this block, and a blast would destroy items dropped before it).
+                lock(&PENDING).push(Pending::Shatter(p, explode, shards));
             }
         }
         fights(|m| m.retain(|(_, q), _| *q != p));
@@ -499,8 +505,8 @@ enum Pending {
     Sync(Pos),
     /// Broken before the defeat: put back with its saved fight.
     Restore(Pos, Compound),
-    /// Broken after: remove the parts, maybe explode.
-    Shatter(Pos, bool),
+    /// Broken after: remove the parts, maybe explode, then drop the shards.
+    Shatter(Pos, bool, u32),
 }
 
 static PENDING: Mutex<Vec<Pending>> = Mutex::new(Vec::new());
@@ -528,7 +534,12 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
             match &job {
                 Pending::Sync(_) => {}
                 Pending::Restore(p, nbt) => {
-                    if super::vault::block_id(&*host, level, *p).as_deref() == Some("minecraft:air")
+                    // Only the level whose fight it is: a crystal block entity there, or the fight still in memory.
+                    let ours = fights(|m| m.contains_key(&(level, *p)));
+                    let here = super::vault::block_id(&*host, level, *p);
+                    if ours
+                        && here.is_some()
+                        && here.as_deref() != Some(CRYSTAL_BLOCK)
                         && let Some(s) = host.block_state_id(CRYSTAL_BLOCK)
                     {
                         let _ = level.set_block(host, arr(*p), s, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS);
@@ -537,7 +548,7 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
                         }
                     }
                 }
-                Pending::Shatter(p, explode) => {
+                Pending::Shatter(p, explode, shards) => {
                     let Some(air) = host.block_state_id("minecraft:air") else { continue };
                     let mut found = false;
                     for (q, b) in isle::crystal_blocks(*p) {
@@ -550,8 +561,41 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
                         let _ = level.explode(host, None, centre(*p), wr::CRYSTAL_BLOCK_EXPLOSION_POWER, false, ExplosionInteraction::Block,
                                               ExplosionSettings::default());
                     }
+                    if *shards > 0
+                        && let Some(stack) = stack_of(&*host, "sunnyevolution:eclipse_shard", *shards)
+                    {
+                        let c = centre(*p);
+                        let _ = level.spawn_item_with_motion(host, c[0], c[1], c[2], stack, [0.0; 3], 10);
+                    }
                 }
             }
+        }
+    }
+    put_back_replaced(host);
+}
+
+/// The eclipse crystal puts itself back the next tick while its warden is undefeated (09), also when it was replaced
+/// without its removal side effects (`/setblock` skips them, so no `pre_remove_side_effects` queued a restore): every
+/// undefeated fight in memory whose crystal position, loaded, holds another block gets its crystal back, carrying the
+/// fight's current state, and the fight goes on with the same warden and crystals.
+fn put_back_replaced(host: &mut dyn ServerHost) {
+    let open: Vec<(LevelRef, Pos)> = fights(|m| m.iter().filter(|(_, l)| !l.fight.defeated() && !l.moved).map(|(k, _)| *k).collect());
+    for (level, p) in open {
+        let here = super::vault::block_id(&*host, level, p);
+        if here.is_none() || here.as_deref() == Some(CRYSTAL_BLOCK) || super::with_state(|s| s.quiet.contains(&p)) {
+            continue;
+        }
+        let Some(state) = host.block_state_id(CRYSTAL_BLOCK) else { continue };
+        let Some(nbt) = fights(|m| m.get(&(level, p)).map(|l| {
+            let mut c = Compound::new();
+            save(&mut c, l);
+            c
+        })) else {
+            continue;
+        };
+        let _ = level.set_block(host, arr(p), state, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS);
+        if let Some(e) = host.block_entity(level, arr(p)) {
+            let _ = e.replace_data(host, nbt);
         }
     }
 }
@@ -682,6 +726,7 @@ fn run(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mut Live) {
     }
     // The fight.
     ensure_puppets(host, level, o, live);
+    watch_warden(host, level, o, live);
     let wpos = live.brain.as_ref().map(|b| b.body.pos).unwrap_or(arena);
     let events = live.fight.tick((wpos.x, wpos.y, wpos.z), mob_loot(&*host, level), &mut live.rng);
     for e in events {
@@ -825,6 +870,8 @@ fn fight_event(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mut Li
                 let _ = item.set_persistent(host, true);
                 let mut c = Compound::new();
                 c.insert(j("Age"), Tag::Short(-32768));
+                // `set_no_gravity` alone did not hold for item entities: the saved flag too (09: no gravity).
+                c.insert(j("NoGravity"), Tag::Byte(1));
                 let _ = item.merge_nbt(host, c);
             }
             for w in std::mem::take(&mut live.withers) {
@@ -898,6 +945,21 @@ fn ensure_puppets(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mut
             live.crystals[i] = None;
         }
     }
+    // The warden's puppet: one the manager made and something else removed (a command, another mod) is lost, as the
+    // original's boss entity would be; the manager drops its state and waits for the rescue (`watch_warden`, Q32). A
+    // puppet the manager itself put away (`release`: nobody near, the isle unloading) stands for the saved boss and
+    // comes back at once.
+    if let Some(e) = live.warden
+        && alive_puppet(&*host, Some(e)).is_none()
+        && live.fight.stage == FightStage::Active
+        && !live.fight.warden.as_ref().is_some_and(|w| w.death_ticks.is_some())
+    {
+        index_set(e.id(), None);
+        live.warden = None;
+        live.fight.warden = None;
+        live.brain = None;
+        live.dirty = true;
+    }
     if let Some(b) = live.brain.as_ref()
         && alive_puppet(&*host, live.warden).is_none()
         && let Some(e) = spawn_puppet(host, level, WARDEN, b.body.pos, b.body.yaw as f32)
@@ -905,6 +967,47 @@ fn ensure_puppets(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mut
         index_set(e.id(), Some((level, o, Role::Warden)));
         live.warden = Some(e);
     }
+}
+
+/// Lost-warden rescue (09 "During the fight", Q32): the warden reports in every tick its entity is loaded; after
+/// 1200 ticks without, the manager adopts any loaded warden entity in the fight area that no other fight holds, and
+/// if there is none it summons a fresh warden at O + 80 as at the end of the summoning (full health, shield 0, Start
+/// phase, a random heading).
+fn watch_warden(host: &mut dyn ServerHost, level: LevelRef, o: Pos, live: &mut Live) {
+    let present = live.brain.is_some() && alive_puppet(&*host, live.warden).is_some();
+    if live.reporting.tick(present) != wr::WardenWatch::Rescue {
+        return;
+    }
+    live.dirty = true;
+    let c = cfg();
+    let arena = V3::centre(o);
+    let r = wr::TRACK_RADIUS;
+    let mut found = None;
+    let _ = level.visit_entities_in(&*host, [arena.x - r, arena.y - r, arena.z - r], [arena.x + r, arena.y + r, arena.z + r], &mut |e| {
+        let is_warden = e.kind(&*host).and_then(|k| k.id(&*host)).is_some_and(|n| n.to_string() == WARDEN);
+        let free = role_of(e.id()).is_none_or(|(l, p, _)| l == level && p == o);
+        if is_warden && free && e.is_alive(&*host).unwrap_or(false) {
+            found = Some(e);
+            return ControlFlow::Break(());
+        }
+        ControlFlow::Continue(())
+    });
+    if let Some(e) = found {
+        // Adopt it: the fight's warden from here on, where it stands.
+        let at = e.position(&*host).map(V3::of).unwrap_or(arena);
+        let yaw = e.rotation(&*host).map_or(0.0, |r| r[0] as f64);
+        if live.fight.warden.is_none() {
+            live.fight.warden = Some(wr::Warden::new(&c));
+        }
+        live.brain = Some(Brain::new(o, at, yaw, c.charge_attack, live.rng.next_u64()));
+        index_set(e.id(), Some((level, o, Role::Warden)));
+        live.warden = Some(e);
+        return;
+    }
+    live.fight.warden = Some(wr::Warden::new(&c));
+    let yaw = (live.rng.f64() * 360.0) as f32;
+    fight_event(host, level, o, live, FightEvent::SpawnWarden { pos: o + Pos::new(0, wr::WARDEN_SPAWN_HEIGHT, 0), yaw });
+    ensure_puppets(host, level, o, live);
 }
 
 fn set_look(host: &mut dyn ServerHost, e: EntityRef, v: Vec<f32>) {
@@ -1716,23 +1819,4 @@ pub(crate) fn projectile_hit(host: &mut dyn ServerHost, e: &ProjectileImpactEven
     }
     fights(|m| m.insert(key, live));
     true
-}
-
-// ---- Damage types ------------------------------------------------------------------------------------------------
-
-/// The warden's damage types and the implosion ignore armour, toughness, Resistance, Protection, shields and the hurt
-/// cooldown (09 "Damage types"); applied here while sunrise#6120 keeps mod types out of vanilla's bypass tags.
-pub(crate) fn strip(damage_type: &str, container: &mut DamageContainer) -> bool {
-    if !matches!(damage_type, DMG_CONTACT | DMG_LASER | DMG_PROJECTILE | DMG_IMPLOSION) {
-        return false;
-    }
-    for r in [Reduction::Armor, Reduction::Enchantments, Reduction::MobEffects, Reduction::Invulnerability] {
-        container.add_reduction_modifier(r, |_, _| 0.0);
-    }
-    true
-}
-
-/// Our modular shield treats the warden's types as armour-bypassing (x 3 cost, 09).
-pub(crate) fn bypasses_armour(damage_type: &str) -> bool {
-    matches!(damage_type, DMG_CONTACT | DMG_LASER | DMG_PROJECTILE | DMG_IMPLOSION)
 }

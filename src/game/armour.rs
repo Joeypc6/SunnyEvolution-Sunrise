@@ -29,23 +29,6 @@ fn with_wearers<T>(f: impl FnOnce(&mut HashMap<u32, Wearer>) -> T) -> T {
 /// Our own kill damage (never stopped by undying): the void converts to it for chestpiece wearers.
 pub(crate) const KILL: &str = "minecraft:out_of_world";
 
-// The fallback tables hold exactly the vanilla 26.3 tag members (tools/validate_damage.py checks them).
-fn magic(id: &str) -> bool {
-    matches!(id, "minecraft:magic" | "minecraft:indirect_magic" | "minecraft:sonic_boom" | "minecraft:thorns")
-}
-
-fn bypasses_armour(id: &str) -> bool {
-    matches!(id, "minecraft:on_fire" | "minecraft:in_wall" | "minecraft:cramming" | "minecraft:drown" | "minecraft:fly_into_wall"
-        | "minecraft:generic" | "minecraft:wither" | "minecraft:dragon_breath" | "minecraft:starve" | "minecraft:fall"
-        | "minecraft:ender_pearl" | "minecraft:freeze" | "minecraft:stalagmite" | "minecraft:magic" | "minecraft:indirect_magic"
-        | "minecraft:out_of_world" | "minecraft:generic_kill" | "minecraft:sonic_boom" | "minecraft:outside_border")
-}
-
-fn bypasses_invulnerability(id: &str) -> bool {
-    matches!(id, "minecraft:out_of_world" | "minecraft:generic_kill")
-}
-
-/// The damage hook: true cancels the hit (shield blocked it, or undying's invulnerability).
 /// Is the damage type in a damage-type tag (mod types included)? None when tags are unavailable.
 fn in_tag(level: &dyn LevelHost, damage_type: &str, tag: &str) -> Option<bool> {
     let t = Identifier::parse(tag).ok()?;
@@ -53,15 +36,12 @@ fn in_tag(level: &dyn LevelHost, damage_type: &str, tag: &str) -> Option<bool> {
     level.tags().damage_type_in_tag(damage_type, key.typed::<DamageTypeKey>())
 }
 
+/// The damage hook: true cancels the hit (shield blocked it, or undying's invulnerability).
 pub(crate) fn incoming(level: &dyn LevelHost, entity: i32, damage_type: &str, container: &mut DamageContainer) -> bool {
-    // The tags (vanilla's `minecraft:bypasses_armor`, `bypasses_invulnerability`; magic = the witch's resisted set),
-    // or'd with the fixed vanilla table: while sunrise#6120 stands, a mod adding its damage types to a vanilla tag
-    // (Tinkers) makes the engine drop that tag whole, so the tag alone would answer false for vanilla types.
-    let either = |tag: &str, table: fn(&str) -> bool| in_tag(level, damage_type, tag).unwrap_or(false) || table(damage_type);
-    // The warden's damage types bypass armour too (09; mod types stay out of vanilla tags while sunrise#6120 stands).
-    let bypass = either("minecraft:bypasses_armor", bypasses_armour) || super::warden::bypasses_armour(damage_type);
-    let invul = either("minecraft:bypasses_invulnerability", bypasses_invulnerability);
-    let is_magic = either("minecraft:witch_resistant_to", magic);
+    let has_tag = |tag: &str| in_tag(level, damage_type, tag).unwrap_or(false);
+    let bypass = has_tag("minecraft:bypasses_armor");
+    let invul = has_tag("minecraft:bypasses_invulnerability");
+    let is_magic = has_tag("minecraft:witch_resistant_to");
     with_wearers(|w| {
         let Some(wear) = w.get_mut(&(entity as u32)) else { return false };
         if wear.invulnerable_until > wear.now && !invul {
@@ -160,6 +140,9 @@ pub(crate) fn death(host: &mut dyn ServerHost, entity: u32, damage_type: &str) -
 
 static DRAGONS: Mutex<Option<HashSet<u128>>> = Mutex::new(None);
 
+/// The entity tag a dragon gets once it has dropped its heart, dust and egg (saved with the dragon).
+const DROPPED_TAG: &str = "sunnyevolution.dropped";
+
 /// The Ender Dragon's drops (01 "Ender Dragon kill"): each dragon once.
 pub(crate) fn dragon_death(host: &mut dyn ServerHost, entity: u32, kind: &str) {
     if kind != "minecraft:ender_dragon" {
@@ -224,8 +207,11 @@ pub(crate) fn dragon_watch(host: &mut dyn ServerHost) {
 
 fn dragon_drops(host: &mut dyn ServerHost, e: EntityRef) {
     let Some(uuid) = e.uuid(host) else { return };
+    // "Each dragon drops once", across restarts: the mark is an entity tag, saved with the dragon itself
+    // (`Entity.addTag` answers false when the dragon already has it). The in-memory set covers this session.
     let first_time = DRAGONS.lock().unwrap_or_else(|x| x.into_inner()).get_or_insert_with(HashSet::new).insert(uuid);
-    if !first_time {
+    let unmarked = e.add_tag(host, DROPPED_TAG);
+    if !first_time || !unmarked {
         return;
     }
     let Some(level) = host.level("minecraft:the_end") else { return };

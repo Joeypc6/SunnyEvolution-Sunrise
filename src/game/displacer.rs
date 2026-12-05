@@ -669,7 +669,8 @@ impl ItemPart for Basic {
     }
 
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        // The server uses every click; the client the same, or the other hand's use follows (`predict`).
+        let HostSide::Server(host) = host else { return Some(InteractionResult::Success) };
         let pl = host.player(event.player)?;
         let u = user_of(&*host, pl, DISPLACER)?;
         let mut d = basic_of(event.stack);
@@ -708,7 +709,8 @@ impl ItemPart for Advanced {
     }
 
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        // The server uses every click; the client the same, or the other hand's use follows (`predict`).
+        let HostSide::Server(host) = host else { return Some(InteractionResult::Success) };
         let cfg = config().displacer.clone();
         let (uuid, hand) = (event.player, event.hand);
         let pl = host.player(uuid)?;
@@ -1010,14 +1012,13 @@ fn fuel_line(host: &mut dyn ServerHost, uuid: u128) {
     }
 }
 
-/// The selection readout (10): the chat lines cannot be replaced in place (no API), so the middle line goes to the
-/// action bar (the spec's fallback): ">" name "<", arrows green, name gold.
+/// The selection readout (10): three chat lines that replace the previous readout in place (the client's tagged
+/// chat lines, `readout`): previous name (grey), ">" selected "<" (arrows green, name gold), next name (grey).
 fn readout(host: &mut dyn ServerHost, uuid: u128) {
     let Some((_, s)) = find_advanced(host, uuid) else { return };
-    let Some((_, me, _)) = advanced_of(&s).readout() else { return };
-    let line = coloured(Text::literal(">"), "green").append(coloured(Text::literal(me), "gold")).append(coloured(Text::literal("<"), "green"));
+    let Some((prev, me, next)) = advanced_of(&s).readout() else { return };
     if let Some(pl) = host.player(uuid) {
-        let _ = pl.action_bar(host, line);
+        super::readout::send(host, pl, super::readout::Readout::Selection, &[&prev, &me, &next]);
     }
 }
 

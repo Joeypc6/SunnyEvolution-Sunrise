@@ -472,14 +472,14 @@ impl BlockPart for InjectorPart {
     }
 
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         injector_use(host, event.click.player, event.click.hand, pos(event.click.pos), None)
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         let held = event.click.stack.cloned();
         injector_use(host, event.click.player, event.click.hand, pos(event.click.pos), held)
     }
@@ -498,7 +498,10 @@ fn injector_use(host: &mut dyn ServerHost, player: u128, hand: Hand, p: Pos, hel
         return Some(InteractionResult::SuccessServer);
     }
     let inside = e.item_slot(&*host, 0).ok().flatten();
-    let hand_place = ItemPlace::PlayerHand { player, hand };
+    // The hand's inventory slot, not `PlayerHand` (`forPlayerInteraction`): that one neither takes from nor fills a
+    // creative player's hand, so the stack went in and stayed in the hand as well (05: the injector takes the stack).
+    let slot = match hand { Hand::Off => -106, _ => pl.selected_slot(&*host).unwrap_or(0) as i32 };
+    let hand_place = ItemPlace::PlayerSlot { player, slot };
     match (inside, held) {
         (None, Some(h)) => {
             let n = if get_b(&nbt, "single") { 1 } else { h.count().min(64) };
@@ -523,7 +526,8 @@ fn injector_use(host: &mut dyn ServerHost, player: u128, hand: Hand, p: Pos, hel
         (Some(item), Some(_)) => {
             let _ = host.transaction(|host, tx| e.set_item_slot(host, tx, 0, None).map(|_| ()).map_err(|_| ()));
             let at = pl.entity().position(&*host).unwrap_or(centre(p));
-            let _ = level.spawn_item(host, at[0], at[1], at[2], item, 0);
+            // A player's drop delay (40 ticks), so the stack is seen at the feet, not back in the inventory at once.
+            let _ = level.spawn_item(host, at[0], at[1], at[2], item, 40);
         }
         (None, None) => return None,
     }
@@ -555,14 +559,14 @@ impl BlockEntityPart for InjectorPart {
 #[mod_api::sunrise_part]
 impl BlockPart for Core {
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open(host, event.click.player, pos(event.click.pos))
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open(host, event.click.player, pos(event.click.pos))
     }
 

@@ -269,15 +269,23 @@ impl BlockPart for Node {
 
     /// Sneak + right-click (empty hand or any item but a linker): toggle the IO / wireless mode.
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        let host = match side {
+            HostSide::Server(h) => h,
+            // The client answers what the server will, or it sends the click again (`predict`).
+            HostSide::Client(h) => return predict(toggles(&*h, pos(event.click.pos))),
+        };
         toggle_mode(host, event.click.player, pos(event.click.pos))
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
         let stack = event.click.stack?;
+        let host = match side {
+            HostSide::Server(h) => h,
+            HostSide::Client(h) => {
+                let linker = id_of(&*h, stack) == "sunnyevolution:node_linker";
+                return predict(!linker && toggles(&*h, pos(event.click.pos)));
+            }
+        };
         if id_of(&*host, stack) == "sunnyevolution:node_linker" {
             return None;
         }
@@ -291,6 +299,12 @@ impl BlockPart for Node {
         let into = dir_of(face).opposite();
         level.state_with_property(event.state, "facing", into.name()).map(Some)
     }
+}
+
+/// Whether the local player's click on the node at `p` toggles its mode (client side of `toggle_mode`).
+fn toggles(host: &dyn ClientHost, p: Pos) -> bool {
+    let id = host.level(host.dimension()).and_then(|l| super::vault::block_id(host, l, p)).unwrap_or_default();
+    client_sneaking(host) && node_of(&id).is_some_and(|(_, kind)| kind != Kind::Relay)
 }
 
 fn toggle_mode(host: &mut dyn ServerHost, player: u128, p: Pos) -> Option<InteractionResult> {
@@ -312,18 +326,53 @@ fn toggle_mode(host: &mut dyn ServerHost, player: u128, p: Pos) -> Option<Intera
 /// A broken node's drops (`data`, its saved compound; `state`, its block state): our node item among them keeps its
 /// energy and mode (Q9), only when it holds something worth keeping; links are lost.
 pub(crate) fn keep_on_drop(level: &dyn LevelHost, state: BlockState, data: &Compound, drops: &mut [ItemDrop]) {
+    let keep = kept(data, &level.state_string(state).unwrap_or_default());
+    for d in drops.iter_mut() {
+        keep_on_stack(&keep, &mut d.stack);
+    }
+}
+
+/// What a broken node keeps (Q9): its stored energy and, for IO and wireless nodes, the mode from its state string.
+fn kept(data: &Compound, state: &str) -> Compound {
     let mut keep = Compound::new();
     set_l(&mut keep, "E", get_l(data, "E", 0));
-    let state = level.state_string(state).unwrap_or_default();
     if let Some(mode) = state.split("mode=").nth(1).map(|m| m.split([',', ']']).next().unwrap_or("").to_owned()) {
         set_s(&mut keep, "mode", &mode);
     }
-    for d in drops.iter_mut() {
-        let is_node = cached_item_id(d.stack.item()).is_some_and(|id| node_of(id).is_some());
-        if is_node && (get_l(&keep, "E", 0) > 0 || !get_s(&keep, "mode").is_empty()) {
-            let mut c = custom_data(&d.stack);
-            set_c(&mut c, "node", keep.clone());
-            set_custom_data(&mut d.stack, c);
+    keep
+}
+
+fn keep_on_stack(keep: &Compound, stack: &mut ItemStack) {
+    let is_node = cached_item_id(stack.item()).is_some_and(|id| node_of(id).is_some());
+    if is_node && (get_l(keep, "E", 0) > 0 || !get_s(keep, "mode").is_empty()) {
+        let mut c = custom_data(stack);
+        set_c(&mut c, "node", keep.clone());
+        set_custom_data(stack, c);
+    }
+}
+
+/// `loot_drops` for a node an explosion destroyed (04: it keeps its energy and mode like a broken one). Explosions do
+/// not pass through `block_drops`, so the node's block entity is read here, while it is still in place.
+pub(crate) fn keep_on_explosion(host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
+    if event.context.explosion.is_none() {
+        return;
+    }
+    let Some((pos, state)) = event.context.block else { return };
+    let Some(state_text) = host.block_state_string(state) else { return };
+    let block = state_text.split('[').next().unwrap_or("");
+    if node_of(block).is_none() {
+        return;
+    }
+    let Some(level) = host.level(event.context.dimension) else { return };
+    let Some(be) = host.block_entity(level, pos) else { return };
+    let Some(data) = be.data(&*host) else { return };
+    let keep = kept(&data, &state_text);
+    for i in 0..event.drops.len() {
+        let Some(mut stack) = event.drops.get(i) else { continue };
+        let before = stack.clone();
+        keep_on_stack(&keep, &mut stack);
+        if stack != before {
+            let _ = event.drops.set(i, stack);
         }
     }
 }
@@ -418,7 +467,21 @@ fn say(host: &mut dyn ServerHost, player: u128, ok: bool, key: &str) {
 #[mod_api::sunrise_part]
 impl ItemPart for Linker {
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // The client answers what the server will: a `None` here made the client go on to the linker's
+            // `use_item`, so one sneak-click saved the node and then cleared the linker (`predict`).
+            HostSide::Client(h) => {
+                let player = h.local_player()?;
+                let level = h.level(h.dimension())?;
+                let main = main_hand(&*h, player);
+                let main_also = event.hand == Hand::Off && main.is_some_and(|s| id_of(&*h, &s) == "sunnyevolution:node_linker");
+                let block = super::vault::block_id(&*h, level, pos(event.pos)).unwrap_or_default();
+                let action = rules::linker_action(event.hand == Hand::Off, main_also, sneaking(&*h, player), node_of(&block).is_some(),
+                    linker_target(event.stack).is_some());
+                return Some(if action == LinkerAction::Ignore { InteractionResult::Pass } else { InteractionResult::Success });
+            }
+        };
         let player = host.player(event.player)?;
         let level = player.level(&*host)?;
         let dim = host.dimension().to_owned();
@@ -461,7 +524,10 @@ impl ItemPart for Linker {
 
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
         // Sneak + right-click air: clear.
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            HostSide::Client(h) => return predict(client_sneaking(&*h)),
+        };
         let player = host.player(event.player)?;
         if !sneaking(&*host, player) {
             return None;

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sunnyevolution:fusion_explosion",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:warden",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:warden_laser",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:warden_projectile",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:implosion",
+      "required": false
+    }
+  ]
+}

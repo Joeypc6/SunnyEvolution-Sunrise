@@ -35,6 +35,25 @@ struct Caches {
 }
 
 static CACHES: Mutex<Option<Caches>> = Mutex::new(None);
+
+/// Items players tossed (`item_toss`: the drop key, a screen's throw), by item entity id, while their pickup delay
+/// runs: with cfg `setDropOwner` they count as the tosser's own (12), as the game sets no thrower on a screen throw.
+static TOSSED: Mutex<Vec<(u32, u128)>> = Mutex::new(Vec::new());
+
+/// `item_toss`: note the tosser, and forget entries whose item is gone or may already be picked up.
+pub(crate) fn tossed(host: &mut dyn ServerHost, player: u128, item: ItemEntityRef) {
+    if !config().set_drop_owner {
+        return;
+    }
+    let id = item.entity().id();
+    let mut g = TOSSED.lock().unwrap_or_else(|e| e.into_inner());
+    g.retain(|(e, _)| host.entity(*e).and_then(|x| host.item_entity(x)).and_then(|ie| ie.pickup_delay(&*host)).is_some_and(|d| d > 0));
+    g.push((id, player));
+}
+
+fn tossed_by(id: u32, player: u128) -> bool {
+    TOSSED.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|&(e, p)| e == id && p == player)
+}
 static RNG: Mutex<u64> = Mutex::new(0x3A6E_E7A1_0C0F_FEE1);
 
 fn random() -> f64 {
@@ -194,7 +213,7 @@ fn pull(host: &mut dyn ServerHost, uuid: u128, advanced: bool) {
             let item_block = [at[0].floor() as i32, at[1].floor() as i32, at[2].floor() as i32];
             let mut v = rules::ItemView {
                 alive: e.is_alive(&*host).unwrap_or(false),
-                owned_by_player: ie.owner(&*host) == Some(me),
+                owned_by_player: rules::owned(ie.owner(&*host) == Some(me), tossed_by(e.id(), uuid), config().set_drop_owner),
                 pickup_delay: ie.pickup_delay(&*host).unwrap_or(0),
                 other_player_nearer: rules::nearest_player(at, &players, rules::OTHER_PLAYER_RADIUS).is_some_and(|n| n != mine),
                 ..Default::default()
@@ -254,7 +273,11 @@ fn pull(host: &mut dyn ServerHost, uuid: u128, advanced: bool) {
 impl ItemPart for Magnet {
     /// Sneak + use toggles; a plain use does nothing.
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // The client answers what the server will, or the other hand's use follows (`predict`).
+            HostSide::Client(h) => return predict(rules::toggle(is_on(event.stack), client_sneaking(&*h)).is_some()),
+        };
         let pl = host.player(event.player)?;
         let t = rules::toggle(is_on(event.stack), sneaking(&*host, pl))?;
         let place = ItemPlace::PlayerHand { player: event.player, hand: event.hand };

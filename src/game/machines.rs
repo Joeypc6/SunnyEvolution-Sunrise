@@ -76,12 +76,9 @@ fn creative_use(side: HostSide<'_>, player: u128, at: [i32; 3]) -> Option<Intera
     let mut c = Compound::new();
     set_l(&mut c, "rate", next);
     let _ = e.merge_data(host, c);
-    let text = if next == crate::logic::devices::UNLIMITED {
-        super::tr("msg.sunnyevolution.creative_source.unlimited")
-    } else {
-        super::tr_args("msg.sunnyevolution.creative_source.rate", &[&crate::logic::devices::creative_rate_text(next)])
-    };
-    let _ = pl.action_bar(host, text);
+    // "Rate: R E/t" in chat, replacing the previous message (11).
+    let rate = if next == crate::logic::devices::UNLIMITED { String::new() } else { crate::logic::devices::creative_rate_text(next) };
+    super::readout::send(host, pl, super::readout::Readout::Rate, &[&rate]);
     Some(InteractionResult::SuccessServer)
 }
 
@@ -331,13 +328,13 @@ impl BlockPart for GeneratorPart {
         level.state_with_property(event.state, "facing", facing_for(placer_yaw(event.context))).map(Some)
     }
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open_at(host, event.click.player, pos(event.click.pos))
     }
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open_at(host, event.click.player, pos(event.click.pos))
     }
     fn contents_changed(&self, host: &mut dyn ServerHost, event: &mut ContentsChangedEvent) {
@@ -880,13 +877,13 @@ impl BlockPart for GrinderPart {
         level.state_with_property(event.state, "facing", facing_for(placer_yaw(event.context))).map(Some)
     }
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open_at(host, event.click.player, pos(event.click.pos))
     }
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         open_at(host, event.click.player, pos(event.click.pos))
     }
 }

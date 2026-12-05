@@ -1,6 +1,7 @@
 //! Game-independent rules: every formula and decision of the spec, written over small world views so the same
 //! code runs in the game and in the unit tests (tests.md).
 
+pub mod comet;
 pub mod config;
 pub mod devices;
 pub mod displacer;

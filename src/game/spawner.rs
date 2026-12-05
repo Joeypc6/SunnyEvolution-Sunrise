@@ -163,7 +163,15 @@ fn core_on_vanilla(host: &mut dyn ServerHost, event: &UseOnEvent<'_>) -> Option<
 #[mod_api::sunrise_part]
 impl ItemPart for CoreItem {
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // The client answers what the server will, or the item's `use_item` and the other hand follow (`predict`).
+            HostSide::Client(h) => {
+                let on_spawner = h.level(h.dimension()).and_then(|l| l.block(&*h, event.pos)).and_then(|b| b.id(&*h).map(str::to_owned))
+                    .as_deref() == Some(VANILLA_SPAWNER);
+                return predict(on_spawner && our_path(&*h, event.stack).as_deref().and_then(rules::core_tier).is_some());
+            }
+        };
         core_on_vanilla(host, event)
     }
 }
@@ -219,7 +227,16 @@ impl BlockPart for SpawnerPart {
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = side else { return None };
+        let host = match side {
+            HostSide::Server(h) => h,
+            // The client answers what the server will: a soul, a spawn egg or a crafting core is used (`predict`).
+            HostSide::Client(h) => {
+                let id = event.click.stack.map(|s| id_of(&*h, s)).unwrap_or_default();
+                let used = id == BOTTLED_SOUL || rules::spawn_egg_entity(&id).is_some()
+                    || id.strip_prefix("sunnyevolution:").and_then(rules::core_tier).is_some();
+                return predict(used);
+            }
+        };
         use_on_spawner(host, event.click)
     }
 

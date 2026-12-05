@@ -541,7 +541,9 @@ fn identity_paths(host: &dyn ClientHost) -> Option<(std::path::PathBuf, std::pat
         let d = host.instance_dir().join("saves").join(f).join("sunnyevolution");
         return Some((d.join("ui.txt"), d.join("presets.txt")));
     }
-    if let Some(k) = srv.address.map(safe_key).filter(|k| !k.is_empty()) {
+    // A server: keyed by the id it sent with its config (12 `serverId`), else by its address until the id arrives.
+    let key = server_id().map(|id| safe_key(&id)).filter(|k| !k.is_empty()).or_else(|| srv.address.map(safe_key));
+    if let Some(k) = key.filter(|k| !k.is_empty()) {
         let d = config_file(host, "sunnyevolution-servers");
         return Some((d.join(format!("{k}-ui.txt")), d.join(format!("{k}-presets.txt"))));
     }
@@ -552,8 +554,44 @@ fn write_path(p: &std::path::Path, text: &str) {
     let _ = p.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::write(p, text));
 }
 
-/// The world or server the paths were last made for: integrated, save folder, address.
-static IDENTITY: Mutex<Option<(bool, Option<String>, Option<String>)>> = Mutex::new(None);
+/// The world or server the paths were last made for: integrated, save folder, address, server id.
+static IDENTITY: Mutex<Option<(bool, Option<String>, Option<String>, Option<String>)>> = Mutex::new(None);
+
+/// The `serverId` (12) the server in play sent at login; None in single-player and before it arrives.
+static SERVER_ID: Mutex<Option<String>> = Mutex::new(None);
+const SERVER_ID_CHANNEL: &str = "sunnyevolution:server_id";
+
+fn server_id() -> Option<String> {
+    SERVER_ID.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
+struct ServerIdIn;
+
+impl IPayloadHandler for ServerIdIn {
+    fn handle(&self, payload: PayloadBytes, _cx: &mut dyn IPayloadContext) -> Result<(), PayloadHandleError> {
+        let id = String::from_utf8_lossy(&payload.0).into_owned();
+        if crate::logic::config::valid_server_id(&id) {
+            *SERVER_ID.lock().unwrap_or_else(|e| e.into_inner()) = Some(id);
+        }
+        Ok(())
+    }
+}
+
+/// Server: send a joining player the server's id (`player_logged_in`).
+pub(crate) fn send_server_id(host: &mut dyn ServerHost, player: u128) {
+    let id = super::config().server_id.clone();
+    if id.is_empty() {
+        return;
+    }
+    if let Some(p) = host.player(player) {
+        let _ = host.players_send_payload(&[p], &PayloadId(SERVER_ID_CHANNEL.into()), PayloadBytes(id.into_bytes()));
+    }
+}
+
+/// Client logout: the next server sends its own id.
+pub(crate) fn forget_server_id() {
+    *SERVER_ID.lock().unwrap_or_else(|e| e.into_inner()) = None;
+}
 
 /// Switch the state to the world or server now in play: the old one is saved if it changed, the new one loads on demand.
 fn sync_identity(host: &dyn ClientHost) {
@@ -561,13 +599,14 @@ fn sync_identity(host: &dyn ClientHost) {
     {
         let Some(srv) = host.client_session().client_server() else { return };
         let mut g = IDENTITY.lock().unwrap_or_else(|e| e.into_inner());
-        let same = g.as_ref().is_some_and(|(i, f, a)| {
-            *i == srv.integrated_local && f.as_deref() == srv.save_folder && a.as_deref() == srv.address
+        let id = server_id();
+        let same = g.as_ref().is_some_and(|(i, f, a, sid)| {
+            *i == srv.integrated_local && f.as_deref() == srv.save_folder && a.as_deref() == srv.address && *sid == id
         });
         if same && with_ui(|u| u.ui_path.is_some()) {
             return;
         }
-        *g = Some((srv.integrated_local, srv.save_folder.map(str::to_owned), srv.address.map(str::to_owned)));
+        *g = Some((srv.integrated_local, srv.save_folder.map(str::to_owned), srv.address.map(str::to_owned), id));
     }
     let Some((up, pp)) = identity_paths(host) else { return };
     with_ui(|u| {
@@ -1106,6 +1145,7 @@ pub(crate) fn register(r: &mut dyn Registrar) {
     let mut payloads = r.payload_handlers();
     let mut reg = payloads.registrar("1");
     reg.play_to_server(PayloadId(PRESET_CHANNEL.into()), Arc::new(PresetIn));
+    reg.play_to_client(PayloadId(SERVER_ID_CHANNEL.into()), Some(Arc::new(ServerIdIn)));
 }
 
 /// The preset keys' ids and handles, resolved once (perf budget: no id text or lookup per key per tick).

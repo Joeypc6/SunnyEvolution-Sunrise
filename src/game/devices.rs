@@ -3,7 +3,6 @@
 //! `devices_ui`; the sky controller in `sky`, the creative energy source in `machines`.
 
 use super::util::*;
-use super::tr_args;
 use crate::logic::devices::{self as dv, HolderMode, Sensor, SensorSetting, SensorTier};
 use crate::logic::grinder::{self as grind, EntityFacts, ItemFacts, ItemSample, Profile};
 use crate::logic::{Dir, Pos};
@@ -840,7 +839,8 @@ fn dial_use(side: HostSide<'_>, player: u128, at: [i32; 3]) -> Option<Interactio
     let next = dv::dial_step(now, down);
     set_signal_prop(host, level, pos(at), "power", &next.to_string());
     let _ = level.play_sound(host, "minecraft:block.stone_button.click_on", centre(pos(at)), SoundSource::Blocks, 0.3, dv::dial_pitch(next), None);
-    let _ = pl.action_bar(host, tr_args("msg.sunnyevolution.signal_dial.strength", &[&next.to_string()]));
+    // The new number in chat, replacing the previous dial message (11).
+    super::readout::send(host, pl, super::readout::Readout::Dial, &[&next.to_string()]);
     Some(InteractionResult::SuccessServer)
 }
 

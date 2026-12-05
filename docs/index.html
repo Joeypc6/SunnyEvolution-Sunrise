@@ -12,7 +12,7 @@
   <span class="tag">Alpha 0.1.0-alpha.2</span>
   <h1>Sunny <span>Evolution</span></h1>
   <p class="lede">Late-game technology for Sunrise, the Minecraft Java 26.3 rebuilt in Rust. Giant energy vaults, fusion crafting, a stellar reactor that can explode, and a boss waiting on a floating isle in the End.</p>
-  <p class="note">Parity: 70% of the spec (audited 2026-12-05, Windows PC runs). <a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/blob/main/PARITY.md">See the audit</a>.</p>
+  <p class="note">Parity: 58% of the spec (audited 2026-12-05). <a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/blob/main/PARITY.md">See the audit</a>.</p>
   <div class="cta">
     <a class="btn main" href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/tag/v0.1.0-alpha.2">Download alpha</a>
     <a class="btn ghost" href="https://github.com/Joeypc6/SunnyEvolution-Sunrise">Source on GitHub</a>
@@ -87,13 +87,14 @@
 
 <section class="band" id="known-issues"><div class="wrap" style="max-width:1240px"><div style="max-width:760px"><h2>Known issues</h2>
 <ul class="gaps">
-<li><b>Item magnet:</b> it absorbs experience orbs, but the experience doesn't reach the player.</li>
-<li><b>Displacer:</b> a use, and portal travel, don't spend a charge.</li>
-<li><b>Being fixed, not yet tested on Windows:</b> the generator's hopper input accepts non-fuel items; the mob grinder's area outline doesn't draw; night vision stays on in daylight; aqua adept has no effect; auto feed counts nutrition only; the junk filter ignores mob drops; ender collection loses drops; the modular bow fires no arrow; the module grid screen draws no slots.</li>
-<li><b>Chestpiece slot:</b> the extra equipment slot for modular armour waits for Sunrise's built-in slot (<a href="https://github.com/sunrise-org/sunrise/issues/1033">sunrise#1033</a>). The chestpiece works in the normal armour slot meanwhile.</li>
-<li><b>Engine limits:</b> the Eclipse Isle can't force its End biome, screens can't be moved or scaled (the solarium chest screen runs off the window at GUI scale 5 and above), and the bottled soul and steady spawner items can't draw their mob.</li>
 <li><b>Over the performance target:</b> with all 46 blocks idle, the mod adds about 0.9 ms per server tick and 0.9 ms per frame. Part of the frame cost is Sunrise's own cost for each mod block entity in view (<a href="https://github.com/sunrise-org/sunrise/issues/7336">sunrise#7336</a>).</li>
-<li><b>Not yet tested on Windows:</b> a reactor meltdown, the sky controller's shows, the charging station, displacer trips to another dimension, and the newest additions (End comets, several config options, the chest's crafting result and shift-click routing).</li>
+<li><b>Chestpiece slot:</b> the extra equipment slot for modular armour waits for Sunrise's built-in slot (<a href="https://github.com/sunrise-org/sunrise/issues/1033">sunrise#1033</a>). The chestpiece works in the normal armour slot meanwhile.</li>
+<li><b>Eclipse Warden:</b> removing the centre crystal with <code>/setblock</code> during a fight can leave the Warden without its encounter.</li>
+<li><b>Ender Dragon drop:</b> the record of which dragons already dropped their loot is lost when the server restarts.</li>
+<li><b>Not built yet:</b> End comets, arrow knockback, the enchant extractor's armour slots, and the config options <code>serverId</code>, <code>setDropOwner</code>, <code>plainTierTags</code> and <code>endCometsEnabled</code>.</li>
+<li><b>Engine limits:</b> the Eclipse Isle can't force its End biome, screens can't be moved, and the bottled soul can't draw its mob (no Sunrise API yet).</li>
+<li><b>Solarium chest screen:</b> it runs off the window at GUI scale 5 and above.</li>
+<li><b>Not yet tested in game:</b> a reactor meltdown, the sky controller's shows, the charging station, the vault's visuals, the item configuration screen, and displacer trips to another dimension. The displacer and grinder wear fixes also still need a rerun.</li>
 </ul>
 <p class="note">The full list is in the <a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/blob/main/PARITY.md">parity audit</a>.</p>
 </div></div></section>

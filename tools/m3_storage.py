@@ -138,8 +138,10 @@ def finish(assets, data, write):
     """After declarations, loot and tags: the menus, the placed item's published shapes and empty loot, and the
     spawner in the wither / dragon immune tags (mobs cannot break it)."""
     menus = data / NS / "sunrise" / "menu"
-    write(menus / "solarium_chest.json", {"slots": CHEST_SLOTS, "data_slots": CHEST_DATA, "owned_slots": [64] * CHEST_SLOTS})
-    write(menus / "enchant_extractor.json", {"slots": 3, "data_slots": 0, "results": [2]})
+    # The last slot is the crafting result: take only (11; shift-clicks are routed by the chest's menu_clicked).
+    write(menus / "solarium_chest.json", {"slots": CHEST_SLOTS, "data_slots": CHEST_DATA, "owned_slots": [64] * CHEST_SLOTS,
+                                          "results": [CHEST_SLOTS - 1]})
+    write(menus / "enchant_extractor.json", {"slots": 3, "data_slots": 0, "results": [2], "player_equipment": True})
     decl = data / NS / "sunrise" / "block" / "placed_item.json"
     d = json.loads(decl.read_text(encoding="utf-8"))
     d["shapes_from_block_entity"] = True

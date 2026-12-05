@@ -148,6 +148,20 @@ pub(crate) fn tick(host: &mut dyn ServerHost, uuid: u128) {
     }
 }
 
+/// Whether a tree harvest started by clicking `clicked` on `face` finds its first log (`TreeJob::start`), read on
+/// either side: the client predicts the server's answer with it.
+pub(crate) fn finds_tree(host: &dyn Host, level: LevelRef, clicked: Pos, face: Dir) -> bool {
+    let log = |p: Pos| level.block(host, arr(p)).is_some_and(|b| block_in_tag(host, b, "minecraft:logs").unwrap_or(false));
+    log(clicked) || log(clicked - face.offset())
+}
+
+/// Whether a hoe use on `clicked` tills (`till`'s first check), read on either side.
+pub(crate) fn tills(host: &dyn Host, level: LevelRef, clicked: Pos) -> bool {
+    let id = super::vault::block_id(host, level, clicked).unwrap_or_default();
+    let above = super::vault::block_id(host, level, clicked + Pos::new(0, 1, 0)).unwrap_or_default();
+    (tillable(&id) && above == "minecraft:air") || id == "minecraft:farmland"
+}
+
 /// Releasing use stops the job at once.
 pub(crate) fn stop(uuid: u128) {
     with_jobs(|j| j.remove(&uuid));

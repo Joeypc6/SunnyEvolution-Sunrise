@@ -82,6 +82,12 @@ pub struct ItemView {
     pub inhibited: bool,
 }
 
+/// Whether an item counts as this player's for the magnet: its thrower is the player, or (cfg `setDropOwner`, 12)
+/// the player tossed it from a screen, where the game leaves the thrower unset.
+pub fn owned(thrower_is_player: bool, tossed_by_player: bool, set_drop_owner: bool) -> bool {
+    thrower_is_player || (set_drop_owner && tossed_by_player)
+}
+
 /// Whether the magnet moves this item (no item blacklist exists).
 pub fn may_pull(v: &ItemView) -> bool {
     v.alive
@@ -177,6 +183,14 @@ mod tests {
     }
 
     /// T-MAG-3 (Q24): the player's own drop (pickup delay 40) stays until the delay runs out, then it is pulled.
+    #[test]
+    fn set_drop_owner_counts_screen_tosses() {
+        assert!(owned(true, false, false));
+        assert!(owned(false, true, true));
+        assert!(!owned(false, true, false));
+        assert!(!owned(false, false, true));
+    }
+
     #[test]
     fn t_mag_3_own_drops_wait() {
         let mut v = ItemView { owned_by_player: true, pickup_delay: 40, ..free() };

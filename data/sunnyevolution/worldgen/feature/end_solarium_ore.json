@@ -5,8 +5,8 @@
   "targets": [
     {
       "target": {
-        "predicate_type": "minecraft:block_match",
-        "block": "minecraft:end_stone"
+        "predicate_type": "minecraft:tag_match",
+        "tag": "sunnyevolution:end_base_stone"
       },
       "state": "sunnyevolution:end_solarium_ore"
     }

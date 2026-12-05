@@ -967,9 +967,15 @@ def tags():
     ot = DATA / NS / "tags" / "block"
     for t in ["corona", "radiant", "eclipse"]:
         write(ot / f"needs_{t}_tool.json", {"replace": False, "values": []})
+    # 02: vanilla's netherite-incorrect blocks also hold #needs_corona_tool (the plain tier tag corona tools follow,
+    # and radiant / eclipse tools too with cfg plainTierTags).
+    write(bt / "incorrect_for_netherite_tool.json", {"replace": False, "values": [f"#{NS}:needs_corona_tool"]})
     write(ot / "mineable_with_staff.json", {"replace": False, "values": ["#minecraft:mineable/pickaxe", "#minecraft:mineable/axe",
                                                                          "#minecraft:mineable/shovel", "#minecraft:mineable/hoe"]})
     write(ot / "vault_shell.json", {"replace": False, "values": ["#c:storage_blocks/solarium", "#c:storage_blocks/redstone", "#c:storage_blocks/radiant_solarium"]})
+    # 01 "World generation": the end ore replaces the End's base stone. 26.3 has no vanilla end base stone tag, so ours
+    # holds end stone and the `c:end_stones` convention tag (skipped when missing).
+    write(ot / "end_base_stone.json", {"replace": False, "values": ["minecraft:end_stone", optional("#c:end_stones")]})
     # The vanilla enchantable/* item tags our tools, chestpieces and capacitors belong to (ENCHANT_TAGS).
     ench = {}
     for i, spec in ITEMS.items():
@@ -994,27 +1000,15 @@ def tags():
         # required entry drops the whole tag ("damage tag ... has unresolved required entries", 2026-11-28 game test).
         write(dt / f"{t}_damage.json", {"replace": False, "values": [optional(v) for v in
               [f"{NS}:{t}_arrow", f"{NS}:{t}_arrow_unblockable"] + extra]})
-    # Vanilla damage tags (base main cffe922e60 has sunrise#6152, so mod types in vanilla tags resolve): the arrows
-    # count as projectile damage (07; not the unblockable variants), and the reactor's large explosion bypasses
-    # armour, effects, resistance, shields and the cooldown and counts as an explosion (08). Optional entries, so a
-    # loader that misses them keeps the vanilla tag.
-    vt = DATA / "minecraft" / "tags" / "damage_type"
-    write(vt / "is_projectile.json", {"replace": False, "values": [optional(f"{NS}:{t}_arrow") for t in TIERS]})
-    for tag in ["bypasses_armor", "bypasses_effects", "bypasses_resistance", "bypasses_shield", "bypasses_cooldown",
-                "is_explosion"]:
-        write(vt / f"{tag}.json", {"replace": False, "values": [optional(f"{NS}:fusion_explosion")]})
+    vanilla_damage_tags()
     for t in TIERS:
         for variant in ["", "_unblockable"]:
             write(DATA / NS / "damage_type" / f"{t}_arrow{variant}.json", {"message_id": f"{NS}.arrow", "exhaustion": 0.1,
                                                                             "scaling": "when_caused_by_living_non_player"})
-    # The reactor's large explosion (08 "Entity damage"): eclipse tier. Its armour, effect, resistance, shield and
-    # cooldown bypasses are applied in code (lib.rs living_incoming_damage) while sunrise#6120 keeps mod types out
-    # of vanilla tags (bypasses_*, is_explosion).
+    # The reactor's large explosion (08 "Entity damage").
     write(DATA / NS / "damage_type" / "fusion_explosion.json", {"message_id": f"{NS}.fusion_explosion", "exhaustion": 0.0,
                                                                 "scaling": "never"})
-    # The Eclipse Warden's damage types (09 "Damage types"): always scaled by difficulty, 0.1 exhaustion; the laser
-    # and the projectile burn on death. Their armour, effect, enchantment, shield and cooldown bypasses are applied in
-    # code (lib.rs living_incoming_damage) while sunrise#6120 keeps mod types out of vanilla tags.
+    # The Eclipse Warden's damage types (09 "Damage types"): the laser and the projectile burn on death.
     for name, burn in [("warden", False), ("warden_laser", True), ("warden_projectile", True)]:
         dt_json = {"message_id": f"{NS}.{name}", "exhaustion": 0.1, "scaling": "always"}
         if burn:
@@ -1025,6 +1019,22 @@ def tags():
     # The warden belongs in `c:bosses` (11 souls), but a data tag cannot name a code-declared entity type at the game's
     # load-time check (S56); the soul code counts it as a boss itself (game/souls.rs).
     reaper()
+
+
+def vanilla_damage_tags():
+    """Damage classification and vanilla reduction bypasses (07, 08 and 09)."""
+    vt = DATA / "minecraft" / "tags" / "damage_type"
+    bypass = ["fusion_explosion", "warden", "warden_laser", "warden_projectile", "implosion"]
+    tags = {tag: bypass for tag in [
+        "bypasses_armor", "bypasses_effects", "bypasses_resistance",
+        "bypasses_enchantments", "bypasses_shield", "bypasses_cooldown",
+    ]}
+    tags["is_explosion"] = ["fusion_explosion", "warden_laser", "warden_projectile"]
+    tags["is_projectile"] = [f"{tier}_arrow" for tier in TIERS] + ["warden_projectile"]
+    for tag, damage_types in tags.items():
+        write(vt / f"{tag}.json", {"replace": False, "values": [
+            optional(f"{NS}:{damage}") for damage in damage_types
+        ]})
 
 
 def reaper():
@@ -1085,7 +1095,7 @@ def worldgen():
          [{"type": "minecraft:rarity_filter", "chance": 30}, {"type": "minecraft:in_square"},
           {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": 4}, "max_inclusive": {"absolute": 16}}},
           {"type": "minecraft:biome"}], "#minecraft:is_nether"),
-        ("end_solarium_ore", [("minecraft:end_stone", "end_solarium_ore")], 8,
+        ("end_solarium_ore", [(f"#{NS}:end_base_stone", "end_solarium_ore")], 8,
          [{"type": "minecraft:count", "count": 3}, {"type": "minecraft:in_square"},
           {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": 0}, "max_inclusive": {"absolute": 70}}},
           {"type": "minecraft:biome"}], "#minecraft:is_end"),
@@ -1113,6 +1123,13 @@ def worldgen():
         write(wg / "placed_feature" / f"{name}.json", {"feature": f"{NS}:{name}", "placement": [{"type": f"{NS}:isle_cell"}]})
         write(DATA / NS / "neoforge" / "biome_modifier" / f"{name}.json",
               {"type": "neoforge:add_features", "biomes": "#minecraft:is_end", "features": f"{NS}:{name}", "step": step})
+    # End comets (01 "World generation"; cfg endCometsEnabled): our own feature type (src/game/isle.rs), tried in 1 of
+    # 60 End chunks; the feature itself keeps to the outer End, off the isles, in empty space (logic/comet.rs).
+    write(wg / "feature" / "end_comet.json", {"type": f"{NS}:end_comet"})
+    write(wg / "placed_feature" / "end_comet.json", {"feature": f"{NS}:end_comet", "placement": [
+        {"type": "minecraft:rarity_filter", "chance": 60}, {"type": "minecraft:in_square"}, {"type": "minecraft:biome"}]})
+    write(DATA / NS / "neoforge" / "biome_modifier" / "end_comet.json",
+          {"type": "neoforge:add_features", "biomes": "#minecraft:is_end", "features": f"{NS}:end_comet", "step": "local_modifications"})
 
 
 # ---------------------------------------------------------------------------------------------------------------

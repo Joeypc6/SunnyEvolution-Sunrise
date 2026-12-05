@@ -12,9 +12,37 @@ use std::sync::Mutex;
 
 // ---- Sweep -----------------------------------------------------------------------------------------------------------
 
-/// Sword and staff with an AoE module (07 "Sweep"): other living entities within the attack AoE radius around the
-/// target, in a 100-degree cone in front of the player, not closer than 1 block, each take the hit and cost energy.
+/// Each player's attack strength as their last `attack_entity` saw it, before `Player.attack` reset the ticker.
+static STRENGTH: Mutex<Vec<(u128, f32)>> = Mutex::new(Vec::new());
+
+/// `attack_entity` (runs before the swing resets the charge): remember the strength this blow uses.
+pub(crate) fn remember_strength(host: &mut dyn ServerHost) {
+    let Some(p) = host.players().acting_player() else { return };
+    let Some(uuid) = p.entity().uuid(host) else { return };
+    let s = p.attack_strength_scale(&*host, 0.5).unwrap_or(1.0);
+    let mut g = STRENGTH.lock().unwrap_or_else(|e| e.into_inner());
+    g.retain(|(u, _)| *u != uuid);
+    g.push((uuid, s));
+}
+
+/// The strength remembered for this player's current blow (taken once). A hit without an `attack_entity` before it
+/// (not a player swing) counts as not fully charged.
+fn take_strength(uuid: u128) -> f64 {
+    let mut g = STRENGTH.lock().unwrap_or_else(|e| e.into_inner());
+    let s = g.iter().find(|(u, _)| *u == uuid).map_or(0.0, |(_, s)| *s as f64);
+    g.retain(|(u, _)| *u != uuid);
+    s
+}
+
+/// Sword and staff with an AoE module (07 "Sweep"): on a fully charged swing (strength > 0.9), other living entities
+/// within the attack AoE radius around the target, in a 100-degree cone in front of the player, not closer than
+/// 1 block, not allies, each take damage * (0.2 + 0.8 * strength^2) with knockback 0.4 and Fire Aspect, and cost
+/// energy.
 pub(crate) fn sweep(host: &mut dyn ServerHost, uuid: u128, target: u32) {
+    let strength = take_strength(uuid);
+    if !rules::sweeps_at(strength) {
+        return;
+    }
     let Some(player) = host.player(uuid) else { return };
     let Some(level) = player.level(&*host) else { return };
     let Some(stack) = main_hand(&*host, player) else { return };
@@ -33,7 +61,9 @@ pub(crate) fn sweep(host: &mut dyn ServerHost, uuid: u128, target: u32) {
     let look = pe.view_vector(&*host).unwrap_or([0.0, 0.0, 1.0]);
     let cfg = super::config();
     let creative = player.is_creative(&*host).unwrap_or(false);
-    let damage = rules::attack_damage(cfg, g.host, g.tier, g.damage(), super::items::energy(&stack)) as f32;
+    let damage = rules::attack_damage(cfg, g.host, g.tier, g.damage(), super::items::energy(&stack));
+    let hit = rules::sweep_damage(damage, strength) as f32;
+    let fire = rules::sweep_fire_ticks(enchant_level(&stack, "minecraft:fire_aspect"));
     let mut victims = Vec::new();
     let _ = level.visit_entities_in(&*host, [tp[0] - radius, tp[1] - 0.25, tp[2] - radius], [tp[0] + radius, tp[1] + 0.25 + 2.0, tp[2] + radius], &mut |e| {
         victims.push(e);
@@ -58,16 +88,31 @@ pub(crate) fn sweep(host: &mut dyn ServerHost, uuid: u128, target: u32) {
         if dist > radius || (ep[1] - tp[1]).abs() > 0.25 + 1.0 {
             continue;
         }
+        // Not allies: a player the swinger may not harm (pvp off, same team without friendly fire).
+        if let Some(vu) = e.uuid(host)
+            && let Some(vp) = host.player(vu)
+            && player.can_harm(&*host, vp) == Some(false)
+        {
+            continue;
+        }
         // Energy per extra target; stop when it runs out.
         if !creative {
             let have = main_hand(&*host, player).map_or(0, |s| super::items::energy(&s));
-            let cost = rules::energy_per_hit(cfg, g.host, damage as f64);
+            let cost = rules::energy_per_hit(cfg, g.host, damage);
             if have < cost {
                 break;
             }
             super::items::hit_paid(host, uuid);
         }
-        let _ = e.hurt(host, "minecraft:player_attack", damage, Some(pe), Some(pe));
+        if e.hurt(host, "minecraft:player_attack", hit, Some(pe), Some(pe)) == Some(true) {
+            if let Some(l) = host.living(e) {
+                // Vanilla's sweep push: knockback 0.4 along the player's facing.
+                let _ = l.knockback(host, 0.4, [-look[0], -look[2]]);
+            }
+            if fire > 0 {
+                let _ = e.set_remaining_fire_ticks(host, fire);
+            }
+        }
     }
 }
 
@@ -179,11 +224,6 @@ static CRIT: std::sync::OnceLock<ParticleKey> = std::sync::OnceLock::new();
 pub(crate) fn register_particles(r: &mut dyn Registrar) {
     let _ = CRIT.set(r.particle_key("minecraft:crit"));
 }
-
-/// Targets the "ignore projectile immunity" flag matters for (cfg `antiImmuneTargets`, 12). The config has no such
-/// field yet, so these are its defaults.
-const ANTI_IMMUNE_DEFAULT: [&str; 5] =
-    ["minecraft:enderman", "minecraft:wither", "minecraft:ender_dragon", "minecraft:shulker", "sunnyevolution:warden_wither"];
 
 /// Release: power from the draw time, the arrow from the inventory, energy per shot.
 pub(crate) fn bow_release(host: &mut dyn ServerHost, uuid: u128, ticks: i32) {
@@ -302,7 +342,14 @@ fn kind_id(host: &dyn Host, e: EntityRef) -> String {
 /// One arrow hit on `target`: the tier's arrow damage type, or its unblockable variant with no direct entity when the
 /// arrow ignores projectile immunity and the target is on the list (07 "Damage types").
 fn arrow_hurt(host: &mut dyn ServerHost, tier: crate::logic::Tier, anti_immune: bool, target: EntityRef, kind: &str, arrow: EntityRef, owner: Option<EntityRef>, amount: f32) {
-    if anti_immune && ANTI_IMMUNE_DEFAULT.contains(&kind) {
+    // Targets the "ignore projectile immunity" flag matters for: cfg `antiImmuneTargets` (12). A warden wither is a
+    // marked vanilla wither, listed by its own id.
+    let listed = anti_immune
+        && (super::config().anti_immune(kind)
+            || (kind == "minecraft:wither"
+                && super::config().anti_immune("sunnyevolution:warden_wither")
+                && super::warden::is_warden_wither(host, target.id())));
+    if listed {
         let _ = target.hurt(host, &format!("sunnyevolution:{}_arrow_unblockable", tier.name()), amount, None, owner);
     } else {
         let _ = target.hurt(host, &format!("sunnyevolution:{}_arrow", tier.name()), amount, Some(arrow), owner);
@@ -383,6 +430,27 @@ pub(crate) fn arrow_impact(host: &mut dyn ServerHost, e: &ProjectileImpactEvent<
             if h > 1e-6 && k > 0.0 && let Some(cur) = target.delta_movement(&*host) {
                 let _ = target.set_delta_movement(host, [cur[0] + v[0] / h * k, cur[1] + 0.1, cur[2] + v[2] / h * k]);
             }
+        }
+        // Post-hit effects as vanilla: a spectral energy arrow makes the target glow (its 200-tick duration).
+        if kind_id(&*host, arrow_ent) == "minecraft:spectral_arrow"
+            && let Some(k) = host.effect_key("minecraft:glowing")
+            && let Some(l) = host.living(target)
+        {
+            let _ = l.add_effect(host, &ActiveEffect::new(k, 200, 0, false, true, true));
+        }
+        // The arrow's hit sound, and the "arrow hit player" ding for a player shooter hitting another player.
+        if let Some(level) = arrow_ent.level(&*host) {
+            let pitch = 1.2 / (rng.f64() as f32 * 0.2 + 0.9);
+            let at = arrow_ent.position(&*host).unwrap_or(e.at);
+            let _ = level.play_sound(host, "minecraft:entity.arrow.hit", at, SoundSource::Neutral, 1.0, pitch, None);
+        }
+        if e.entity_kind == "minecraft:player"
+            && let Some(o) = owner
+            && o.id() != victim
+            && let Some(ou) = o.uuid(host)
+            && let Some(shooter) = host.player(ou)
+        {
+            let _ = shooter.play_sound(host, "minecraft:entity.arrow.hit_player", SoundSource::Players, 0.18, 0.45);
         }
         let done = with_arrow(e.projectile, |a| {
             a.hit_ids.push(victim);

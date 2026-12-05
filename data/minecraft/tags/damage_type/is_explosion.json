@@ -4,6 +4,14 @@
     {
       "id": "sunnyevolution:fusion_explosion",
       "required": false
+    },
+    {
+      "id": "sunnyevolution:warden_laser",
+      "required": false
+    },
+    {
+      "id": "sunnyevolution:warden_projectile",
+      "required": false
     }
   ]
 }

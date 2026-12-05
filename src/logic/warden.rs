@@ -799,9 +799,61 @@ impl Fight {
     }
 }
 
+/// Lost-warden rescue (09 "During the fight", Q32): ticks without the warden reporting in before the manager adopts a
+/// loaded warden or summons a fresh one.
+pub const RESCUE_TICKS: u32 = 1200;
+
+/// What the manager does about its warden this tick.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WardenWatch {
+    /// The warden reported in (its entity is loaded and alive).
+    Reported,
+    /// Missing, still waiting for it to come back.
+    Waiting,
+    /// Missing for `RESCUE_TICKS`: adopt any loaded warden, else summon a fresh one.
+    Rescue,
+}
+
+/// The manager's count of ticks since the warden last reported in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Reporting {
+    pub unreported: u32,
+}
+
+impl Reporting {
+    /// One tick of an active fight: `present` = a warden entity of this fight is loaded and alive.
+    pub fn tick(&mut self, present: bool) -> WardenWatch {
+        if present {
+            self.unreported = 0;
+            return WardenWatch::Reported;
+        }
+        self.unreported = self.unreported.saturating_add(1);
+        if self.unreported >= RESCUE_TICKS {
+            self.unreported = 0;
+            WardenWatch::Rescue
+        } else {
+            WardenWatch::Waiting
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn q32_rescue_after_1200_unreported_ticks() {
+        let mut r = Reporting::default();
+        assert_eq!(r.tick(true), WardenWatch::Reported);
+        for _ in 0..RESCUE_TICKS - 1 {
+            assert_eq!(r.tick(false), WardenWatch::Waiting);
+        }
+        assert_eq!(r.tick(false), WardenWatch::Rescue);
+        // The count starts again after a rescue, and a report resets it.
+        assert_eq!(r.tick(false), WardenWatch::Waiting);
+        assert_eq!(r.tick(true), WardenWatch::Reported);
+        assert_eq!(r.unreported, 0);
+    }
 
     fn cfg() -> WardenConfig {
         WardenConfig::default()

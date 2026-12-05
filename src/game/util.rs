@@ -327,6 +327,21 @@ pub(crate) fn sneaking(host: &dyn Host, player: PlayerRef) -> bool {
     entity.is_shift_key_down(host).unwrap_or(false) || entity.is_crouching(host).unwrap_or(false)
 }
 
+/// Whether the local player sneaks (client host).
+pub(crate) fn client_sneaking(host: &dyn ClientHost) -> bool {
+    host.local_player().is_some_and(|p| sneaking(host, p))
+}
+
+/// The answer a use hook gives on the client for a click the server handles.
+///
+/// A client hook that answers `None` (or `Pass`) lets the client go on with the same click: the item's own use
+/// (`use_item`) and then the other hand, each sent to the server as another use. The server then handles one click
+/// twice (a linker saves then clears, an injector takes then gives back, a toggle flips back). So the client predicts
+/// the server's answer: `Success` when the server consumes the click, `None` when it lets it through.
+pub(crate) fn predict(consumes: bool) -> Option<InteractionResult> {
+    consumes.then_some(InteractionResult::Success)
+}
+
 static CLIENT_TICKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 /// Count a client tick (`ui::client_tick`): per-frame HUD text is rebuilt once per tick (perf budget).
@@ -388,6 +403,11 @@ pub(crate) fn remember_config_dir(host: &dyn Host) {
     let _ = CONFIG_DIR.get_or_init(|| host.config_dir().to_path_buf());
 }
 
+/// Whether a host has named the game's `config/` folder yet.
+pub(crate) fn config_dir_known() -> bool {
+    CONFIG_DIR.get().is_some()
+}
+
 /// The game's `config/` folder once a host has been seen; else `<current dir>/config` (a dedicated server runs in
 /// its own folder).
 pub(crate) fn known_config_dir() -> std::path::PathBuf {
@@ -404,7 +424,62 @@ pub(crate) fn write_config_file(host: &dyn Host, name: &str, text: &str) {
 
 /// Set property `key` of the block at `p` in the host's level to `value`, telling neighbours and clients
 /// (`Level.setBlock` flags 3). A sleeping block wakes: its tick may now have something to do (`sleep`).
+///
+/// Inside [`deferring_props`] the change waits until the callback has returned (see there).
 pub(crate) fn set_prop(host: &mut dyn ServerHost, p: [i32; 3], key: &str, value: &str) {
+    let deferred = DEFERRED_PROPS.with(|d| match d.borrow_mut().as_mut() {
+        Some(list) => {
+            list.push((p, key.to_owned(), value.to_owned()));
+            true
+        }
+        None => false,
+    });
+    if !deferred {
+        set_prop_now(host, p, key, value);
+    }
+}
+
+thread_local! {
+    /// Property changes held back while a menu callback has its block entity lent (`deferring_props`).
+    static DEFERRED_PROPS: std::cell::RefCell<Option<Vec<([i32; 3], String, String)>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Property changes [`set_prop`] held back while a menu callback ran.
+pub(crate) struct HeldProps(Vec<([i32; 3], String, String)>);
+
+/// Run `f` with every [`set_prop`] held back; [`HeldProps::apply`] makes them afterwards, in order.
+///
+/// A menu callback's block entity view only lends the block state admitted for the callback: once a button changes
+/// that block's state (the vault controller's `active`), the view is gone and the fields the button changed are never
+/// written back. The state changes therefore wait until the fields are saved.
+pub(crate) fn holding_props<R>(f: impl FnOnce() -> R) -> (R, HeldProps) {
+    /// Puts the outer holding back even if `f` unwinds, so later changes are never held forever.
+    struct Restore(Option<Option<Vec<([i32; 3], String, String)>>>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            if let Some(outer) = self.0.take() {
+                DEFERRED_PROPS.with(|d| *d.borrow_mut() = outer);
+            }
+        }
+    }
+    let mut restore = Restore(Some(DEFERRED_PROPS.with(|d| d.borrow_mut().replace(Vec::new()))));
+    let out = f();
+    let held = DEFERRED_PROPS.with(|d| d.borrow_mut().take()).unwrap_or_default();
+    if let Some(outer) = restore.0.take() {
+        DEFERRED_PROPS.with(|d| *d.borrow_mut() = outer);
+    }
+    (out, HeldProps(held))
+}
+
+impl HeldProps {
+    pub(crate) fn apply(self, host: &mut dyn ServerHost) {
+        for (p, key, value) in self.0 {
+            set_prop(host, p, &key, &value);
+        }
+    }
+}
+
+fn set_prop_now(host: &mut dyn ServerHost, p: [i32; 3], key: &str, value: &str) {
     let Some(level) = host.level(host.dimension()) else { return };
     let _ = level.set_block_property(host, p, key, value, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS);
     super::sleep::wake(host, level, p);

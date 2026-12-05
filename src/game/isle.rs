@@ -12,6 +12,7 @@
 //! Features run on the worldgen workers: no host, no mutable state; the block states are resolved once at
 //! registration and the seed is a plain atomic.
 
+use crate::logic::comet;
 use crate::logic::eclipse::{self as isle, Ground, IsleBlock};
 use crate::logic::Pos;
 use mod_api::*;
@@ -27,6 +28,7 @@ struct Keys {
     cave_air: BlockKey,
     end_stone: BlockKey,
     obsidian: BlockKey,
+    spawner: BlockKey,
     blocks: Vec<(IsleBlock, BlockKey)>,
     removed_late: Vec<BlockKey>,
 }
@@ -53,12 +55,14 @@ pub(crate) fn register(r: &mut dyn Registrar) {
         cave_air: r.block_key("minecraft:cave_air"),
         end_stone: r.block_key("minecraft:end_stone"),
         obsidian: r.block_key("minecraft:obsidian"),
+        spawner: r.block_key("minecraft:spawner"),
         blocks: ALL.iter().map(|b| (*b, r.block_key(b.id()))).collect(),
         removed_late: ["minecraft:chorus_plant", "minecraft:chorus_flower", "minecraft:end_gateway"].iter().map(|b| r.block_key(b)).collect(),
     });
     r.register_placement_modifier_type("isle_cell", CellType);
     r.register_feature_type("eclipse_isle", Vec::new(), IsleFeature);
     r.register_feature_type("eclipse_isle_cleanup", Vec::new(), Cleanup);
+    r.register_feature_type("end_comet", Vec::new(), CometFeature);
 }
 
 fn cfg() -> isle::IsleConfig {
@@ -224,6 +228,68 @@ impl FeatureType for Cleanup {
                         wrote |= context.set_block([x, y, z], air, BlockUpdateFlags::CLIENTS);
                     }
                 }
+            }
+        }
+        Ok(wrote)
+    }
+}
+
+// ---- end_comet --------------------------------------------------------------------------------------------------------
+
+/// End comets (`end_comet`; cfg `endCometsEnabled`, 12): a floating ball of end stone and solarium ore with a spawner
+/// at its centre, in the outer End, away from the isles; the shape rules are `logic::comet`.
+struct CometFeature;
+
+impl FeatureType for CometFeature {
+    fn place(&self, context: &mut dyn FeatureContext, origin: [i32; 3]) -> Result<bool, FeatureError> {
+        if !super::config().end_comets_enabled {
+            return Ok(false);
+        }
+        let Some(k) = KEYS.get() else { return Ok(false) };
+        if context.dimension() != Some("minecraft:the_end") || !comet::allowed_at(origin[0], origin[2]) {
+            return Ok(false);
+        }
+        let c = cfg();
+        let (cx, cz) = (origin[0].div_euclid(16), origin[2].div_euclid(16));
+        if isle::chunk_isle(cx, cz, &c).is_some() || isle::terrain_weight(cx, cz, &c) < 1.0 {
+            return Ok(false);
+        }
+        let seed = context.random().next_long() as u64;
+        let centre = [origin[0], comet::centre_y(seed), origin[2]];
+        let plan = comet::blocks(seed);
+        // Only in empty space: every cell air and writable.
+        for (p, _) in &plan {
+            let at = [centre[0] + p.x, centre[1] + p.y, centre[2] + p.z];
+            if !context.ensure_can_write(at) {
+                return Ok(false);
+            }
+            match context.block(at) {
+                Some(s) if context.is_air(s) => {}
+                _ => return Ok(false),
+            }
+        }
+        let stone = context.state(k.end_stone);
+        let Some(&(_, ore_key)) = k.blocks.iter().find(|(b, _)| *b == IsleBlock::EndSolariumOre) else { return Ok(false) };
+        let ore = context.state(ore_key);
+        let spawner = context.state(k.spawner);
+        let mut wrote = false;
+        for (p, b) in &plan {
+            let at = [centre[0] + p.x, centre[1] + p.y, centre[2] + p.z];
+            let s = match b {
+                comet::CometBlock::EndStone => stone,
+                comet::CometBlock::Ore => ore,
+                comet::CometBlock::Spawner => spawner,
+            };
+            wrote |= context.set_block(at, s, BlockUpdateFlags::CLIENTS);
+            if *b == comet::CometBlock::Spawner {
+                let mut nbt = Compound::new();
+                nbt.insert(super::util::j("id"), Tag::String(super::util::j("minecraft:mob_spawner")));
+                let mut entity = Compound::new();
+                entity.insert(super::util::j("id"), Tag::String(super::util::j("minecraft:enderman")));
+                let mut data = Compound::new();
+                data.insert(super::util::j("entity"), Tag::Compound(entity));
+                nbt.insert(super::util::j("SpawnData"), Tag::Compound(data));
+                let _ = context.block_entity(at, nbt);
             }
         }
         Ok(wrote)

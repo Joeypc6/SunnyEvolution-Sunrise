@@ -135,10 +135,36 @@ impl Hooks for Mod {
 
     fn client_player_logging_out(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent) {
         game::displacer_fx::forget();
+        game::config_ui::forget_server_id();
+    }
+
+    /// The server's id (12 `serverId`) goes to each joining player: their client keys its saved interface state by it.
+    fn player_logged_in(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
+        game::config_ui::send_server_id(host, event.player);
+    }
+
+    /// Client option `displacerSound` (12): off silences the displacer, portal and blink sounds on this client.
+    fn play_sound(&self, _host: &mut dyn ClientHost, event: &mut PlaySoundEvent<'_>) {
+        if !game::client_options().displacer_sound
+            && matches!(event.original.identifier.as_str(), "sunnyevolution:portal" | "sunnyevolution:blink")
+        {
+            *event.sound = None;
+        }
     }
 
     fn block_drops(&self, level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
         game::block_drops(level, event);
+        Flow::Continue
+    }
+
+    /// A node an explosion destroyed keeps its energy and mode on the dropped item (04), as a broken one does.
+    fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
+        game::nodes::keep_on_explosion(host, event);
+    }
+
+    /// Items a player tosses (a screen's throw included) count as theirs for the item magnet (12 `setDropOwner`).
+    fn item_toss(&self, host: &mut dyn ServerHost, event: &mut ItemTossEvent) -> Flow {
+        game::magnet::tossed(host, event.player, event.item);
         Flow::Continue
     }
 
@@ -169,6 +195,8 @@ impl Hooks for Mod {
     /// Energy arrows: our own hit rules, shrapnel and shield breaking (07 "Energy arrow").
     /// A displacer in the main hand sends a left-clicked entity away instead of hitting it (10).
     fn attack_entity(&self, host: &mut dyn ServerHost, event: &mut AttackEntityEvent<'_>) -> Flow {
+        // The blow's attack strength, read before `Player.attack` resets it (07 "Sweep": full swings only).
+        game::combat::remember_strength(host);
         // The Eclipse Warden's puppets: our own hit rules (09).
         if game::warden::attack(host, event.entity) {
             event.cancelled = true;
@@ -320,13 +348,10 @@ impl Hooks for Mod {
 
     /// The chestpiece shield and undying's invulnerability (07 "Shield", "Undying").
     fn living_incoming_damage(&self, level: &mut dyn HitHost, event: &mut LivingIncomingDamageEvent<'_>) -> Flow {
-        // The reactor's large explosion bypasses armour, protection, resistance, shields and the cooldown (08).
-        if game::reactor::fusion_damage(event.source.damage_type, &mut event.container) {
+        // The reactor blast also skips the modular shield and Undying. Vanilla reductions use the damage tags.
+        if event.source.damage_type == game::reactor::FUSION_DAMAGE {
             return Flow::Continue;
         }
-        // The warden's damage types ignore armour, Protection, Resistance and the hurt cooldown (09); the modular
-        // shield below still takes them, as armour-bypassing.
-        game::warden::strip(event.source.damage_type, &mut event.container);
         if game::armour::incoming(&*level, event.entity, event.source.damage_type, &mut event.container) {
             event.cancelled = true;
             return Flow::Cancel;

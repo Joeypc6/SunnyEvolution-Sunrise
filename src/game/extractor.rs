@@ -325,6 +325,8 @@ const W: f32 = 198.0;
 const H: f32 = 170.0;
 const INV_X: f32 = 19.0;
 const INV_Y: f32 = 87.0;
+const ARMOR_AT: [f32; 2] = [1.0, INV_Y];
+const OFFHAND_AT: [f32; 2] = [181.0, INV_Y + 58.0];
 const ITEM_AT: [f32; 2] = [18.0, 26.0];
 const BOOK_AT: [f32; 2] = [40.0, 26.0];
 const RESULT_AT: [f32; 2] = [29.0, 48.0];
@@ -356,6 +358,10 @@ fn create(_host: &dyn ClientHost, open: MenuScreenOpen<'_>) -> Option<MenuScreen
                     slot_of(RESULT_AT, None)],
         inventory_x: INV_X,
         inventory_y: INV_Y,
+        armor_x: ARMOR_AT[0],
+        armor_y: ARMOR_AT[1],
+        offhand_x: OFFHAND_AT[0],
+        offhand_y: OFFHAND_AT[1],
         own_labels: true,
         own_background: true,
         ..MenuScreenLayout::default()
@@ -428,6 +434,10 @@ fn draw_screen(host: &dyn ClientHost, draw: &mut dyn DrawContext, o: [f32; 2], m
     // An arrow from the two inputs down to the result.
     draw.fill([o[0] + 36.0, o[1] + 43.0, 2.0, 3.0], 0xFF80_8090);
     draw_inventory(draw, o, INV_X, INV_Y);
+    for row in 0..4 {
+        slot_frame(draw, o, [ARMOR_AT[0], ARMOR_AT[1] + row as f32 * 18.0]);
+    }
+    slot_frame(draw, o, OFFHAND_AT);
     // The list.
     draw.fill([o[0] + LIST[0] - 1.0, o[1] + LIST[1] - 1.0, LIST[2] + 2.0, LIST[3] + 2.0], if light { 0xFF55_555F } else { 0xFF0A_0A0C });
     draw.fill([o[0] + LIST[0], o[1] + LIST[1], LIST[2], LIST[3]], if light { 0xFF9C_9CA8 } else { 0xFF20_2028 });

@@ -338,7 +338,21 @@ impl EnergyHandler for ItemEnergy {
 impl ItemPart for Modular {
     /// Axe and staff with a tree harvest module: tree mode on a block; the hoe tills an area.
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // The client answers what the server will: a `None` made the client go on to `use_item`, whose forest
+            // job replaced the tree job just started (`predict`).
+            HostSide::Client(h) => {
+                let g = grid(&*h, event.stack)?;
+                let level = h.level(h.dimension())?;
+                let p = pos(event.pos);
+                let face = face_dir(event.face).unwrap_or(crate::logic::Dir::Up);
+                let tree = matches!(g.host, HostKind::Axe | HostKind::Staff) && g.has(Kind::TreeHarvest)
+                    && super::tooluse::finds_tree(&*h, level, p, face);
+                let till = matches!(g.host, HostKind::Hoe | HostKind::Staff) && super::tooluse::tills(&*h, level, p);
+                return predict(tree || till);
+            }
+        };
         let g = grid(&*host, event.stack)?;
         let p = pos(event.pos);
         if matches!(g.host, HostKind::Axe | HostKind::Staff) && g.has(Kind::TreeHarvest) {
@@ -355,7 +369,15 @@ impl ItemPart for Modular {
 
     /// Forest mode: use in the air.
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // Forest mode: the client consumes the click as the server does, or the other hand's use follows
+            // (`predict`). The bow keeps its template on the client (its draw).
+            HostSide::Client(h) => {
+                let g = grid(&*h, event.stack)?;
+                return predict(matches!(g.host, HostKind::Axe | HostKind::Staff) && g.has(Kind::TreeHarvest));
+            }
+        };
         let g = grid(&*host, event.stack)?;
         if g.host == HostKind::Bow {
             return Some(if super::combat::bow_use(host, event.player, event.hand) { InteractionResult::Consume } else { InteractionResult::Fail });
@@ -571,7 +593,14 @@ impl ItemPart for Module {
 
     /// Sneak + use an energy link module on a vault (controller, formed shell, linked pylon or its stabilizer).
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else { return None };
+        let host = match host {
+            HostSide::Server(h) => h,
+            // The server answers every sneaking use of an energy link module; the client the same (`predict`).
+            HostSide::Client(h) => {
+                let link = our_path(&*h, event.stack).and_then(|p| m::parse_id(&p)).is_some_and(|(_, k)| k == Kind::EnergyLink);
+                return predict(link && client_sneaking(&*h));
+            }
+        };
         let (_, kind) = our_path(&*host, event.stack).and_then(|p| m::parse_id(&p))?;
         if kind != Kind::EnergyLink {
             return None;
@@ -749,12 +778,12 @@ pub(crate) fn break_speed_event(host: &dyn Host, player: PlayerRef, event: &Play
         HostKind::Staff => tag("sunnyevolution:mineable_with_staff"),
         _ => false,
     };
-    // Mining level (02): corona can't do needs_radiant (nor what netherite can't), radiant can't do needs_eclipse.
-    let level_ok = match g.tier {
-        Tier::Corona => !tag("sunnyevolution:needs_radiant_tool") && !tag("sunnyevolution:needs_eclipse_tool"),
-        Tier::Radiant => !tag("sunnyevolution:needs_eclipse_tool"),
-        _ => true,
-    };
+    // Mining level (02): corona can't do needs_radiant (nor what netherite can't), radiant can't do needs_eclipse;
+    // cfg `plainTierTags` puts radiant and eclipse on the plain (netherite) tier tags too.
+    let plain = super::config().plain_tier_tags;
+    let netherite = (g.tier == Tier::Corona || plain) && tag("minecraft:incorrect_for_netherite_tool");
+    let level_ok = rules::mining_level_ok(g.tier, plain, netherite, tag("sunnyevolution:needs_radiant_tool"),
+        tag("sunnyevolution:needs_eclipse_tool"));
     let base = break_speed(host, &stack, event.original_speed, mineable && level_ok)?;
     Some(base * chest_mining_bonus(host, player))
 }

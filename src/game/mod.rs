@@ -32,6 +32,7 @@ pub(crate) mod particle_fx;
 pub(crate) mod reactor;
 pub(crate) mod reactor_fx;
 pub(crate) mod reactor_ui;
+pub(crate) mod readout;
 pub(crate) mod screens;
 pub(crate) mod sky;
 pub(crate) mod sleep;
@@ -97,11 +98,54 @@ pub(crate) fn config() -> &'static Config {
     CONFIG.get_or_init(Config::default)
 }
 
+/// Client-only options (12 "Client-only"): read from this machine's own `sunnyevolution.toml` the first time a client
+/// asks, so they apply on a remote server too (the server's copy of the file is never seen by the client).
+pub(crate) struct ClientOptions {
+    pub warden_shaders: bool,
+    pub displacer_sound: bool,
+}
+
+static CLIENT_OPTIONS: OnceLock<ClientOptions> = OnceLock::new();
+
+pub(crate) fn client_options() -> &'static ClientOptions {
+    // Until a host has named the config folder (the first client tick), the defaults, without fixing them.
+    static DEFAULTS: ClientOptions = ClientOptions { warden_shaders: true, displacer_sound: true };
+    if !util::config_dir_known() {
+        return &DEFAULTS;
+    }
+    CLIENT_OPTIONS.get_or_init(|| {
+        let text = std::fs::read(util::known_config_dir().join("sunnyevolution.toml"))
+            .map(|b| String::from_utf8_lossy(&b).into_owned())
+            .unwrap_or_default();
+        let (c, _) = Config::parse(&text);
+        ClientOptions { warden_shaders: c.warden_shaders, displacer_sound: c.displacer_sound }
+    })
+}
+
+/// A random version-4 UUID for `serverId` (12), from the process's random hasher seeds, the clock and the process id.
+fn new_server_id() -> String {
+    use std::hash::{BuildHasher, Hasher};
+    let mut words = [0u64; 2];
+    for (i, w) in words.iter_mut().enumerate() {
+        let mut h = std::collections::hash_map::RandomState::new().build_hasher();
+        h.write_u128(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos()));
+        h.write_u32(std::process::id());
+        h.write_usize(i);
+        *w = h.finish();
+    }
+    crate::logic::config::format_uuid(words[0], words[1])
+}
+
 pub(crate) const DEFAULT_CONFIG: &str = "\
 # Sunny Evolution (12-config.md). Lists are [a, b, c].
 armourSpeedCap = 16.0
 elytraFlight = true
 creativeFlight = true
+# setDropOwner: items a player throws out of a screen count as theirs for the item magnet (left alone while their
+# pickup delay runs). plainTierTags: radiant and eclipse tools also follow the plain tier tags (vanilla's
+# netherite-incorrect blocks), as corona tools do; off on purpose.
+setDropOwner = true
+plainTierTags = false
 bossDustDrops = 64
 eggEveryDragonKill = true
 vaultCapacity = [45500000, 273000000, 1640000000, 9880000000, 59300000000, 356000000000, 2140000000000, -1]
@@ -144,6 +188,10 @@ eclipseWeaponsBreakCrystalShield = true
 eclipseShardDrops = 5
 eclipseCrystalExplosion = true
 wardenChargeAttack = true
+# Entity ids an energy arrow from a bow with the anti-immunity module hits past projectile immunity.
+antiImmuneTargets = [minecraft:enderman, minecraft:wither, minecraft:ender_dragon, sunnyevolution:warden_wither, minecraft:shulker]
+# End comets: small end stone and solarium ore comets in the outer End, with a comet spawner inside.
+endCometsEnabled = true
 # Item magnets and souls (11). magnetSound: the magnet's pickup sound. A soul drops with 1 / max(1, floor(soulChance /
 # m)) (animals: animalSoulChance), m = the weapon's reaper level + its Reaper enchantment level. soulEntityList: entity
 # ids that never drop souls, or (soulEntityListIsAllowList = true) the only ones that do. bossSouls: bosses (c:bosses)
@@ -164,6 +212,10 @@ extractorCostMultiplier = 1.0
 # Misc blocks (11). skyControllerQuietSound (client): the sky controller's show sounds at normal range (volume 1)
 # instead of its loud defaults.
 skyControllerQuietSound = false
+# Client-only (read from this machine's file): wardenShaders = the warden's shield ripples (off: a plain tint);
+# displacerSound = the displacer, portal and blink sounds.
+wardenShaders = true
+displacerSound = true
 
 # Equipment (12-config.md). Order: solarium, corona, radiant, eclipse; tools: staff, sword, axe, pickaxe, shovel, hoe.
 harvestSpeed = [10, 15, 25, 50]
@@ -211,9 +263,19 @@ pub(crate) fn load_config(host: &dyn Host) {
             DEFAULT_CONFIG.to_owned()
         }
     };
-    let (cfg, errors) = Config::parse(&text);
+    let (mut cfg, errors) = Config::parse(&text);
     for e in errors {
         log::warn!("[sunnyevolution] sunnyevolution.toml: {e}");
+    }
+    // serverId (12): generated once, then kept in the file.
+    if !crate::logic::config::valid_server_id(&cfg.server_id) {
+        cfg.server_id = new_server_id();
+        let mut text = text;
+        if !text.ends_with('\n') {
+            text.push('\n');
+        }
+        text.push_str(&format!("# Generated once: clients key their saved item configuration windows by it.\nserverId = \"{}\"\n", cfg.server_id));
+        write_config_file(host, "sunnyevolution.toml", &text);
     }
     crate::logic::modules::set_tuning(cfg.tuning());
     let _ = CONFIG.set(cfg);
@@ -355,6 +417,7 @@ pub(crate) fn register(r: &mut dyn Registrar) {
     ui::register(r);
     reactor::register(r);
     displacer::register(r);
+    readout::register(r);
     isle::register(r);
     warden::register(r);
     // M3 storage and spawning blocks (11).
@@ -430,15 +493,18 @@ fn open_vault(host: &mut dyn ServerHost, player: u128, level: LevelRef, c: Pos) 
 #[mod_api::sunrise_part]
 impl BlockPart for Controller {
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         let level = host.player(event.click.player)?.level(&*host)?;
         open_vault(host, event.click.player, level, pos(event.click.pos))
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click unless sneaking (then the held item's use); the client answers the same (`predict`).
+        let host = match side {
+            HostSide::Server(h) => h,
+            HostSide::Client(h) => return predict(!client_sneaking(&*h)),
+        };
         let player = host.player(event.click.player)?;
         if sneaking(&*host, player) {
             return None; // the item's (an energy link module's link)
@@ -500,14 +566,17 @@ fn formed_owner(host: &dyn Host, level: LevelRef, p: Pos) -> Option<(String, Pos
 impl BlockPart for Formed {
     /// Right-clicking a formed block acts on its controller: vault screen, pylon mode, large stabilizer's vault.
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         formed_use(host, event.click.player, pos(event.click.pos), false)
     }
 
     fn use_item_on(&self, side: HostSide<'_>, event: &mut UseItemOnEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click unless sneaking (then the held item's use); the client answers the same (`predict`).
+        let host = match side {
+            HostSide::Server(h) => h,
+            HostSide::Client(h) => return predict(!client_sneaking(&*h)),
+        };
         let player = host.player(event.click.player)?;
         if sneaking(&*host, player) {
             return None;
@@ -575,8 +644,8 @@ fn stabilizer_use(host: &mut dyn ServerHost, player: u128, level: LevelRef, p: P
 #[mod_api::sunrise_part]
 impl BlockPart for Stabilizer {
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         let level = host.player(event.click.player)?.level(&*host)?;
         stabilizer_use(host, event.click.player, level, pos(event.click.pos))
     }
@@ -616,8 +685,8 @@ impl BlockEntityPart for Stabilizer {
 #[mod_api::sunrise_part]
 impl BlockPart for Pylon {
     fn use_without_item(&self, side: HostSide<'_>, event: &mut UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
-        // Server-only, as before the hook fired on both sides.
-        let HostSide::Server(host) = side else { return None };
+        // The server handles the click; the client consumes it too, or it would send it again (`predict`).
+        let HostSide::Server(host) = side else { return Some(InteractionResult::Success) };
         let player = host.player(event.click.player)?;
         let level = player.level(&*host)?;
         let cycle = sneaking(&*host, player);

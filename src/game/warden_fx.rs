@@ -1136,12 +1136,21 @@ fn tube(out: &mut HashMap<Pipe, Vec<PipelineQuad>>, a: V, b: V, ra: f64, rb: f64
     }
 }
 
-fn ripple(out: &mut HashMap<Pipe, Vec<PipelineQuad>>, faces: &[([V; 4], [[f32; 2]; 4])], cyan: bool, alpha: f64, t: f64, centre: V) {
-    let colour = argb((alpha / 2.0).clamp(0.0, 1.0), if cyan { 1.0 } else { 0.0 }, 0.0, 0.0) & 0xFF_FF_00_00 | clock_bits(t / 20.0, 4096.0);
+/// The shield ripple on `faces`. With the client option `wardenShaders` off (12, 14 rule 6) the faces get a plain
+/// translucent tint of the same colour and alpha instead (pushed to `tint`, drawn without the ripple pipeline).
+fn ripple(out: &mut HashMap<Pipe, Vec<PipelineQuad>>, tint: &mut Vec<WorldQuad>, faces: &[([V; 4], [[f32; 2]; 4])], cyan: bool, alpha: f64, t: f64, centre: V) {
+    let a = (alpha / 2.0).clamp(0.0, 1.0);
+    let shaders = super::client_options().warden_shaders;
+    let colour = argb(a, if cyan { 1.0 } else { 0.0 }, 0.0, 0.0) & 0xFF_FF_00_00 | clock_bits(t / 20.0, 4096.0);
+    let plain = if cyan { argb(a, 0.0, 1.0, 1.0) } else { argb(a, 1.0, 0.0, 0.0) };
     for (cs, uv) in faces {
         // Inflated 1 % away from the body's centre (no "equal" depth test).
         let cs = cs.map(|v| add(centre, mul(sub(v, centre), 1.01)));
-        q(out, Pipe::Ripple, cs, *uv, colour);
+        if shaders {
+            q(out, Pipe::Ripple, cs, *uv, colour);
+        } else {
+            tint.push(WorldQuad::new(cs, plain, WorldDepth::Tested));
+        }
     }
 }
 
@@ -1168,6 +1177,7 @@ pub(crate) fn prepare(host: &dyn ClientHost, event: &mut PrepareRenderBuffersEve
         return;
     }
     let mut out: HashMap<Pipe, Vec<PipelineQuad>> = HashMap::new();
+    let mut tint: Vec<WorldQuad> = Vec::new();
     let (pulses, flicks, charges) = client(|c| (c.crystal_pulse.clone(), c.crystal_flick.clone(), c.charge_pulse.clone()));
     let scroll = (t * 0.01).rem_euclid(1.0);
     for (id, (_, w)) in &wardens {
@@ -1187,7 +1197,7 @@ pub(crate) fn prepare(host: &dyn ClientHost, event: &mut PrepareRenderBuffersEve
         let immune = look_of(l, lw::IMMUNE) > 0.5;
         let shield = look_of(l, lw::SHIELD) as f64;
         if immune || shield > 0.0 {
-            ripple(&mut out, &w.faces, immune, if immune { 2.0 } else { 1.5 * shield }, t, centre);
+            ripple(&mut out, &mut tint, &w.faces, immune, if immune { 2.0 } else { 1.5 * shield }, t, centre);
         }
         // Healing beam: from 2 above the warden to the healer's centre, wide end at the crystal.
         let h = v3(l, lw::HEALER);
@@ -1210,7 +1220,7 @@ pub(crate) fn prepare(host: &dyn ClientHost, event: &mut PrepareRenderBuffersEve
         let shield = look_of(l, lc::SHIELD) as f64;
         let unstable = look_of(l, lc::UNSTABLE) > 0.5;
         if shield > 0.0 {
-            ripple(&mut out, &c.faces, false, 1.5 * shield, t, c.centre);
+            ripple(&mut out, &mut tint, &c.faces, false, 1.5 * shield, t, c.centre);
         }
         let arena = v3(l, lc::CENTRE);
         if look_of(l, lc::INVULNERABLE) > 0.5 {
@@ -1259,7 +1269,7 @@ pub(crate) fn prepare(host: &dyn ClientHost, event: &mut PrepareRenderBuffersEve
         }
         if !defeated {
             let shell = shard_world(*p, t, 1.0);
-            ripple(&mut out, &shell, false, 1.0, t, c);
+            ripple(&mut out, &mut tint, &shell, false, 1.0, t, c);
         }
     }
     let mut stale = false;
@@ -1275,6 +1285,10 @@ pub(crate) fn prepare(host: &dyn ClientHost, event: &mut PrepareRenderBuffersEve
             Err(PipelineDrawError::Pipeline(RenderPipelineError::Stale)) => stale = true,
             Err(_) => {}
         }
+    }
+    let tint_stage = Pipe::Ripple.stage(oit);
+    if !tint.is_empty() && let Ok(batch) = event.context.quads(tint_stage, &tint) {
+        batches.push((tint_stage, batch));
     }
     if !batches.is_empty() {
         BATCHED.store(true, Ordering::Relaxed);
@@ -1613,8 +1627,8 @@ pub(crate) fn hud(host: &dyn ClientHost, draw: &mut dyn DrawContext) {
         let wpx = 182.0 * shield;
         if wpx > 0.0 {
             draw.fill([x, y, wpx, 3.0], argb(0.45, r, g, b));
-            // Ripple lines sweeping along the strip, every 2 s, period 6 s.
-            for k in 0..3 {
+            // Ripple lines sweeping along the strip, every 2 s, period 6 s (skipped with `wardenShaders` off).
+            for k in 0..if super::client_options().warden_shaders { 3 } else { 0 } {
                 let s = ((t / 20.0 + 2.0 * k as f64) % 6.0) / 6.0;
                 let px = x + 182.0 * s as f32;
                 if px < x + wpx - 2.0 {

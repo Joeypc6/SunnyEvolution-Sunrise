@@ -580,16 +580,8 @@ fn air_state(host: &dyn Host) -> Option<BlockState> {
 
 /// Falling blocks (the blast marks surviving ones for an update).
 fn falls(bs: &BlockStates<'_>, state: BlockState, id: &str) -> bool {
-    // Java's `instanceof Fallable` (sunrise#6604, on main cffe922e60): sand, gravel, concrete powder, anvils, the
-    // dragon egg, suspicious blocks, pointed dripstone, and mod blocks built on those templates. Scaffolding falls on
-    // its own rules without being Fallable. The id list stays as the answer when the engine can't tell.
-    let _ = (bs, state);
-    match () {
-        _ => matches!(id, "minecraft:sand" | "minecraft:red_sand" | "minecraft:gravel" | "minecraft:suspicious_sand"
-            | "minecraft:suspicious_gravel" | "minecraft:anvil" | "minecraft:chipped_anvil" | "minecraft:damaged_anvil"
-            | "minecraft:dragon_egg" | "minecraft:pointed_dripstone" | "minecraft:scaffolding")
-            || id.ends_with("_concrete_powder"),
-    }
+    // Scaffolding also needs a neighbour update after the blast, via its own collapse rules.
+    id == "minecraft:scaffolding" || bs.block_class(state, BlockClass::Fallable).ok().flatten().unwrap_or(false)
 }
 
 struct LevelBlast<'a> {
@@ -774,22 +766,9 @@ fn wave(host: &mut dyn ServerHost, level: LevelRef, o: Pos, c: f64) {
         let Some(at) = e.position(&*host) else { continue };
         let dmg = rx::wave_damage(c, (at[0] - oc[0], at[1] - oc[1], at[2] - oc[2]));
         if dmg > 0.0 {
-            let _ = e.hurt(host, "sunnyevolution:fusion_explosion", dmg as f32, None, None);
+            let _ = e.hurt(host, FUSION_DAMAGE, dmg as f32, None, None);
         }
     }
-}
-
-/// The large explosion's damage ignores armour, protection, resistance, shields (ours included) and the damage
-/// cooldown (08). Damage-type tags would say so, but sunrise#6120 keeps mod types out of vanilla tags: done here.
-/// True when the hit is the reactor's (the caller then skips the chestpiece shield).
-pub(crate) fn fusion_damage(damage_type: &str, container: &mut DamageContainer) -> bool {
-    if damage_type != FUSION_DAMAGE {
-        return false;
-    }
-    for r in [Reduction::Armor, Reduction::Enchantments, Reduction::MobEffects, Reduction::Invulnerability, Reduction::InnateResistance] {
-        container.add_reduction_modifier(r, |_, _| 0.0);
-    }
-    true
 }
 
 // ---- Energy -----------------------------------------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "sunnyevolution:end_comet",
+  "step": "local_modifications"
+}

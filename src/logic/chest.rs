@@ -267,9 +267,112 @@ pub fn auto_feed(mode: Feed, furnace: &mut [Option<Stack>; FURNACE], main: &mut 
 /// Ticks between a change to the furnace inputs or the main storage and the auto-feed run.
 pub const FEED_DELAY: i32 = 10;
 
+/// Player inventory slots after the chest's own in the menu: 27 main, then the hotbar.
+pub const PLAYER_SLOTS: usize = 36;
+
+/// A group of slots a shift-click tries (11 "Screen", shift-click).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Target {
+    Player,
+    Main,
+    Furnace,
+    Energy,
+    Grid,
+}
+
+/// Where a shift-click on menu slot `slot` sends its stack, in order (11): from the player inventory to the main
+/// storage, furnace inputs, energy slot, crafting grid; from the main storage to the player inventory, furnace inputs,
+/// energy slot; from the furnace, energy slot, grid or result to the player inventory, then the main storage.
+pub fn shift_targets(slot: usize) -> &'static [Target] {
+    use Target::*;
+    if slot < MAIN {
+        &[Player, Furnace, Energy]
+    } else if slot < SLOTS {
+        &[Player, Main]
+    } else {
+        &[Main, Furnace, Energy, Grid]
+    }
+}
+
+/// The menu slots of a target group, in the order a shift-click fills them (the player inventory from its last slot
+/// back, as vanilla moves a container's stack into the inventory).
+pub fn target_slots(t: Target) -> Vec<usize> {
+    match t {
+        Target::Player => (SLOTS..SLOTS + PLAYER_SLOTS).rev().collect(),
+        Target::Main => (0..MAIN).collect(),
+        Target::Furnace => (FURNACE_AT..FURNACE_AT + FURNACE).collect(),
+        Target::Energy => vec![ENERGY_SLOT],
+        Target::Grid => (GRID_AT..GRID_AT + GRID).collect(),
+    }
+}
+
+/// One candidate slot for a move: what it holds now (None = empty; Some(true, n) = n of the moving kind, Some(false,
+/// _) = something else), how many of the moving item it can hold in all, and whether it accepts the item.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Room {
+    pub holds: Option<(bool, u32)>,
+    pub limit: u32,
+    pub accepts: bool,
+}
+
+/// Plan moving `amount` items into `rooms` (one target group, in order) as vanilla's `moveItemStackTo` does: first
+/// onto stacks of the same kind, then into empty slots. Returns (index in `rooms`, count) per slot used.
+pub fn plan_move(amount: u32, rooms: &[Room]) -> Vec<(usize, u32)> {
+    let mut left = amount;
+    let mut out = Vec::new();
+    for pass_empty in [false, true] {
+        for (i, r) in rooms.iter().enumerate() {
+            if left == 0 {
+                return out;
+            }
+            if !r.accepts {
+                continue;
+            }
+            let have = match (r.holds, pass_empty) {
+                (Some((true, n)), false) => n,
+                (None, true) => 0,
+                _ => continue,
+            };
+            let n = r.limit.saturating_sub(have).min(left);
+            if n > 0 {
+                out.push((i, n));
+                left -= n;
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shift_click_routing() {
+        assert_eq!(shift_targets(0), &[Target::Player, Target::Furnace, Target::Energy]);
+        assert_eq!(shift_targets(FURNACE_AT), &[Target::Player, Target::Main]);
+        assert_eq!(shift_targets(ENERGY_SLOT), &[Target::Player, Target::Main]);
+        assert_eq!(shift_targets(RESULT), &[Target::Player, Target::Main]);
+        assert_eq!(shift_targets(SLOTS), &[Target::Main, Target::Furnace, Target::Energy, Target::Grid]);
+        assert_eq!(target_slots(Target::Player).first(), Some(&(SLOTS + PLAYER_SLOTS - 1)));
+        assert_eq!(target_slots(Target::Grid).len(), GRID);
+    }
+
+    #[test]
+    fn plan_merges_then_fills_empty() {
+        let same = |n| Room { holds: Some((true, n)), limit: 64, accepts: true };
+        let empty = Room { holds: None, limit: 64, accepts: true };
+        let other = Room { holds: Some((false, 3)), limit: 64, accepts: true };
+        let refuses = Room { holds: None, limit: 64, accepts: false };
+        // 100 items: 4 onto the stack of 60 (second slot), then 64 + 32 into the empty ones, skipping the refusing one.
+        let plan = plan_move(100, &[empty, same(60), other, refuses, empty]);
+        assert_eq!(plan, vec![(1, 4), (0, 64), (4, 32)]);
+        // Nothing fits.
+        assert!(plan_move(5, &[other, same(64), refuses]).is_empty());
+        // A smaller limit (an item that stacks to 16).
+        let small = Room { holds: None, limit: 16, accepts: true };
+        assert_eq!(plan_move(40, &[small, small]), vec![(0, 16), (1, 16)]);
+    }
 
     #[test]
     fn layout() {

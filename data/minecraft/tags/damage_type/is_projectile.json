@@ -16,6 +16,10 @@
     {
       "id": "sunnyevolution:eclipse_arrow",
       "required": false
+    },
+    {
+      "id": "sunnyevolution:warden_projectile",
+      "required": false
     }
   ]
 }

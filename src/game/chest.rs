@@ -854,8 +854,184 @@ fn crafting_result(host: &dyn Host, level: LevelRef, read: &dyn Fn(usize) -> Opt
     level.recipe_for(host, &crafting, &RecipeInput::Crafting { width: 3, height: 3, slots: cells }).ok().flatten().map(|m| m.output)
 }
 
+// ---- Shift-click (11 "Screen") ---------------------------------------------------------------------------------------
+
+/// Click mode `QUICK_MOVE` (vanilla `ClickType` order).
+const QUICK_MOVE: i32 = 1;
+
+/// The room each slot of a target group has for `s`, read from the window snapshot `items`.
+fn rooms(host: &dyn Host, items: &[Option<ItemStack>], slots: &[usize], s: &ItemStack) -> Vec<rules::Room> {
+    let max = host.max_stack_size(s.item()).unwrap_or(64).max(1);
+    slots
+        .iter()
+        .map(|&i| rules::Room {
+            holds: items[i].as_ref().map(|h| (h.is_stackable_with(s), h.count())),
+            // The chest's own slots hold up to 64 (`owned_slots`), the player's the item's own limit.
+            limit: if i < rules::SLOTS { max.min(64) } else { max },
+            accepts: i >= rules::SLOTS || (i != rules::RESULT && may_place(host, i, s)),
+        })
+        .collect()
+}
+
+/// Plan where `s` (all of it, or as much as fits) goes for the target groups in order, on the snapshot `items`
+/// (updated as if moved): (menu slot, count) per slot used.
+fn plan(host: &dyn Host, items: &mut [Option<ItemStack>], targets: &[rules::Target], s: &ItemStack) -> Vec<(usize, u32)> {
+    let mut left = s.count();
+    let mut out = Vec::new();
+    for &t in targets {
+        let slots = rules::target_slots(t);
+        let r = rooms(host, items, &slots, s);
+        for (k, n) in rules::plan_move(left, &r) {
+            let i = slots[k];
+            items[i] = match items[i].take() {
+                Some(h) => with_count(&h, h.count() + n),
+                None => with_count(s, n),
+            };
+            out.push((i, n));
+            left -= n;
+        }
+        if left == 0 {
+            break;
+        }
+    }
+    out
+}
+
+/// The window's slots, the chest's own then the player's.
+fn snapshot(host: &dyn Host, menu: MenuRef) -> Vec<Option<ItemStack>> {
+    (0..rules::SLOTS + rules::PLAYER_SLOTS).map(|i| menu.slot(host, i).flatten()).collect()
+}
+
+/// A shift-click on any slot but the result: the stack goes to its target groups in order (`rules::shift_targets`).
+fn shift_move(host: &mut dyn ServerHost, menu: MenuRef, slot: usize) -> bool {
+    let mut items = snapshot(&*host, menu);
+    let Some(src) = items[slot].clone() else { return true };
+    let moves = plan(&*host, &mut items, rules::shift_targets(slot), &src);
+    let total: u32 = moves.iter().map(|m| m.1).sum();
+    if total == 0 {
+        return true;
+    }
+    let res = ItemResource::of(&src);
+    host.transaction(|host, tx| {
+        for &(i, n) in &moves {
+            if (ItemPlace::MenuSlot { menu, slot: i }).insert(host, tx, &res, n) != Ok(n) {
+                return Err(());
+            }
+        }
+        if (ItemPlace::MenuSlot { menu, slot }).extract(host, tx, &res, total) != Ok(total) {
+            return Err(());
+        }
+        Ok(())
+    })
+    .is_ok()
+}
+
+/// A shift-click on the crafting result: craft again and again while the result stays the same item and all of it
+/// fits (the player inventory, then the main storage), as vanilla's result slot does. Each craft uses one of each
+/// grid item; remainders stay in the grid (a cell left empty) or go to the player. Stops after a craft that leaves a
+/// remainder in the grid, and after 64 crafts.
+fn craft_all(host: &mut dyn ServerHost, pl: PlayerRef, level: LevelRef, menu: MenuRef) -> bool {
+    let Some(crafting) = Identifier::parse("minecraft:crafting").ok() else { return false };
+    let start = snapshot(&*host, menu);
+    let mut items = start.clone();
+    let mut first: Option<ItemKey> = None;
+    let mut inserts: Vec<(usize, ItemStack, u32)> = Vec::new();
+    let mut used = [0u32; rules::GRID];
+    let mut put_back: Vec<(usize, ItemStack)> = Vec::new();
+    let mut extra: Vec<ItemStack> = Vec::new();
+    for _ in 0..64 {
+        let cells: Vec<Option<ItemStack>> = (0..rules::GRID).map(|k| items[rules::GRID_AT + k].clone()).collect();
+        if cells.iter().all(Option::is_none) {
+            break;
+        }
+        let Ok(Some(hit)) = level.recipe_for(&*host, &crafting, &RecipeInput::Crafting { width: 3, height: 3, slots: cells.clone() }) else {
+            break;
+        };
+        let out = hit.output.clone();
+        if *first.get_or_insert(out.item()) != out.item() {
+            break;
+        }
+        let mut sim = items.clone();
+        let moves = plan(&*host, &mut sim, &[rules::Target::Player, rules::Target::Main], &out);
+        if moves.iter().map(|m| m.1).sum::<u32>() < out.count() {
+            break;
+        }
+        items = sim;
+        inserts.extend(moves.into_iter().map(|(i, n)| (i, out.clone(), n)));
+        let mut stop = false;
+        for (k, cell) in cells.iter().enumerate() {
+            let Some(c) = cell else { continue };
+            used[k] += 1;
+            let at = rules::GRID_AT + k;
+            items[at] = if c.count() > 1 { with_count(c, c.count() - 1) } else { None };
+            if let Some(Some(rem)) = hit.remainders.get(k) {
+                if items[at].is_none() {
+                    items[at] = Some(rem.clone());
+                    put_back.push((at, rem.clone()));
+                    stop = true;
+                } else {
+                    extra.push(rem.clone());
+                }
+            }
+        }
+        if stop {
+            break;
+        }
+    }
+    if inserts.is_empty() {
+        return true;
+    }
+    let ok = host
+        .transaction(|host, tx| {
+            for (i, st, n) in &inserts {
+                if (ItemPlace::MenuSlot { menu, slot: *i }).insert(host, tx, &ItemResource::of(st), *n) != Ok(*n) {
+                    return Err(());
+                }
+            }
+            for (k, &n) in used.iter().enumerate() {
+                let Some(c) = start[rules::GRID_AT + k].as_ref().filter(|_| n > 0) else { continue };
+                if (ItemPlace::MenuSlot { menu, slot: rules::GRID_AT + k }).extract(host, tx, &ItemResource::of(c), n) != Ok(n) {
+                    return Err(());
+                }
+            }
+            for (at, rem) in &put_back {
+                let _ = ItemPlace::MenuSlot { menu, slot: *at }.insert(host, tx, &ItemResource::of(rem), rem.count());
+            }
+            Ok(())
+        })
+        .is_ok();
+    if !ok {
+        return false;
+    }
+    for rem in extra {
+        if let Ok(Some(rest)) = pl.give_stack(host, rem)
+            && let Some(at) = pl.entity().position(&*host)
+        {
+            let _ = level.spawn_item(host, at[0], at[1], at[2], rest, 0);
+        }
+    }
+    true
+}
+
 #[mod_api::sunrise_part]
 impl MenuPart for ChestMenu {
+    /// Shift-clicks follow the chest's own routing (11): every slot's stack tries its target groups in order, and the
+    /// crafting result crafts as many as fit. Other clicks keep the game's rules.
+    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent<'_>) -> Flow {
+        if event.mode != QUICK_MOVE || event.slot < 0 || event.slot as usize >= rules::SLOTS + rules::PLAYER_SLOTS {
+            return Flow::Continue;
+        }
+        let slot = event.slot as usize;
+        let Some(pl) = host.player(event.uuid) else { return Flow::Continue };
+        let Some(menu) = pl.container_menu(&*host) else { return Flow::Continue };
+        if menu.kind(&*host).flatten().as_deref() != Some(MENU) || menu.slot_count(&*host) != Some(rules::SLOTS + rules::PLAYER_SLOTS) {
+            return Flow::Continue;
+        }
+        let Some(level) = pl.level(&*host) else { return Flow::Continue };
+        let handled = if slot == rules::RESULT { craft_all(host, pl, level, menu) } else { shift_move(host, menu, slot) };
+        if handled { Flow::Cancel } else { Flow::Continue }
+    }
+
     fn menu_button_valid(&self, _host: &dyn Host, event: &mut MenuButtonValidEvent<'_>) -> Flow {
         let id = event.id;
         let ok = event.menu == MENU && ((B_FEED..B_FEED + 4).contains(&id) || id == B_REDSTONE || (id & !0x00FF_FFFF) == B_COLOUR);

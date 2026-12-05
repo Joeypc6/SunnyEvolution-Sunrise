@@ -32,23 +32,40 @@ impl MenuPart for Menus {
         let id = event.context.id;
         let menu = event.menu;
         // The block entity's fields on a copy; what a button changed is written back and sent to the clients.
-        let changed = tick_on_fields(&mut event.subject, |host, _, entity| {
-            let Some(level) = host.player(uuid).and_then(|pl| pl.level(&*host)) else { return };
-            match menu {
-                "sunnyevolution:energy_vault" => vault::menu_button(host, uuid, level, pos(p), id, &mut entity.nbt),
-                "sunnyevolution:fusion_core" => fusion::menu_button(host, uuid, level, pos(p), id),
-                "sunnyevolution:combustion_generator" => machines::generator_button(&mut entity.nbt, id),
-                "sunnyevolution:mob_grinder" => machines::grinder_button(host, uuid, &mut entity.nbt, id),
-                _ => {}
-            }
+        // Block state changes (the vault's `active`) wait until the fields are written back: the menu's view is
+        // only lent for the state the button was pressed on (`holding_props`).
+        let (changed, held) = holding_props(|| {
+            tick_on_fields(&mut event.subject, |host, _, entity| {
+                let Some(level) = host.player(uuid).and_then(|pl| pl.level(&*host)) else { return };
+                match menu {
+                    "sunnyevolution:energy_vault" => vault::menu_button(host, uuid, level, pos(p), id, &mut entity.nbt),
+                    "sunnyevolution:fusion_core" => fusion::menu_button(host, uuid, level, pos(p), id),
+                    "sunnyevolution:combustion_generator" => machines::generator_button(&mut entity.nbt, id),
+                    "sunnyevolution:mob_grinder" => machines::grinder_button(host, uuid, &mut entity.nbt, id),
+                    _ => {}
+                }
+            })
         });
         if changed && let Some(handle) = event.subject.with_view(|view| view.handle()) {
             let _ = handle.sync(event.subject.host());
         }
+        held.apply(event.subject.host());
         if changed && let Some((level, at)) = event.subject.with_view(|view| (view.level(), view.position())) {
             // A sleeping block's tick shows the new settings (`sleep`).
             super::sleep::wake(event.subject.host(), level, at);
         }
+    }
+
+    /// The vault screen stays open within its access distance (spec 03: 32 blocks of the controller), so it can be
+    /// opened through a stabilizer up to 15 blocks away, a large one included; the game's own check (interaction
+    /// range + 4) would close it at once. Other menus keep the game's answer.
+    fn menu_still_valid(&self, _context: &dyn LoopContext, event: &mut MenuStillValidEvent<'_>) {
+        if event.menu != "sunnyevolution:energy_vault" {
+            return;
+        }
+        let Some(p) = event.pos else { return };
+        let d2 = (0..3).map(|k| (event.eye[k] - (p[k] as f64 + 0.5)).powi(2)).sum::<f64>();
+        event.valid = d2 <= vrules::ACCESS_DISTANCE_SQ;
     }
 
     fn menu_slot_rules(&self, host: &dyn Host, event: &mut MenuSlotRulesEvent<'_>) {

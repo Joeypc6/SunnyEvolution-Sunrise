@@ -38,6 +38,34 @@ pub fn energy_per_hit(c: &Config, h: Host, damage: f64) -> i64 {
     if h.sweeps() { (c.energy_per_damage as f64 * damage).round() as i64 } else { 0 }
 }
 
+/// Mining level (02): whether a tool of `tier` correctly harvests a block given its tags. Corona tools follow the plain
+/// tier tags (vanilla's netherite-incorrect blocks, which also hold `#needs_corona_tool`) and cannot do
+/// `#needs_radiant_tool` / `#needs_eclipse_tool`; radiant tools cannot do `#needs_eclipse_tool`; eclipse tools do
+/// everything. With cfg `plainTierTags` radiant and eclipse tools follow the plain tier tags too.
+pub fn mining_level_ok(tier: Tier, plain_tier_tags: bool, netherite_incorrect: bool, needs_radiant: bool, needs_eclipse: bool) -> bool {
+    match tier {
+        Tier::Solarium | Tier::Corona => !netherite_incorrect && !needs_radiant && !needs_eclipse,
+        Tier::Radiant => !needs_eclipse && !(plain_tier_tags && netherite_incorrect),
+        Tier::Eclipse => !(plain_tier_tags && netherite_incorrect),
+    }
+}
+
+/// Sweep (07): only a fully charged swing (attack strength > 0.9) sweeps.
+pub fn sweeps_at(strength: f64) -> bool {
+    strength > 0.9
+}
+
+/// Sweep damage on each extra target: damage * (0.2 + 0.8 * strength^2) (strength clamped to 0..1).
+pub fn sweep_damage(damage: f64, strength: f64) -> f64 {
+    let s = strength.clamp(0.0, 1.0);
+    damage * (0.2 + 0.8 * s * s)
+}
+
+/// Fire Aspect on a sweep target: 4 s (80 ticks) per level.
+pub fn sweep_fire_ticks(fire_aspect: i32) -> i32 {
+    fire_aspect.max(0) * 80
+}
+
 /// Base mining efficiency (staff x3).
 pub fn efficiency(c: &Config, h: Host, tier: Tier) -> f64 {
     let e = c.harvest_speed[tier.index()];
@@ -316,6 +344,34 @@ mod tests {
     }
 
     /// T-TL-1: corona sword, no damage module: 8.75 damage, 2.0 attacks/s.
+    #[test]
+    fn mining_level_and_plain_tier_tags() {
+        // Corona: netherite-incorrect, needs_radiant and needs_eclipse blocks are out.
+        assert!(mining_level_ok(Tier::Corona, false, false, false, false));
+        assert!(!mining_level_ok(Tier::Corona, false, true, false, false));
+        assert!(!mining_level_ok(Tier::Corona, false, false, true, false));
+        assert!(!mining_level_ok(Tier::Corona, false, false, false, true));
+        // Radiant: only needs_eclipse by default; plain tier tags add the netherite-incorrect blocks.
+        assert!(mining_level_ok(Tier::Radiant, false, true, true, false));
+        assert!(!mining_level_ok(Tier::Radiant, false, false, false, true));
+        assert!(!mining_level_ok(Tier::Radiant, true, true, false, false));
+        // Eclipse: everything, unless plain tier tags.
+        assert!(mining_level_ok(Tier::Eclipse, false, true, true, true));
+        assert!(!mining_level_ok(Tier::Eclipse, true, true, false, false));
+        assert!(mining_level_ok(Tier::Eclipse, true, false, true, true));
+    }
+
+    #[test]
+    fn sweep_needs_full_swing() {
+        assert!(sweeps_at(1.0) && sweeps_at(0.95));
+        assert!(!sweeps_at(0.9) && !sweeps_at(0.5) && !sweeps_at(0.0));
+        assert!((sweep_damage(10.0, 1.0) - 10.0).abs() < 1e-9);
+        assert!((sweep_damage(10.0, 0.95) - 10.0 * (0.2 + 0.8 * 0.9025)).abs() < 1e-9);
+        assert!((sweep_damage(10.0, 2.0) - 10.0).abs() < 1e-9);
+        assert_eq!(sweep_fire_ticks(2), 160);
+        assert_eq!(sweep_fire_ticks(0), 0);
+    }
+
     #[test]
     fn t_tl_1_sword() {
         assert!((attack_damage(&c(), Host::Sword, Tier::Corona, 0.0, 0) - 8.75).abs() < 1e-9);

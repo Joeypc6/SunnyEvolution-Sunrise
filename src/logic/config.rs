@@ -66,7 +66,41 @@ pub struct Config {
     pub chest: super::chest::ChestConfig,
     /// `extractorCostMultiplier` (12 "Misc blocks").
     pub extractor_cost_multiplier: f64,
+    /// `serverId` (12): generated once and written back to the file; clients key their per-server interface state
+    /// by it (13 "Persistence"). Empty until generated.
+    pub server_id: String,
+    /// `setDropOwner` (12): items a player tosses from a screen count as theirs for the item magnet (11).
+    pub set_drop_owner: bool,
+    /// `plainTierTags` (12): radiant and eclipse tools also follow the plain tier tags (vanilla's netherite-incorrect
+    /// blocks), as corona tools always do (02 "Mining level").
+    pub plain_tier_tags: bool,
+    /// `antiImmuneTargets` (12): entity ids the "ignore projectile immunity" arrows hit with the unblockable variant (07).
+    pub anti_immune_targets: Vec<String>,
+    /// `endCometsEnabled` (12): the End comet feature (01, 09).
+    pub end_comets_enabled: bool,
+    /// `wardenShaders` (client, 12; 14): the warden's shield ripples; off = a plain tint in the world, no ripple lines.
+    pub warden_shaders: bool,
+    /// `displacerSound` (client, 12): the displacer and portal departure/arrival and blink sounds on this client.
+    pub displacer_sound: bool,
 }
+
+/// A UUID in its text form (8-4-4-4-12 hex digits), version 4 / variant 1, from two random words.
+pub fn format_uuid(hi: u64, lo: u64) -> String {
+    let hi = (hi & 0xFFFF_FFFF_FFFF_0FFF) | 0x0000_0000_0000_4000;
+    let lo = (lo & 0x3FFF_FFFF_FFFF_FFFF) | 0x8000_0000_0000_0000;
+    format!("{:08x}-{:04x}-{:04x}-{:04x}-{:012x}", hi >> 32, (hi >> 16) & 0xFFFF, hi & 0xFFFF, lo >> 48, lo & 0xFFFF_FFFF_FFFF)
+}
+
+/// Whether a `serverId` is usable (a UUID in its text form); anything else is replaced by a new one at load.
+pub fn valid_server_id(s: &str) -> bool {
+    let parts: Vec<&str> = s.split('-').collect();
+    parts.len() == 5
+        && parts.iter().zip([8, 4, 4, 4, 12]).all(|(p, n)| p.len() == n && p.chars().all(|c| c.is_ascii_hexdigit()))
+}
+
+/// `antiImmuneTargets` default (12).
+pub const ANTI_IMMUNE_TARGETS: [&str; 5] =
+    ["minecraft:enderman", "minecraft:wither", "minecraft:ender_dragon", "sunnyevolution:warden_wither", "minecraft:shulker"];
 
 impl Default for Config {
     fn default() -> Self {
@@ -116,6 +150,13 @@ impl Default for Config {
             spawner: super::spawner::SpawnerConfig::default(),
             chest: super::chest::ChestConfig::default(),
             extractor_cost_multiplier: 1.0,
+            server_id: String::new(),
+            set_drop_owner: true,
+            plain_tier_tags: false,
+            anti_immune_targets: ANTI_IMMUNE_TARGETS.iter().map(|s| s.to_string()).collect(),
+            end_comets_enabled: true,
+            warden_shaders: true,
+            displacer_sound: true,
         }
     }
 }
@@ -189,6 +230,11 @@ impl Config {
             return Err(ConfigError::Range("fusionRange"));
         }
         Ok(())
+    }
+
+    /// Whether `kind` (an entity id) is on the `antiImmuneTargets` list.
+    pub fn anti_immune(&self, kind: &str) -> bool {
+        self.anti_immune_targets.iter().any(|t| t == kind)
     }
 
     /// Vault tier 1..8 capacity; None = unlimited.
@@ -320,6 +366,13 @@ impl Config {
                     None => bad = true,
                 },
                 "chestBlockedNames" => c.chest.blocked_names = list(),
+                "serverId" => c.server_id = v.trim_matches('"').to_string(),
+                "setDropOwner" => c.set_drop_owner = v == "true",
+                "plainTierTags" => c.plain_tier_tags = v == "true",
+                "antiImmuneTargets" => c.anti_immune_targets = list(),
+                "endCometsEnabled" => c.end_comets_enabled = v == "true",
+                "wardenShaders" => c.warden_shaders = v == "true",
+                "displacerSound" => c.displacer_sound = v == "true",
                 "extractorCostMultiplier" => c.extractor_cost_multiplier = v.parse().ok().filter(|x: &f64| x.is_finite() && *x >= 0.0).unwrap_or_else(|| { bad = true; 1.0 }),
                 _ => {}
             }
@@ -435,6 +488,36 @@ blinkRange = -3
         assert_eq!(p.fusion_range, 20);
         assert_eq!(p.fusion_craft_ticks, [300, 220, 140, 60]);
         assert!(!e.is_empty());
+    }
+
+    #[test]
+    fn general_keys_parse() {
+        let d = Config::default();
+        assert!(d.server_id.is_empty() && d.set_drop_owner && !d.plain_tier_tags && d.end_comets_enabled);
+        assert!(d.warden_shaders && d.displacer_sound);
+        assert!(d.anti_immune("minecraft:enderman") && d.anti_immune("sunnyevolution:warden_wither"));
+        assert!(!d.anti_immune("minecraft:zombie"));
+        let (c, e) = Config::parse("serverId = \"0f1e2d3c-0000-4000-8000-000000000001\"
+setDropOwner = false
+plainTierTags = true
+antiImmuneTargets = [minecraft:zombie]
+endCometsEnabled = false
+wardenShaders = false
+displacerSound = false
+");
+        assert!(e.is_empty(), "{e:?}");
+        assert_eq!(c.server_id, "0f1e2d3c-0000-4000-8000-000000000001");
+        assert!(!c.set_drop_owner && c.plain_tier_tags && !c.end_comets_enabled && !c.warden_shaders && !c.displacer_sound);
+        assert!(c.anti_immune("minecraft:zombie") && !c.anti_immune("minecraft:enderman"));
+        let (c, _) = Config::parse("antiImmuneTargets = []
+");
+        assert!(c.anti_immune_targets.is_empty());
+        // serverId: a generated id is a valid v4 UUID; junk is not.
+        let id = format_uuid(0x0123_4567_89AB_CDEF, 0xFEDC_BA98_7654_3210);
+        assert!(valid_server_id(&id), "{id}");
+        assert_eq!(&id[14..15], "4");
+        assert!(matches!(&id[19..20], "8" | "9" | "a" | "b"));
+        assert!(!valid_server_id("") && !valid_server_id("abc") && !valid_server_id("0123456789-0123-4000-8000-000000000000"));
     }
 
     #[test]
