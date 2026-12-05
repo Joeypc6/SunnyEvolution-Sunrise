@@ -12,6 +12,7 @@
   <span class="tag">Alpha 0.1.0-alpha.2</span>
   <h1>Sunny <span>Evolution</span></h1>
   <p class="lede">Late-game technology for Sunrise, the Minecraft Java 26.3 rebuilt in Rust. Giant energy vaults, fusion crafting, a stellar reactor that can explode, and a boss waiting on a floating isle in the End.</p>
+  <p class="note">Parity: 58% of the spec (audited 2026-12-05). <a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/blob/main/PARITY.md">See the audit</a>.</p>
   <div class="cta">
     <a class="btn main" href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/tag/v0.1.0-alpha.2">Download alpha</a>
     <a class="btn ghost" href="https://github.com/Joeypc6/SunnyEvolution-Sunrise">Source on GitHub</a>
@@ -66,7 +67,7 @@
     <dl class="status">
       <dt>Release version</dt><dd>0.1.0-alpha.2</dd>
       <dt>Runs on</dt><dd>Sunrise Dev 814d486 (Minecraft Java 26.3)</dd>
-      <dt>Download</dt><dd>First alpha pending</dd>
+      <dt>Download</dt><dd><a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/tag/v0.1.0-alpha.2">0.1.0-alpha.2</a></dd>
     </dl>
     <h3>Known gaps</h3>
     <ul class="gaps">
@@ -77,13 +78,26 @@
   </div>
   <div>
     <h2>Performance</h2>
-    <p class="note">Measured increases over Dev alone with all 46 mod blocks placed and idle on Windows. The white line marks the 0.10 ms target.</p>
+    <p class="note">Measured 2026-12-03 on Sunrise Dev 814d486, with the 0.1.0-alpha.1 code (the gameplay code alpha.2 also ships), on Windows (Intel Core i9-10850K, GeForce RTX 5070 Ti, Vulkan, 2240 × 1260). These are the increases over Dev alone, with all 46 mod blocks placed and idle. The white line marks the 0.10 ms target.</p>
     <div class="meter"><div class="row"><span>Server, per tick</span><span>+0.90 ms</span></div><div class="track"><div class="fill" style="width:90%"></div><div class="budget" style="left:10%"></div></div></div>
     <div class="meter"><div class="row"><span>Client, per frame</span><span>+0.91 ms</span></div><div class="track"><div class="fill" style="width:91%"></div><div class="budget" style="left:10%"></div></div></div>
     <p class="note">Both measured increases exceed the target. The results include engine rendering and block-entity work. The fly-through test could not isolate the mod’s contribution to individual hitches.</p>
   </div>
 </div></section>
 
+<section class="band" id="known-issues"><div class="wrap" style="max-width:1240px"><div style="max-width:760px"><h2>Known issues</h2>
+<ul class="gaps">
+<li><b>Over the performance target:</b> with all 46 blocks idle, the mod adds about 0.9 ms per server tick and 0.9 ms per frame. Part of the frame cost is Sunrise's own cost for each mod block entity in view (<a href="https://github.com/sunrise-org/sunrise/issues/7336">sunrise#7336</a>).</li>
+<li><b>Chestpiece slot:</b> the extra equipment slot for modular armour waits for Sunrise's built-in slot (<a href="https://github.com/sunrise-org/sunrise/issues/1033">sunrise#1033</a>). The chestpiece works in the normal armour slot meanwhile.</li>
+<li><b>Eclipse Warden:</b> removing the centre crystal with <code>/setblock</code> during a fight can leave the Warden without its encounter.</li>
+<li><b>Ender Dragon drop:</b> the record of which dragons already dropped their loot is lost when the server restarts.</li>
+<li><b>Not built yet:</b> End comets, arrow knockback, the enchant extractor's armour slots, and the config options <code>serverId</code>, <code>setDropOwner</code>, <code>plainTierTags</code> and <code>endCometsEnabled</code>.</li>
+<li><b>Engine limits:</b> the Eclipse Isle can't force its End biome, screens can't be moved, and the bottled soul can't draw its mob (no Sunrise API yet).</li>
+<li><b>Solarium chest screen:</b> it runs off the window at GUI scale 5 and above.</li>
+<li><b>Not yet tested in game:</b> a reactor meltdown, the sky controller's shows, the charging station, the vault's visuals, the item configuration screen, and displacer trips to another dimension. The displacer and grinder wear fixes also still need a rerun.</li>
+</ul>
+<p class="note">The full list is in the <a href="https://github.com/Joeypc6/SunnyEvolution-Sunrise/blob/main/PARITY.md">parity audit</a>.</p>
+</div></div></section>
 <section class="band" id="about"><div class="wrap two">
   <div>
     <h2>Credits</h2>
@@ -91,6 +105,8 @@
     <p><b>Art and sounds:</b> brandon3055 and contributors, from <a href="https://www.curseforge.com/minecraft/mc-mods/draconic-evolution">Draconic Evolution</a>, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. A few textures (energy nodes, eclipse shards) are our own.</p>
   </div>
   <div>
+    <h2>About</h2>
+    <p>Sunny Evolution is an alpha late-game tech mod for Sunrise 26.3 (Minecraft Java 26.3 rebuilt in Rust), built for <a href="https://github.com/sunrise-org/sunrise/releases/tag/dev-2026-12-02-814d486">Sunrise Dev 814d486</a>. It has the energy vault, energy nodes, fusion crafting, the stellar reactor, modular gear, displacers, the Eclipse Isle and its Warden, machines and a field guide.</p>
     <h2>Clean room</h2>
     <p>Sunny Evolution is inspired by Draconic Evolution. Its code was written from a description of how things behave; none of the original's code was read or used.</p>
   </div>
